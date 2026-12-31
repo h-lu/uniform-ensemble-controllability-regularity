@@ -1,0 +1,6 @@
+PASS  M1  Three scalar fibres, rank-one column, Krylov determinant 2
+      Coordinate quotient example, kernel vector (T^2+T)b/2, projected determinant 1
+PASS  M2  20 exact weak derivative pairings for a model jump, h=1..4
+      This is a one-dimensional illustration, with no assertion of cyclicity
+PASS  Source and PDF cues for M1-M3, recurrence, real hypothesis, 10.2 and conditioning
+      Text checks do not verify a cited paper or any mathematical implication

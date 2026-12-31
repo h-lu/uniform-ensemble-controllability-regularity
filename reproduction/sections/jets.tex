@@ -1,0 +1,459 @@
+\section{Polynomial jets with one additional direction}\label{sec:jets}
+
+The continuous coefficients in \Lem{lem:module} vary freely over the
+spectrum. For a common control they must be replaced by jets of
+polynomials. We prove an approximation result that allows one error
+direction \(v(z)\). In \Sec{sec:bounded} the columns will be chosen
+to annihilate this direction wherever the error can be nonzero.
+
+For a compact \(Y'\subset\C\) and a compact \(K\subset\C\) put
+\[
+ I_K=\{c\in C(Y',\bR):c|_{Y'\cap K}=0\}.
+\]
+Here \(K\) need not lie in \(Y'\) and may be empty. We write
+\(I_K^m\) for the Cartesian product of \(m\) copies of this ideal.
+All closures in this section use the coefficient norm of \Def{def:jet} uniformly on
+the indicated set.
+
+\begin{theorem}\label{thm:relativejets}
+Let \(m,L\ge1\). There is a dense \(G_\delta\) subset of
+\(C(Y',\bR^m)\) each of whose members \(v\) satisfies
+\begin{equation}\label{eq:relativejets}
+ I_K^m\ \subset\
+ \cl{\big\{\pjet p+v c:p\in\C[z]^m,\ c\in I_K\big\}}
+\end{equation}
+for every compact \(K\) with connected complement. If \(Y'\) is
+symmetric, the same assertion holds in the space of symmetric \(v\)
+for all symmetric such \(K\). In the latter assertion
+\eqref{eq:relativejets} still holds for complex targets. For symmetric
+targets \(p\) can have real coefficients and \(c\) can be symmetric.
+\end{theorem}
+
+The proof has three ingredients. On a suitable graph a polynomial
+can approximate arbitrary jets. Across adjacent translates we use
+two transitions to approximate a target up to a multiple of \(v\).
+Finally, inversion at points outside the support of a measure
+localizes this construction to the complement of \(K\).
+
+\subsection{Independent derivatives on a graph}
+
+On a line segment the integral of the first derivative determines
+the change of the value. On a Jordan arc, independence of the value
+and first derivative occurs in an example of Bishop \cite{Bishop},
+as described in \cite[Example~6.2]{DalesFeinstein}. Armeniakos,
+Kotsovolis and Nestoridis \cite[Definitions~2.2 and~2.3, Remark~2.4]{AKN}
+consider completion in the topology of uniform convergence of
+each derivative. We need a graph on which all finite orders can
+be prescribed independently, and will use it together with all
+its translates.
+
+\begin{lemma}\label{lem:graph}
+For any nondegenerate compact interval \(I\subset\R\) there are
+continuous real functions \(\phi\) of arbitrarily small uniform norm
+such that for every \(L\ge1\) and every \(t\in\R\),
+\[
+ \{\pjet p(x+\ii\phi(x)+\ii t):p\in\C[z]\}
+       \quad\text{is dense in } C(I,\bR).
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to work with \(t=0\), by translating the polynomial.
+For \(g\in C(I,\C)\) and \(\eps>0\), ask for a polynomial \(p\)
+such that, uniformly for \(z=x+\ii\phi(x)\), \(x\in I\),
+\[
+ |p(z)-g(x)|<\eps,\qquad |p^{(j)}(z)|<\eps\quad(1\le j<L).
+\]
+This is open in \(\phi\). We prove by induction
+on \(L\) that in every open ball in \(C(I,\R)\) a piecewise linear
+\(\phi\) meets the requirement. When \(L=1\), a polygonal graph has
+empty interior and connected complement, so \eqref{eq:lavrentiev}
+applies.
+
+For \(L\ge2\) put \(l=L-2\). Choose a piecewise linear \(\phi_0\)
+in the ball and a polynomial \(P\) attaining errors less than
+\(\eps/2\) through order \(l\). Set
+\[
+ z_0(x)=x+\ii\phi_0(x),\qquad V(x)=P^{(l)}(z_0(x)).
+\]
+On a uniform mesh of size \(h\) add alternating values
+\(\sqrt h,-\sqrt h\) to \(\phi_0\) at the nodes and interpolate
+linearly, obtaining \(\phi_h\). Then \(z_h=x+\ii\phi_h\) tends
+uniformly to \(z_0\), and each of its mesh segments has length at
+least \(\sqrt h\) for small \(h\), since \(\phi_0\) is Lipschitz.
+
+On each mesh interval interpolate the endpoint values of \(V\) using
+the transition \(3s^2-2s^3\) in the relative coordinate \(0\le s\le1\).
+The resulting \(V_h\) tends uniformly to \(V\) and has a Lipschitz
+bound independent of \(h\). Its derivative along the polygon,
+\(W_h=\dd V_h/\dd z_h\), extends by zero at all nodes and satisfies
+\(\norm{W_h}_\infty=O(\sqrt h)\). Indeed, the change of \(V\) between
+nodes is \(O(h)\), while the denominator in the relative coordinate
+has modulus at least \(\sqrt h\).
+
+Use \(V_h\) as the derivative of order \(l\) and integrate successively
+along \(z_h\), prescribing the old values \(P^{(j)}(z_0(a))\),
+\(j<l\), at \(a=\min I\). The resulting functions converge uniformly
+to \(P^{(j)}(z_0(x))\). To check this despite the lengths of the
+polygons, the only terms besides the initial Taylor polynomials are
+\begin{equation}\label{eq:stieltjes}
+ \int_a^x\frac{(z_h(x)-z_h(t))^{l-j-1}}{(l-j-1)!}
+                           V_h(t)\dd z_h(t),\qquad j<l .
+\end{equation}
+Integration by parts, using the kernel of power \(l-j\), gives an
+endpoint term and an integral against \(\dd V_h\). The variation
+of \(V_h\) is uniformly bounded, so replacing \(z_h\) in this new
+kernel by \(z_0\) costs \(o(1)\) uniformly. With \(z_0\) fixed,
+integrate by parts again and use \(V_h\to V\) and the finite length
+of \(z_0\). The limit is \eqref{eq:stieltjes} with \(z_0,V\), as
+claimed. When \(l=0\) no integration is needed here.
+
+Fix a sufficiently small \(h\). Approximate \(W_h\) by a polynomial
+on this polygon using \eqref{eq:lavrentiev}. Take polynomial
+primitives with the initial values just prescribed and \(V_h(a)\)
+at order \(l\). As the polygon now has fixed finite length,
+successive integrations have arbitrarily small errors. This proves
+the induction.
+
+Take a Baire intersection for a countable dense family of \(g\),
+all positive reciprocal integer errors and all \(L\). For each
+\(\phi\) in the intersection the closed algebra of jets contains
+all continuous scalar functions in degree zero. It contains
+\(z+u\), hence also \(u\) by subtraction of the degree-zero
+function \(z\) on the graph. Multiplying by powers of \(u\) gives
+the full assertion.
+\end{proof}
+
+\subsection{Joining approximations on adjacent graphs}
+
+To localize \eqref{eq:relativejets}, we allow a small change of the
+prescribed column \(V_*\) and control the scalar polynomial
+multiplying its replacement. In this subsection \(a<b\) are real
+and \(y=\Im z\).
+
+\begin{lemma}\label{lem:half}
+Let \(Z\subset\C\) be compact and \(V_*,H_*\in C(Z,\bR^m)\), with
+\(H_*=0\) on \(Z\cap\{y\le b\}\). For every \(\eps>0\) there
+are \(V\in C(Z,\bR^m)\), \(p\in\C[z]^m\), \(q\in\C[z]\) such that
+\[
+ \norm{V-V_*}_Z<\eps,\qquad
+ \norm{\pjet p+V\pjet q-H_*}_Z<\eps,\qquad
+ \norm{\pjet q}_{Z\cap\{y\le a\}}<\eps .
+\]
+One can require \(V=V_*\) on \(Z\cap\{y\le a\}\).
+\end{lemma}
+
+\begin{proof}
+Extend the data to a closed rectangle \(Q\) containing \(Z\) in its
+interior and crossing both lines \(y=a,b\), and then to a larger
+rectangle, prescribing \(H_*=0\) throughout \(y\le b\). This is possible by extending from the union
+of \(Z\) and the closed lower part. Take \(\phi\) as in
+\Lem{lem:graph} on the larger horizontal interval, with
+\(\norm\phi_\infty<(b-a)/10\). Use the transverse coordinate
+\(\tau=y-\phi(x)\) and put \(\tau_0=(a+b)/2\).
+We first construct continuous jet models \(V,H\) for \(V_*,H_*\)
+on bands of \(\tau\). We then choose a polynomial column \(p\)
+and a scalar polynomial \(q\) so that the single residual
+\(\pjet p+V\pjet q-H\) is uniformly small.
+
+\Case{Step 1. Polynomial models and transitions}
+For each level of \(\tau\), \Lem{lem:graph} gives polynomial columns
+whose jets approximate \(V_*,H_*\) on that level in the larger
+rectangle. For a partial graph, first extend the data along the graph.
+Strict error bounds persist on an open interval of levels by compactness.
+At \(\tau_0\) take the target polynomial to be zero. Subdivide the
+compact range above \(\tau_0\) so that each closed subinterval and a
+neighborhood of it use a single pair \(V_i,H_i\) of polynomial
+columns, starting with the pair at \(\tau_0\). This is possible by a
+Lebesgue number and a short initial interval. Denote the resulting
+jet models by \(V,H\). For the moment, extend the initial models
+below \(\tau_0\), where \(H=0\).
+
+At each common endpoint take a small interval where both pairs
+approximate the data. Inside it place two disjoint closed transition
+bands, leaving open intervals between and on both sides. With
+\(\Delta H=H_{i+1}-H_i\) and a small \(\eta>0\) let
+\(\widetilde V=V_i+\eta\Delta H\).
+In the first band linearly interpolate the jets of the pair
+\((V_i,H_i)\) to those of \((\widetilde V,H_{i+1})\) in the coordinate
+\(\tau\). In the second band interpolate to
+\((V_{i+1},H_{i+1})\), keeping the target fixed. Between bands use
+the indicated constant choice of polynomial pair. The construction
+is shown in Figure~\ref{fig:transitions}. On each band there is an identity
+\begin{equation}\label{eq:band}
+                   H=\pjet D+\lambda V
+\end{equation}
+with \(D\) a polynomial column and \(\lambda\) constant. In the first
+band \(D=H_i-\eta^{-1}V_i,\ \lambda=\eta^{-1}\). In the second
+\(D=H_{i+1},\ \lambda=0\). On the adjacent intervals
+\eqref{eq:band} holds as an identity of the corresponding polynomial
+models. By first choosing small approximation errors and then small
+\(\eta\), we obtain \(\norm{H-H_*}<\eps/3\) and
+\(\norm{V-V_*}<\eps\) for \(\tau\ge\tau_0\), and also just below
+\(\tau_0\). The target estimate holds on the entire rectangle.
+
+\begin{figure}[tbp]
+ \centering
+ \input{figures/transitions}%
+ \caption{Polynomial models for \(H,V\) before taking jets, with the
+ two values to be approximated by \(q\).}\label{fig:transitions}
+\end{figure}
+
+\Case{Step 2. One scalar multiplier}
+On slightly enlarged transition bands approximate each \(\lambda\)
+by the same polynomial \(q\), also approximating zero on the closed
+lower region \(\tau\le\tau_0\) with a small extra margin. Choose the
+enlargements disjoint. Their union in the larger rectangle has
+connected complement. From any point of the rectangle outside the
+union one can follow the graph of constant \(\tau\) until leaving
+the rectangle. Runge approximation applies to the prescribed
+constants. Using slightly narrower margins, still positive, and
+restricting to a fixed neighborhood of \(Q\) inside the larger
+rectangle, Cauchy's inequalities give arbitrarily small errors
+also for any fixed number of derivatives.
+
+\Case{Step 3. One polynomial column}
+On a region with fixed polynomial pair \(V_i,H_i\) use the holomorphic
+column \(H_i-V_i q\), and on each transition band use \(D\).
+Extend the regions a little so that their overlaps lie where
+\eqref{eq:band} holds for the fixed pair and the estimates of Step~2
+apply. The difference on the overlap is \(V_i(\lambda-q)\),
+also for the intermediate model \(\widetilde V\) with its own target.
+Use a fixed smooth partition to join the columns to a smooth \(p_*\)
+on a neighborhood of \(Q\). The cutoffs vary only in the overlaps.
+They exist by the positive margins between the closed bands and
+the edges of the enlarged bands. No derivative of \(\tau\) is needed.
+
+Write \(\partial_z=(\partial_x-\ii\partial_y)/2\) and
+\(\bpartial=(\partial_x+\ii\partial_y)/2\).
+The overlap differences tend to zero through order \(L\) as
+the error of Step~2 tends to zero. Hence
+\begin{equation}\label{eq:smoothjet}
+ \norm{\bpartial p_*}_{C^{L-1}}\longrightarrow0,\qquad
+ \sum_{r<L}\frac{\partial_z^r p_*}{r!}u^r
+                 +V\pjet q-H\longrightarrow0
+\end{equation}
+uniformly on a fixed neighborhood of \(Q\). For the second limit,
+the error on each band is \(V(\pjet q-\lambda)\), and on each
+unchanged region it is zero. In an overlap all extra terms contain
+a derivative of a cutoff times a small difference of models.
+
+Let \(\chi\) be a smooth cutoff supported in this neighborhood
+and equal to one near \(Q\). The kernel \(E_1(z)=1/(\pi z)\) satisfies
+\(\bpartial E_1=\delta_0\) in distributions, by integration by parts
+off a disk about zero and taking the circular mean on its shrinking
+boundary. Thus \(p_*-E_1*(\chi\bpartial p_*)\) is holomorphic near \(Q\).
+Transferring the derivatives to \(\chi\bpartial p_*\) and using
+local integrability of \(E_1\) shows that the correction tends to
+zero through order \(L-1\) on \(Q\). Approximate the holomorphic column on a slightly larger
+rectangle by a polynomial \(p\). Cauchy's inequalities and
+\eqref{eq:smoothjet} give arbitrarily small error for
+\(\pjet p+V\pjet q-H\) on \(Q\).
+
+Finally, below \(\tau_0\) interpolate \(V\) back to \(V_*\) within the
+short region where the initial model approximates it, and use \(V_*\)
+everywhere lower down. This interpolation is completed above \(y=a\).
+The change is bounded independently of \(q\) and multiplied by
+\(\pjet q\), which was made arbitrarily small on the whole lower
+region. Taking the errors small enough and restricting to \(Z\)
+proves the lemma.
+\end{proof}
+
+\subsection{Localizing a measure by inversion}
+
+We show how a countable family of applications of \Lem{lem:half}
+can treat every compact set \(K\) in \Thm{thm:relativejets}.
+The assertion for empty \(Y'\) is immediate. For nonempty \(Y'\) take
+\begin{equation}\label{eq:inversion}
+ w(z)=\frac{\gamma}{z-z_0},\qquad
+ \gamma\ne0,\quad \gamma,z_0\in\mathbb Q+\ii\mathbb Q,\qquad
+ Z=Y'\cap\{|z-z_0|\ge\delta\},
+\end{equation}
+where \(\delta>0\) is rational. The change from jets in the \(w\)
+coordinate to jets in the \(z\) coordinate substitutes
+\(w(z+u)-w(z)\) for the formal variable. Its linear coefficient
+\(w'(z)\ne0\) gives an invertible triangular change in \(\bR\), with
+continuous bounded inverse on \(Z\). It respects products and takes
+\(\pjet p(w)\) to \(\pjet(p\circ w)(z)\), where jets of rational
+functions are defined by the same truncated Taylor formula.
+
+For positive \(c\) define the cap in the original \(z\)-plane by
+\(U_c=\{z\ne z_0:\Im w(z)>c\}\). Choose rational \(0<a<b\).
+In the symmetric case use only choices for which \(\cl{U_a}\)
+lies entirely in one open half-plane bounded by the real axis.
+Write \(\widetilde v\) for the restriction of \(v\) to \(Z\)
+expressed in the \(w\) coordinate. For every
+\(H\in C(w(Z),\bR^m)\) vanishing on \(\{\Im w\le b\}\)
+and every \(\eps>0\), require some polynomial column \(p\)
+and scalar polynomial \(q\) in \(w\) to satisfy
+\[
+ \norm{\pjet p+\widetilde v\pjet q-H}_{w(Z)}<\eps,\qquad
+ \norm{\pjet q}_{w(Z)\cap\{\Im w\le a\}}<\eps.
+\]
+It suffices to use a countable dense family of targets and positive
+reciprocal integer errors. Each condition is open in \(v\), since
+the estimates are strict for fixed \(p,q\). It is dense by
+\Lem{lem:half}, since an arbitrarily small change on \(Z\) extends
+continuously to \(Y'\) with arbitrarily small norm. In the symmetric
+case the change supplied by the lemma vanishes where \(\Im w\le a\). Extend
+it within the chosen half-plane, away from the axis, and add its
+reflection. On \(Z\) the reflection can change the approximation
+only where \(\Im w\le a\), and there its product with \(\pjet q\)
+is arbitrarily small. All bounds for this argument may depend on
+the fixed coordinate change. Thus these conditions also give a dense
+\(G_\delta\) in the symmetric space, for arbitrary complex targets.
+
+Fix \(v\) in this intersection and let \(\mu\) be a continuous
+complex-linear functional annihilating the right side of
+\eqref{eq:relativejets}. By the Riesz representation theorem it is a
+finite tuple of measures on \(Y'\), paired with the coefficients of the
+jets. Let \(T\) be the union of their supports, and write \(K^+=K\)
+in the complex case. In the symmetric case put \(K^+=K\cup[-R,R]\),
+where \(R>\sup_{Y'}|z|\). By \eqref{eq:adjoin}, \(K^+\) has
+connected complement.
+
+We claim that \(T\subset K^+\). Otherwise take a path in
+\(\C\setminus K^+\) from outside a large disk to a point of
+\(T\setminus K^+\), and stop at its first contact \(z_*\) with \(T\).
+Choose a rational-coordinate pole \(z_0\) in the unbounded component
+of \(\C\setminus T\) arbitrarily close to \(z_*\), and a rational
+\(0<\delta<\dist(z_0,T)\). For \(a=1,b=2\) we can arrange
+\begin{equation}\label{eq:cap}
+                 z_*\in U_b,\qquad \cl{U_a}\cap K^+=\varnothing .
+\end{equation}
+Indeed, choose the size and phase of \(\gamma\) so that
+\[
+ 2|z_*-z_0|<|\gamma|<\dist(z_0,K^+),\qquad
+                \Im\frac{\gamma}{z_*-z_0}>2 ,
+\]
+taking distance to the empty set as infinite. Then
+\(\cl{U_a}\subset\{|z-z_0|\le|\gamma|\}\). In the symmetric case
+\(z_*\notin\R\), so we may also require \(|\gamma|<|\Im z_0|\).
+The strict inequalities permit rational real and imaginary parts.
+
+We use the following approximation fact for any compact
+\(F\subset\C\). If the only possible finite pole of a rational
+function \(R_0\) lies in the unbounded component of
+\(\C\setminus F\), then
+\begin{equation}\label{eq:rationaljets}
+ \pjet R_0|_F\in
+ \cl{\{\pjet p|_F:p\in\C[z]\}}\quad\text{in }C(F,\bR).
+\end{equation}
+For a pole, choose a path from it to infinity in \(\C\setminus F\).
+A small closed distance neighborhood of \(F\) misses this path.
+After filling its bounded complementary components it still misses
+the pole. Runge approximation on the filled neighborhood and
+Cauchy's inequalities on \(F\) give \eqref{eq:rationaljets}.
+In particular \(\mu\) annihilates rational jets with pole only at
+\(z_0\), by taking \(F=T\).
+
+Now let a continuous vector of jet coefficients on \(Y'\) be supported
+in the smaller cap \(U_b\). The approximation property on
+\(Z\) gives, on \(T\subset Z\), approximations by
+\[
+       \pjet(p\circ w)+ v\pjet(q\circ w)
+\]
+with the entire scalar jet \(\pjet(q\circ w)\) uniformly small
+where \(\Im w\le a\). On \(T\), multiply this jet by a continuous
+cutoff equal to one on \(\cl{U_a}\cap T\) and zero on \(K\cap T\).
+The change is arbitrarily small, and the result extends to \(Y'\)
+as a member of \(I_K\).
+Both terms now pair to zero with \(\mu\), so \(\mu\) vanishes
+in the smaller cap, contradicting \eqref{eq:cap}. This proves the
+claim.
+
+In the complex case \(\mu\) is therefore supported on \(K\), so it
+annihilates \(I_K^m\). By Hahn--Banach this proves
+\eqref{eq:relativejets}. In the symmetric case it remains to remove
+possible support on \(\R\setminus K\).
+
+\subsection{The real axis in the symmetric case}
+
+Only degree zero of \(v\) enters the remaining obstruction. Write
+\(v=\sum_{j<L}v_j u^j\). We impose a further countable collection
+of open dense conditions on the real restriction of \(v_0\).
+
+\begin{lemma}\label{lem:bvavoid}
+For a dense \(G_\delta\) of symmetric \(v\), on no nondegenerate
+real interval \(J\subset Y'\) can a complex row \(b\) of bounded
+variation with \(\essinf_J |b|>0\) satisfy \(b v_0=0\) almost
+everywhere.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat compact intervals with rational endpoints and
+rows with \(1\le |b|\le M_0\) almost everywhere and total variation
+at most \(M_0\), where \(M_0\) runs through the positive integers.
+For each such interval and bound we produce an open dense set of
+columns excluding these rows.
+
+In any given neighborhood choose \(m\) linearly independent real
+vectors \(w_1,\ldots,w_m\) close to the value of \(v_0\) at an
+interior point of the interval. There is \(\kappa>0\) such that
+\(\max_i |b w_i|\ge\kappa |b|\) for all complex rows \(b\).
+On a small subinterval prescribe \(v_0\) to take the values
+\(w_1,\ldots,w_m\) in order, repeating this list \(N_0\) times.
+Use linear transitions and return to the old end values. The
+modification can be arbitrarily small and extends symmetrically
+to \(Y'\). In an open neighborhood of the modified function, each
+list has successive disjoint subintervals on which the values differ
+from \(w_i\) by less than \(\kappa/(2M_0)\).
+
+If the asserted relation holds, pick a Lebesgue point of \(b\) in
+each of these subintervals with the required relation and row bounds. Within one list,
+write \(b_i\) for these values. Then \(|b_i w_i|<\kappa/2\).
+Since \(\max_i |b_1 w_i|\ge\kappa\), the variation on this list is
+at least \(\kappa/(2\max_i |w_i|)\). Choosing \(N_0\) sufficiently
+large contradicts the variation bound. The union of the open
+neighborhoods so obtained is dense. Taking the countable
+intersection proves the lemma.
+\end{proof}
+
+We finish the argument by extracting a row of bounded variation from
+any remaining support.
+
+\begin{proof}[Completion of the proof of \Thm{thm:relativejets}]
+Take \(v\) also satisfying \Lem{lem:bvavoid}. Write \(\mu_j\) for
+the row measure paired with degree \(j\). For \(\zeta\notin K^+\)
+the pole \(\zeta\) lies in the unbounded component of
+\(\C\setminus T\). Applying \eqref{eq:rationaljets} on \(T\) to
+\(1/(\zeta-z)\) yields
+\begin{equation}\label{eq:cauchyjet}
+           \sum_{j<L}\int\frac{\dd\mu_j(z)}{(\zeta-z)^{j+1}}=0 .
+\end{equation}
+On every open interval with closure in \(\R\setminus K\) it follows
+in distributions that
+\begin{equation}\label{eq:real-distribution}
+               \sum_{j<L}\frac{(-1)^j}{j!}
+                          \frac{\dd^j}{\dd t^j}\mu_j=0 ,
+\end{equation}
+where the measures are restricted to the real line. Indeed, subtract
+\eqref{eq:cauchyjet} at \(\zeta=t-\ii\eps\) from the same identity
+at \(\zeta=t+\ii\eps\). Away from the interval the contributions cancel
+in the limit on every compact subinterval. Locally the support lies
+on the line. The difference for \(j=0\) is \(-2\pi\ii\) times the
+Poisson kernel \(\eps/(\pi(t^2+\eps^2))\) convolved with the
+measure. For the other terms take \(j\) derivatives and multiply
+by \((-1)^j/j!\). The Poisson kernels have mass one and concentrate
+at zero, giving \eqref{eq:real-distribution}.
+
+If some measure were nonzero on such an interval, take the largest
+index \(j\) with this property. Then \(j\ge1\). Taking \(j-1\)
+primitives in \eqref{eq:real-distribution} shows that the distributional
+derivative of \(\mu_j\) is locally a finite measure. The other terms
+are measures or iterated primitives of measures, up to polynomials.
+Subtracting the cumulative function of this derivative leaves a
+distribution with derivative zero. Thus \(\mu_j=b(t)\dd t\) with
+\(b\) locally of bounded variation. On a smaller interval \(|b|\) is
+bounded away from zero almost everywhere, since a nonzero bounded
+variation density has a continuity point with nonzero value. This
+interval lies in \(Y'\) by closedness. Testing \(\mu\) against \(vc\)
+with \(c\) a scalar cutoff times \(u^j\), supported near that interval
+away from \(K\), gives \(b v_0=0\) almost everywhere there. This
+contradicts \Lem{lem:bvavoid}.
+
+Hence \(T\subset K\) also for symmetric \(v\). Hahn--Banach proves
+\eqref{eq:relativejets}, and for a symmetric target averaging the
+approximants with their reflections preserves \(v\) and gives real
+polynomials and symmetric coefficients.
+\end{proof}

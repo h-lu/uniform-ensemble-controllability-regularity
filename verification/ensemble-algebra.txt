@@ -1,0 +1,12 @@
+Exact checks with Python 3.14.4 and SymPy 1.14.0
+PASS  Polynomial adjugate and determinant differential, exact real and complex normalized minima
+PASS  Jet ring multiplication, inversion and relation repair for lengths 1..9 at 3 rational centers
+PASS  Symbolic two-transition identity including the subdivision into M increments
+PASS  6500 rank and regularity counts for 0<=q<=s<=24, both endpoint rules, 1<=d<=10
+PASS  Two scalar evaluations with Euclidean domain, maximum range norm and sharp factor 1/sqrt(2)
+PASS  Real orientation determinant and constant-input similarity through power 7
+PASS  Gap source table, both plotted polylines, fold nodes and all marked intersections
+      Interior test levels and counts 1/8=(1,5) 1/4=(1,3) 3/8=(1,1) 1/2=(1,1) 5/8=(1,1) 3/4=(3,1) 7/8=(5,1)
+PASS  Triangular projections, divided differences through power 6 and the reciprocal-weight coefficient
+PASS  Signed finite product jumps on 13 adjacent cells for degrees 0..9
+All finite checks passed. No infinite-dimensional conclusion is inferred by extrapolation.

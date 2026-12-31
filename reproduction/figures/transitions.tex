@@ -1,0 +1,27 @@
+% Coordinates have already been straightened by t = y - phi(x).
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[curveblue!11] (3.0,0) rectangle (5.6,2.15);
+  \fill[curveorange!12] (7.25,0) rectangle (9.85,2.15);
+  \draw[black!60] (0.45,0) rectangle (12.45,2.15);
+  \foreach \x in {3.0,5.6,7.25,9.85} {
+    \draw[black!60,densely dashed] (\x,0) -- (\x,2.15);
+  }
+  \node[anchor=east] at (0.36,1.58) {\(H\)};
+  \node[anchor=east] at (0.36,0.58) {\(V\)};
+  \node at (1.7,1.58) {\(H_i\)};
+  \node at (1.7,0.58) {\(V_i\)};
+  \node at (6.43,1.58) {\(H_{i+1}\)};
+  \node at (6.43,0.58) {\(\widetilde V\)};
+  \node at (11.17,1.58) {\(H_{i+1}\)};
+  \node at (11.17,0.58) {\(V_{i+1}\)};
+  \draw[->,line width=0.85pt,curveblue] (3.22,1.58) -- (5.38,1.58)
+    node[midway,above] {\(\Delta H\)};
+  \draw[->,line width=0.85pt,curveblue] (3.22,0.58) -- (5.38,0.58)
+    node[midway,above] {\(\eta\Delta H\)};
+  \draw[densely dotted,line width=0.85pt] (7.47,1.58) -- (9.63,1.58)
+    node[midway,above] {fixed};
+  \draw[->,line width=0.85pt,curveorange] (7.47,0.58) -- (9.63,0.58);
+  \node at (4.30,-0.31) {\(q\simeq 1/\eta\)};
+  \node at (8.55,-0.31) {\(q\simeq 0\)};
+  \draw[->] (0.45,-0.67) -- (12.71,-0.67) node[right] {\(\tau\)};
+\end{tikzpicture}

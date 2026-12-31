@@ -1,0 +1,392 @@
+\section{Fixed inputs at a family of eigenvalue collisions}\label{sec:interval}
+
+So far we have been free to choose at least one coefficient. Even
+when \Thm{thm:state} prescribes \(B_0\), we can choose the drift.
+We now test a specified pair \((A,B)\). On \([0,1]\) we give
+pointwise diagonalizable drifts with real spectrum for which every
+finite sample is controllable. A local series decides uniform
+ensemble controllability and shows how it can change on removing
+an upper triangular coupling with \(B\) fixed.
+
+Suppose \(Y\subset\R\), every root is semisimple and the
+projections are bounded. Then the joint rank condition suffices
+for a given \(B\). Indeed, \Lem{lem:module} uses only degree zero in this
+case, and ordinary polynomials are dense on \(Y\). The example
+below isolates the effect of losing the projection bound.
+
+\subsection{An upper triangular family with real spectrum}
+
+Let \(C\) be the middle-thirds Cantor set, and let \(K\subset[0,1]\)
+be compact, perfect and nowhere dense, containing both endpoints.
+Fix an increasing homeomorphism \(x\mapsto t(x)\) from \(C\) to \(K\).
+One construction recursively removes a longest complementary gap
+inside each remaining interval on the spectral side and matches
+the two children with those in the ternary construction. Along
+every nested branch the diameters tend to zero. Otherwise the limit
+interval would contain a gap of positive length, and every removed
+gap along that branch would have at least that length. This also
+identifies the gaps on the two sides by their endpoints.
+
+Write \(g=(l_g,r_g)\) for a gap of \(K\), \(\delta_g=r_g-l_g\),
+and \(u\in(0,1)\) for the increasing affine coordinate on the
+corresponding parameter gap. Choose numbers
+\begin{equation}\label{eq:gapdata}
+          k_g>0,\qquad \epsilon_g>0,\qquad \lambda_g\ge0
+\end{equation}
+all tending to zero as \(\delta_g\to0\).
+We use the same smooth functions \(f,h\) on every gap.
+Let \(w(u)=\exp(-1/u-1/(1-u))\) on \((0,1)\), extended by zero
+at both endpoints, and let \(S(u)=\int_0^u w/\int_0^1 w\).
+Prescribe the values
+\begin{equation}\label{eq:folds}
+\begin{array}{c|ccccccc}
+ 6u&0&1&2&3&4&5&6\\ \hline
+ f&0&1/2&1&3/4&1&3/4&1\\
+ h&0&1/4&0&1/4&0&1/2&1 .
+\end{array}
+\end{equation}
+On \(j\le 6u\le j+1\) interpolate both rows using \(S(6u-j)\)
+as the interpolation fraction. All derivatives of positive order
+vanish at the nodes. On the open interval \(f>h\), and the only
+interior points at which either \(f=1\) or \(h=0\) are
+\(u_1=1/3,\ u_2=2/3\). At each, both equalities hold.
+In the strictly increasing coordinate \(s=j+S(6u-j)\) the
+interpolants are piecewise affine (Figure~\ref{fig:gaps}).
+
+\begin{figure}[tbp]
+ \centering
+ \input{figures/gap}%
+ \caption{In the coordinate \(s\) defined after \eqref{eq:folds}, level
+ \(7/8\) has five preimages for \(f\) (dots) and one for \(h\)
+ (square).}\label{fig:gaps}
+\end{figure}
+
+Let \(e_1,e_2\) be the first two standard rows of \(\R^6\) and put
+\[
+ v(u)=w(u)(1,u,u^2,u^3),\qquad V(u)=(0,0,v(u)).
+\]
+On \(C\) set \(A(x)=t(x)I_2\) and take the rows of \(B(x)\) to be
+\(e_1,e_2\). On a parameter gap set
+\begin{equation}\label{eq:triangular}
+ \begin{aligned}
+ a&=l_g+\delta_g f(u), & b&=l_g+\delta_g h(u),\\
+ A&=\begin{pmatrix}a&k_g(f(u)-h(u))\\0&b\end{pmatrix},
+ & B&=\begin{pmatrix} e_1+\lambda_g V(u)\\ e_2+\epsilon_g V(u)\end{pmatrix}.
+ \end{aligned}
+\end{equation}
+The endpoint values agree and the coefficients are continuous by
+\eqref{eq:gapdata} and continuity of \(t\) on \(C\).
+We have \(BB^\trans\ge I_2\), and every matrix \(A(x)\) is
+diagonalizable over \(\R\). The two projections in each gap have
+norm \(\sqrt{1+(k_g/\delta_g)^2}\), by writing the upper right
+entry as \((k_g/\delta_g)(a-b)\).
+
+For this family the joint rank condition is independent of the relative
+rates in \eqref{eq:gapdata}.
+
+\begin{lemma}\label{lem:gaprank}
+For \eqref{eq:triangular}, \(Y=[0,1]\), \(D=m=6\), and every
+finite sample is controllable.
+\end{lemma}
+
+\begin{proof}
+Any five distinct \(u\in(0,1)\) give linearly independent rows
+\((1,v(u))\). Otherwise \(c+wP\), with \(P\) of degree at most
+three, vanishes at those points for some nonzero pair \((c,P)\).
+Then \(c\ne0\), so \(1/w\) agrees with a cubic at five points.
+But
+\[
+              1/w(u)=\exp\big(4/(1-(2u-1)^2)\big)
+\]
+has strictly positive fourth derivative. Its series in \(2u-1\)
+has only even powers, with nonnegative coefficients and a positive
+fourth coefficient. Rolle's theorem gives a contradiction.
+The same independence for fewer points follows by adding points.
+
+At \(a\) and \(b\) respectively, left eigenrows
+\((\delta_g/k_g,1)\) and \((0,1)\) give the input rows
+\begin{equation}\label{eq:inputrows}
+ e_2+\tfrac{\delta_g}{k_g}e_1+
+    \big(\epsilon_g+\tfrac{\delta_g}{k_g}\lambda_g\big)V(u),
+            \qquad e_2+\epsilon_g V(u).
+\end{equation}
+In normalized spectral coordinates inside a gap, a level in
+\([3/4,1)\) has at most five preimages for \(f\) and exactly one
+for \(h\). In \((0,1/4]\) the roles are reversed. Between these
+ranges each has exactly one. The rows in the larger group are
+independent by the preceding argument. The other row is independent
+of the group by its first two entries. Levels in \((3/4,1)\)
+attain six rows. For a point of \(K\) there are the two rows on
+\(C\), and only at gap endpoints are there additional rows.
+There one adds the two corresponding rows from \(u_1,u_2\).
+The vectors \(v(u_1),v(u_2)\) are independent and their coefficients
+in \eqref{eq:inputrows} are positive. Perfectness precludes a point
+common to two different gap closures. The claim follows from
+\Prop{prop:rank}.
+\end{proof}
+
+\subsection{A necessary and sufficient series condition}
+
+The projection norms do not by themselves determine the answer.
+The relevant series depends also on the amplitude of the last four
+entries of the second input row. Define
+\[
+           c_g=\frac{\delta_g}{k_g\epsilon_g},\qquad
+           \rho_g=\lambda_g c_g .
+\]
+We use \(|\cdot|\) for one-dimensional Lebesgue measure in the
+following criterion.
+
+\begin{theorem}\label{thm:gaps}
+The pair \eqref{eq:triangular} fails to be uniformly ensemble
+controllable if and only if there is an open interval \(I\subset\R\)
+such that
+\begin{equation}\label{eq:gapseries}
+ I\cap K\ne\varnothing,\qquad |I\cap K|=0,\qquad
+                       \sum_{\cl g\subset I}c_g<\infty .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We localize any annihilating measure, derive a distributional identity
+for the remaining atoms, and then construct such atoms from
+\eqref{eq:gapseries}.
+
+\Case{Step 1. Localization in a spectral gap}
+If density fails, take a nonzero pair of finite real measures
+\((\mu_1,\mu_2)\) on the parameter interval annihilating
+\eqref{eq:krylov}. We can use arbitrary \(C^1([0,1])\) scalar
+functions in place of polynomials. Indeed, on a gap
+\[
+ p(A)=
+ \begin{pmatrix}
+  p(a)&(k_g/\delta_g)(p(a)-p(b))\\0&p(b)
+ \end{pmatrix},
+\]
+and the upper right entry has modulus at most
+\(k_g\norm{p'}_\infty\). The \(k_g\) are bounded, and uniform
+approximation of the derivative followed by integration gives
+polynomial approximation in \(C^1\).
+
+Fix one gap \(g\) and test with functions compactly supported in
+\(g\) in the spectral variable. Only its corresponding parameter gap
+contributes. On it, put \(\kappa=k_g/\delta_g\).
+Decomposition of the row of measures in the left eigenrows gives
+\[
+ (\mu_1,\mu_2)=\mu_1(1,\kappa)+(\mu_2-\kappa\mu_1)(0,1).
+\]
+With the measures restricted to this parameter gap, the tests give
+the row measure identity
+\[
+ a_*\big(((1,\kappa)B)\,\mu_1\big)
+   + b_*\big(((0,1)B)\,(\mu_2-\kappa\mu_1)\big)=0
+                         \quad\text{on } g .
+\]
+Split each map into finitely many injective monotone pieces, assigning
+common endpoints to just one piece for each map. On \(g\) take the
+scalar pushforwards of \(\mu_1\) by the pieces of \(a\) and of
+\(\mu_2-\kappa\mu_1\) by the pieces of \(b\). Let \(\omega\) be
+the sum of their total variations. At \(\omega\)-almost every level
+the Radon--Nikodym derivatives of these scalar measures with respect
+to \(\omega\) multiply the corresponding rows evaluated at the
+inverse images. Their sum is zero. These rows agree with
+\eqref{eq:inputrows} up to nonzero factors, so by \Lem{lem:gaprank}
+each derivative vanishes. Inverting on each piece shows that
+\(\mu_1\) vanishes where \(a\in g\) and
+\(\mu_2-\kappa\mu_1\) where \(b\in g\). Thus both measures vanish
+on the parameter gap with \(u_1,u_2\) removed. They are supported on
+\(C\) and these two points in each gap, where both roots are
+endpoints.
+
+\Case{Step 2. The remaining atoms imply \eqref{eq:gapseries}}
+Write \(\alpha_{gi},\beta_{gi}\) for the two coordinate masses
+at \(u_i\) in gap \(g\), and \(v_i=v(u_i)\). The masses are absolutely
+summable. For the polynomial column \((p,q,P^\trans)^\trans\), with
+\(P\) a four-component column, the state values at these points are,
+suppressing gap subscripts,
+\begin{equation}\label{eq:gapvalues}
+ \begin{aligned}
+  T_i&=p(r)+\lambda v_iP(r)
+     +\frac{k}{\delta}\{q(r)-q(l)+\epsilon v_i(P(r)-P(l))\},\\
+  D_i&=q(l)+\epsilon v_iP(l).
+ \end{aligned}
+\end{equation}
+Use the last four entries of the column as tests. Define the row
+function \(H\) to be zero on \(K\) and off \([0,1]\), and to equal
+\(H_g=c_g^{-1}\sum_i\alpha_{gi}v_i\) on \(g\).
+Then \(H\in L^1(\R)\), since
+\(\delta_g|H_g|\le k_g\epsilon_g\sum_i|\alpha_{gi}||v_i|\).
+By Step~1, \eqref{eq:gapvalues} holds as a test identity for
+\(C^1\) data. Taking \(p=q=0\) and \(P\in C_c^\infty(\R,\R^4)\)
+gives the distributional identity on the whole line
+\begin{equation}\label{eq:gapderivative}
+  H'=\sum_g\left(\rho_g H_g\,\delta_{r_g}
+       +\epsilon_g\sum_i\beta_{gi}v_i\,\delta_{l_g}\right).
+\end{equation}
+Here \(\delta_t\) denotes a point mass. Indeed the difference terms
+are \(\int H P'\), and the remaining terms equal the right side
+of \eqref{eq:gapderivative} applied to \(P\). The two sum to zero.
+The series of measures converges absolutely because
+\(\rho_g H_g=\lambda_g\sum_i\alpha_{gi}v_i\).
+
+Thus \(H\) has a representative of bounded variation. If \(H=0\)
+almost everywhere, independence of \(v_1,v_2\) first gives
+\(\alpha_{gi}=0\) for all \(g,i\), then \eqref{eq:gapderivative}
+gives \(\beta_{gi}=0\). The remaining measures on \(C\) vanish
+by testing \(p,q\) independently, since \(t:C\to K\) is a
+homeomorphism and polynomials are dense on \(K\). This contradicts
+the choice of the measures.
+
+Take a gap with \(H_g\ne0\). The left and right traces of \(H\)
+at \(r_g\) are \(H_g\) and \((1+\rho_g)H_g\), respectively, by
+\eqref{eq:gapderivative}. They are nonzero since \(\rho_g\ge0\).
+Hence \(|H|\) is bounded below by a positive constant almost
+everywhere on some open interval \(I\) containing \(r_g\). This
+implies \(|I\cap K|=0\), and for \(\cl g\subset I\) we have
+\(c_g\le C_0\sum_i|\alpha_{gi}|\) with a common constant. We obtain
+\eqref{eq:gapseries}.
+
+\Case{Step 3. Construction of a nonzero annihilator}
+Assume \eqref{eq:gapseries}. Every open interval meeting \(K\)
+contains infinitely many gaps with their closures. Indeed,
+perfectness gives a strictly monotone sequence of points of \(K\)
+in the interval. Between successive points, nowhere density gives
+a gap whose closure lies in the corresponding closed segment.
+Choose two such gaps with left endpoints \(L_0<R_0\) in \(I\), and put
+\(\cJ=\{g:L_0\le l_g<R_0\}\).
+For \(g\in\cJ\) we have \(r_g<R_0\). The gaps in \(\cJ\)
+cover \([L_0,R_0]\) up to a null set, and
+\(\sum_{g\in\cJ}\rho_g<\infty\).
+Define
+\[
+ \Gamma(t)=\prod_{\substack{g\in\cJ\\ r_g\le t}}(1+\rho_g),\qquad
+ H(t)=\ind_{[L_0,R_0)}(t)\Gamma(t)(v_1-v_2).
+\]
+Let \(\Gamma_g\) be the value of \(\Gamma(t)\) inside \(g\in\cJ\)
+and put \(\Gamma_*=\prod_{g\in\cJ}(1+\rho_g)<\infty\).
+The running product satisfies
+\[
+            \Gamma'=\sum_{g\in\cJ}\rho_g\Gamma_g\,\delta_{r_g}
+            \quad\text{in distributions}.
+\]
+Indeed, finite subproducts converge uniformly to \(\Gamma(t)\)
+as the finite sets exhaust \(\cJ\). Their jumps at \(r_g\) are
+bounded by \(\Gamma_*\rho_g\) and tend to \(\Gamma_g\rho_g\).
+Dominated convergence gives convergence of the derivative measures
+in variation.
+
+Write \(g_L,g_R\) for the gaps starting at \(L_0,R_0\), respectively.
+Thus \(g_L\in\cJ\) and \(g_R\notin\cJ\). Choose the coordinate
+masses from Step~2 by
+\[
+ \begin{aligned}
+  (\alpha_{g1},\alpha_{g2})&=c_g\Gamma_g(1,-1) &&(g\in\cJ),\\
+  (\beta_{g1},\beta_{g2})&=\epsilon_{g_L}^{-1}(1,-1) &&(g=g_L),\\
+  (\beta_{g1},\beta_{g2})&=-\Gamma_*\epsilon_{g_R}^{-1}(1,-1) &&(g=g_R).
+ \end{aligned}
+\]
+Set all remaining masses to zero. The masses are absolutely summable
+and give the prescribed \(H\) almost everywhere. The jumps at
+\(L_0,R_0\) give precisely the two terms involving the \(\beta_{gi}\)
+in \eqref{eq:gapderivative}. The
+\(p,q\) terms in \eqref{eq:gapvalues} cancel by subtraction of the
+two point values in each gap. All \(P\) terms cancel by
+\eqref{eq:gapderivative}. We have a nonzero continuous linear
+functional annihilating all polynomial profiles, hence also the
+reachable closure by \Prop{prop:krylov}.
+\end{proof}
+
+\subsection{Smooth coefficients and the effect of the coupling}
+
+The rates in \eqref{eq:gapseries} can be varied while keeping
+the drift fixed and both coefficients smooth. At stage \(j\ge1\)
+in the construction of \(K\), retain the two end intervals of
+length \(R_j=2^{-j^2-4j}\) in each parent of length \(R_{j-1}\),
+with \(R_0=1\) in this construction. Match the ternary intervals
+to these children. Each of the \(2^{j-1}\) new gaps has length
+\(\delta_j=R_{j-1}-2R_j\), and \(|K|=0\). Use
+\begin{equation}\label{eq:smoothchoice}
+       k_g=\delta_g^\gamma,\qquad
+       \epsilon_g=\delta_g^\beta,\qquad
+       \lambda_g=\epsilon_g\ \text{or}\ \lambda_g=0,
+                   \qquad \beta,\gamma>0 .
+\end{equation}
+
+\begin{corollary}\label{cor:smooth}
+The coefficients \eqref{eq:triangular} with \eqref{eq:smoothchoice}
+are \(C^\infty\) on a neighborhood of \([0,1]\) after constant
+extension at the endpoints. Uniform ensemble controllability holds
+exactly when \(\beta+\gamma\ge1\).
+If the upper right entry of \(A\) is replaced by zero with \(B\)
+unchanged, the resulting pair is controllable for
+\(\lambda_g=\epsilon_g\) on all gaps and fails a finite rank test
+for \(\lambda_g=0\) on all gaps.
+\end{corollary}
+
+\begin{proof}
+At two points of \(C\) first separated at level \(j\), the parameter
+distance is at least \(3^{-j}\) and the variation of \(t\) is at most
+\(R_{j-1}\). Hence its increment is smaller than every fixed positive
+power of the parameter distance as that distance tends to zero.
+On each parameter gap at level \(j\), derivatives of positive order
+\(a\) of the coefficients are bounded by
+\[
+        C_a\,3^{ja}(\delta_j+\delta_j^\gamma+\delta_j^\beta).
+\]
+These bounds tend to zero at every order. All positive derivatives
+vanish at each gap endpoint from the gap side. For a difference
+quotient based at a point of \(C\) and ending in a gap, split the
+increment at the nearer intervening endpoint. The increment on \(C\)
+has the preceding flatness estimate, and the gap part is bounded by
+the gap derivative times its distance to the endpoint. At a fixed
+gap endpoint use the one-sided flatness there. This proves that the
+first derivatives extend by zero on \(C\). Repeating the argument,
+the increments of the extended derivatives between points of \(C\)
+are now zero. This proves smoothness at all orders.
+
+In \eqref{eq:gapseries} we have \(c_g=\delta_g^{1-\gamma-\beta}\).
+If \(\beta+\gamma<1\), take \(I=(-1,2)\). The series over all gaps
+is bounded by \(\sum_{j\ge1}2^{j-1}R_{j-1}^{1-\gamma-\beta}<\infty\).
+If \(\beta+\gamma\ge1\), each term is at least one. Every open
+interval \(I\) meeting \(K\) contains infinitely many \(\cl g\),
+as shown in Step~3 of the proof of \Thm{thm:gaps}. Thus the local
+series diverges in every such \(I\), including when
+\(\beta+\gamma=1\). \Thm{thm:gaps} gives the stated threshold.
+
+For the diagonal drift the eigenrows in each gap just give the
+two rows of \(B\). If \(\lambda_g=\epsilon_g>0\), the independence
+argument in \Lem{lem:gaprank} still applies, including at gap
+endpoints. The projections are orthogonal and the spectrum is real,
+so the fixed pair is controllable by \Lem{lem:module} and scalar
+polynomial density. If \(\lambda_g=0\), two distinct points with
+the same value of \(a\) in a gap give identical first input rows.
+\end{proof}
+
+For \(0<\gamma<1\) the same drift thus admits smooth choices on
+both sides of the threshold. Its individual spectral projections
+are unbounded, so no continuous invertible diagonalizing matrix
+exists on the whole interval. Such a matrix and its inverse would
+be bounded there. Pointwise diagonalizability alone cannot justify
+the continuous choice used in \cite[p.~11, Sect.~III.A]{LiZhangTie}.
+
+Theorem~4(i)--(ii) of Li, Zhang and Tie
+\cite[pp.~26--27]{LiZhangTie} concerns continuous real pairs on
+compact subsets of the line with real spectrum. After triangularization
+it asserts equivalence of controllability for the triangular drift
+and its diagonal part, with the same transformed input. Their
+Definition~1 (p.~4) uses piecewise constant controls and allows
+arbitrary initial states and a choice of final time. At zero initial state all positive
+times give the same closure by \Prop{prop:krylov}. Conversely, at any
+fixed \(T>0\) one can subtract \(e^{TA}\xi_0\) from the target to
+allow any continuous initial state \(\xi_0\).
+
+In \eqref{eq:triangular} take the identity as triangularizing
+transformation. Both rows of \(B\) are nonzero and independent
+everywhere. For \(\lambda_g=\epsilon_g\) on all gaps and
+\(\beta+\gamma<1\), only the diagonal pair is controllable,
+contradicting (ii)\(\Rightarrow\)(i). For \(\lambda_g=0\) on all
+gaps and \(\beta+\gamma\ge1\), only the triangular pair is
+controllable, contradicting (i)\(\Rightarrow\)(ii). Both comparisons
+concern arXiv v1. A continuous invertible similarity \(S\) preserves
+controllability when applied to both coefficients, giving
+\((S^{-1}AS,S^{-1}B)\) as in the proof of \Thm{thm:state}.

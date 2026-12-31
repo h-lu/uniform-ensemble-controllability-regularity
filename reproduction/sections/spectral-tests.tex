@@ -1,0 +1,492 @@
+\section{Finite samples and compact spectral tests}\label{sec:tests}
+
+We first reduce control to simultaneous polynomial approximation.
+Finite sampling will give the multiplicity bound. Uniform estimates on
+the same finite systems yield a different obstruction on compact subsets
+of the spectrum. Finally we use a polynomial change of columns to
+prove the density assertion of \Thm{thm:finite}.
+
+\subsection{Reachable profiles and left eigenvectors}
+
+For columns \(B_1,\ldots,B_m\) put
+\begin{equation}\label{eq:krylov}
+ \cM(A,B)=\cl{\left\{\sum_{j=1}^m p_j(A)B_j:
+                  p_1,\ldots,p_m\in\F[z]\right\}}
+       \ \subset C(X,\F^n).
+\end{equation}
+The closure is in the uniform norm. We recall the polynomial reduction
+used in ensemble control \cite{DirrSchoenlein,Chen}, including the
+quantifier on time.
+
+\begin{proposition}\label{prop:krylov}
+At every prescribed \(T>0\), the closure of the profiles reachable in
+\eqref{eq:system} is \(\cM(A,B)\). Piecewise constant, smooth compactly
+supported, \(L^2\), and \(L^1\) controls have the same closure.
+For real \(A,B\), uniform ensemble controllability is equivalent to
+\(\cM(A,B)=E\) after complexification.
+\end{proposition}
+
+\begin{proof}
+The endpoint is the integral of \(e^{(T-t)A}Bu(t)\) from \(0\) to \(T\).
+The exponential series converges uniformly in \(x,t\), so truncation
+gives one inclusion for all the control classes. Unit mass pulses in
+the \(j\)-th coordinate supported in shrinking subintervals of \((0,T)\)
+give \(e^{sA}B_j\) in the closure for every \(0\le s\le T\), including
+the endpoints by one-sided limits. The pulses may be either step
+functions or smooth. The \(r\)-th forward difference at \(s=0\), divided
+by the step to power \(r\), converges uniformly to \(A^rB_j\).
+All the closures are linear. For real data one can approximate the real
+and imaginary parts separately, and conversely take real parts of
+complex approximations to real targets.
+\end{proof}
+
+We use a rank test at one spectral value for several different parameter
+points. If \(X_z\) is finite, \(\cL_z\) in \eqref{eq:rows} has dimension
+\(d(z)\), and
+\begin{equation}\label{eq:ellnorm}
+ \norm{\ell}=\sum_{x\in X_z}|b_x|.
+\end{equation}
+Indeed, values of a continuous function on any finite set can be
+prescribed independently, with no increase in the maximum norm, by
+using disjointly supported scalar cutoffs.
+
+\begin{definition}\label{def:rank}
+The \emph{joint rank condition} at \(z\) requires \(X_z\) finite and
+\[
+ \cL_z\longrightarrow\C^{1\times m},\qquad
+ \ell\longmapsto \ell B=(\ell(B_1),\ldots,\ell(B_m))
+\]
+injective. Equivalently, stacking the rows \(bB(x)\) obtained from a
+basis of the left eigenspace at each \(x\in X_z\) gives a matrix of
+rank \(d(z)\). The real-spectrum rank condition in \Thm{thm:critical}
+asks for one real choice of columns satisfying this test at every real
+\(z\).
+\end{definition}
+
+The relation with finite systems also explains the use of geometric
+multiplicity in \eqref{eq:multiplicity}.
+
+\begin{proposition}\label{prop:rank}
+Uniform ensemble controllability implies the joint rank condition
+at every \(z\), and hence \(D\le m\). The joint rank condition at every
+\(z\) is equivalent to controllability of every finite sample with
+the same inputs.
+\end{proposition}
+
+\begin{proof}
+On any finite set the evaluations of \eqref{eq:krylov} span a closed
+subspace. Uniform density implies that this subspace is the whole
+direct sum. For a finite sample let \(T_0\) be the block diagonal
+matrix of its drifts and \(B_0\) the vertically stacked input.
+If the span of \(T_0^r B_0\), \(r\ge0\), is proper, its annihilator
+is nonzero and invariant under right multiplication by \(T_0\).
+Over \(\C\) it contains a left eigenvector. Conversely, a left
+eigenvector annihilating \(B_0\) annihilates that span. This is the
+finite-dimensional Hautus test. Applying it to all finite samples
+first excludes \(m+1\) distinct points sharing \(z\), then gives
+exactly \Def{def:rank}. Injectivity for the whole fibre also gives
+injectivity on each subfamily. Real systems follow by complexification.
+\end{proof}
+
+\subsection{Separation at a saturated eigenvalue}
+
+Write \(S=\{z\in Y:d(z)=m\}\). We call \(z\in S\) saturated.
+In this subsection assume \(D\le m\).
+For \(U\in C(X,\C^{n\times m})\) let
+\begin{equation}\label{eq:delta}
+ \delta_U(z)=\min_{|a|=1}
+   \max_{\substack{x\in X_z,\ |b|=1\\ bA(x)=zb}}
+                   |bU(x)a|,\qquad
+ K(U,c)=\{z\in Y:\delta_U(z)\ge c\}\quad(c>0).
+\end{equation}
+The maximum for fixed \(a\) is upper semicontinuous by compactness of
+the graph of the normalized eigenrows. The infimum over \(a\) is also
+upper semicontinuous. Thus \(K(U,c)\) is compact. The maximum in
+\eqref{eq:delta} equals the norm of the functional
+\(\ell\mapsto\ell Ua\) on \(\cL_z\), by \eqref{eq:ellnorm}.
+In particular \(\delta_U=0\) off \(S\), and on \(S\)
+\begin{equation}\label{eq:mindual}
+             \delta_U(z)=\min_{\ell\in\cL_z,\ \norm{\ell}=1}|\ell U|.
+\end{equation}
+For an invertible map between equal-dimensional normed spaces the
+minimum expansion is the reciprocal norm of its inverse, the same for
+the dual map. For a singular map both minima vanish.
+
+Every positive level in \eqref{eq:delta} lies in some positive
+level in \eqref{eq:BL}. For the reverse comparison we fix a tuple
+satisfying the joint rank condition everywhere.
+
+\begin{lemma}\label{lem:compacttests}
+Suppose \(D\le m\). For every \(\eta>0\) the set \(K_\eta\) is
+compact, and \(S=\bigcup_{j\ge1}K_{1/j}\).
+For each \(U\in C(X,\C^{n\times m})\) and \(c>0\) there exists
+\(\eta>0\) such that \(K(U,c)\subset K_\eta\).
+If \(B\) satisfies the joint rank condition everywhere, then
+for each \(\eta>0\) there exists \(c>0\) such that
+\(K_\eta\subset K(B,c)\).
+\end{lemma}
+
+\begin{proof}
+Write \(\norm{\ell}_{\rm BL}\) for the supremum over the bounded
+Lipschitz class in \eqref{eq:BL}. This class is compact in \(E\)
+by Arzel\`a--Ascoli. Its span is dense, since a continuous function
+can be approximated by interpolation with Lipschitz partitions of
+unity on finite covers by small balls. One can normalize finitely many functions
+\(\max(0,r_i-\dist(x,x_i))\) whose positive sets cover \(X\). Hence
+\(\norm{\cdot}_{\rm BL}\) is a norm which is continuous for weak-star
+convergence on bounded sets. It has a positive minimum on the unit
+sphere of each \(\cL_z\). This proves the assertion about the union.
+
+If \(z_i\to z\) and \(\ell_i\in\cL_{z_i}\) converge weak-star with
+bounded norms, the limit belongs to \(\cL_z\). In fact, the limit
+annihilates \((A-zI)E\). Every function vanishing near \(X_z\) belongs
+to this range by pointwise inversion off \(X_z\). Uniform limits give
+all functions vanishing on \(X_z\), and the remaining evaluations
+must have the form \eqref{eq:rows}. We use sequential weak-star
+compactness of the dual unit ball, which follows from separability
+of \(E\) by a diagonal argument.
+
+Fix \(\eta>0\) and let \(z_i\in K_\eta\) tend to \(z\).
+In the \(m\)-dimensional space
+\(\cL_{z_i}\) choose unit vectors \(\ell_{i1},\ldots,\ell_{im}\)
+such that
+\[
+ \Big\|\sum_j c_j\ell_{ij}\Big\|\ge\max_j |c_j|.
+\]
+To do this, maximize the absolute determinant in any fixed coordinates
+over tuples in the unit ball. Replacing one vector by a linear
+combination of norm at most one proves the inequality. Pass to
+weak-star limits \(\ell_j\) along a common subsequence. For every
+\(c\in\C^m\),
+\[
+ \Big\|\sum_j c_j\ell_j\Big\|_{\rm BL}
+ \ \ge\ \eta\limsup_i\Big\|\sum_j c_j\ell_{ij}\Big\|
+ \ \ge\ \eta\max_j|c_j|.
+\]
+The limits form a basis of \(\cL_z\) since \(d(z)\le m\). Weak-star
+lower semicontinuity of the dual norm in the middle expression now
+gives \(s_m(z)\ge\eta\).
+
+For the first inclusion, approximate the columns of \(U\) by Lipschitz
+columns \(V\) so closely that \(|\ell U-\ell V|<c/2\) on the dual
+unit ball. Choose \(C_V>0\) with
+\(|\ell V|\le C_V\norm{\ell}_{\rm BL}\).
+Then \eqref{eq:mindual} gives \(K(U,c)\subset K_{c/(2C_V)}\).
+If the reverse comparison failed for fixed \(\eta>0\), there would
+be \(z_i\in K_\eta\) and unit \(\ell_i\in\cL_{z_i}\) with
+\(\ell_i B\to0\). Taking subsequences gives a limit at some
+\(z\in K_\eta\) of bounded Lipschitz norm at least \(\eta\)
+annihilating all columns, contrary to the rank condition.
+\end{proof}
+
+The positivity of the levels is essential. On \(X=[-1,1]\) with
+its usual metric take \(A(x)=x^2\) and \(m=2\). Then \(S=(0,1]\)
+and \(s_2(z)=\sqrt z\) there. Indeed, half the difference of the
+evaluations at \(\pm\sqrt z\) gives the upper bound. For any unit
+combination of the two evaluations choose values of modulus
+\(\sqrt z\) with phases cancelling those of its coefficients.
+Linear interpolation between the points and constant continuation
+give a test of Lipschitz constant at most one, attaining \(\sqrt z\).
+Thus the zero level would be the noncompact set \(S\).
+The tuple \(B=(1,x)\) generates by Weierstrass approximation, since
+every polynomial in \(x\) has the form \(p(x^2)+xq(x^2)\).
+Yet \(a=\mathbf e_2\) in \eqref{eq:delta} gives
+\(\delta_B(z)\le\sqrt z\). No positive \(c\) works on all of \(S\).
+
+The planar approximation facts used below are the following forms of
+Runge's and Mergelyan's theorems
+\cite[Theorems~2 and~3]{FFW}. On a compact planar set with connected
+complement, every function holomorphic on a neighborhood can be
+approximated uniformly by polynomials. The same holds for continuous
+functions holomorphic on the interior. In particular, for any compact
+\(K\subset\C\),
+\begin{equation}\label{eq:lavrentiev}
+ \cP(K)=C(K)\quad\Longleftrightarrow\quad
+ \inter K=\varnothing\quad\text{and}\quad\C\setminus K
+ \text{ is connected}.
+\end{equation}
+For necessity, \(\bar z\) cannot be approximated on a disk, by integration
+around a circle. If \(a\) lies in a bounded complementary component,
+approximation of \(1/(z-a)\) would give polynomials \(1-(z-a)p(z)\)
+tending to zero on its boundary but equal to one at \(a\), contradicting
+the maximum principle. The property on the left of
+\eqref{eq:lavrentiev} passes to compact subsets by continuous extension.
+
+We can now obtain the necessary part of \Thm{thm:critical} without
+using any bound on projections.
+
+\begin{proposition}\label{prop:necessary}
+For any uniformly ensemble controllable pair, \(D\le m\) and
+\(\cP(K_\eta)=C(K_\eta)\) for every \(\eta>0\).
+Consequently \(S\) has empty interior.
+\end{proposition}
+
+\begin{proof}
+By \Prop{prop:rank} and \Lem{lem:compacttests} it suffices to prove
+polynomial density on \(K=K(B,c)\) for each \(c>0\). We work over
+\(\C\), complexifying if necessary. Given \(g\in C(K)\) and a column
+\(B_j\), we first find
+\(e\in E\) such that
+\begin{equation}\label{eq:approx-lift}
+ |b(e(x)-g(z)B_j(x))|<\eps
+ \quad (z\in K,\ x\in X_z,\ |b|=1,\ bA(x)=zb).
+\end{equation}
+At a fixed \(x_0\) interpolate \(g\) by a polynomial \(r\) at the
+finitely many distinct roots in \(\sigma(A(x_0))\cap K\), using zero
+if there are none. The function \(r(A)B_j\) satisfies
+\eqref{eq:approx-lift} in a neighborhood of \(x_0\) by compactness of
+the graph in that inequality. A partition of unity in \(x\) gives
+\(e\). This construction needs no continuous choice of eigenspaces.
+
+By controllability choose a polynomial column \(p\) with
+\(\norm{\sum_i p_i(A)B_i-e}_\infty<\eps\).
+For the \(j\)-th coordinate vector \(\mathbf e_j\),
+\eqref{eq:delta} and \eqref{eq:approx-lift} give
+\(c|p(z)-g(z)\mathbf e_j|\le 2\eps\) on \(K\).
+Hence \(\cP(K)=C(K)\). The countable union in
+\Lem{lem:compacttests} has empty interior by the Baire category theorem
+and \eqref{eq:lavrentiev}.
+\end{proof}
+
+We will use a consequence of symmetry several times. For a compact
+set \(K\subset\C\) invariant under conjugation and a compact real
+interval \(I\),
+\begin{equation}\label{eq:adjoin}
+ \C\setminus K\ \text{connected}\quad\Longrightarrow\quad
+ \C\setminus(K\cup I)\ \text{connected}.
+\end{equation}
+Indeed, a point of the open upper half-plane outside \(K\) has a
+path avoiding \(K\) to the exterior of a large disk.
+Fold the path into the closed upper
+half-plane by replacing the imaginary part by its absolute value.
+The compact path is still disjoint from \(K\). A small upward
+translation and a short initial segment keep the path off the real
+axis. Reflect for the lower half-plane, and move a real starting
+point slightly off the axis first. If \(K\) had empty interior, the
+enlarged set still does.
+
+\subsection{An obstruction from the second layer of a Jordan chain}
+
+At \(z\) let \(d_2(z)\) be the number of Jordan chains of length
+at least two, summed over \(X_z\). Equivalently,
+\[
+ d_2(z)=\sum_{x\in X_z}\big(\dim\ker(A(x)-zI)^2
+                                  -\dim\ker(A(x)-zI)\big).
+\]
+If \(d_2=m\) throughout an arc, controllability entails that on some
+subarc a sequence of polynomials tends uniformly to zero while its
+derivatives tend uniformly to one. Finite length precludes this.
+
+\begin{proposition}\label{prop:arc}
+If \((A,B)\) is uniformly ensemble controllable with \(m\) columns,
+then \(\{z\in Y:d_2(z)=m\}\) contains no nondegenerate rectifiable arc.
+Here an arc is the image of a continuous injection of a compact
+interval, and rectifiability means finite length.
+\end{proposition}
+
+\begin{proof}
+Suppose such an arc exists. Work over \(\C\) and use \(A\) also for
+multiplication by \(A(x)\) on \(E\). Along the arc \(d=d_2=m\)
+by \Prop{prop:rank}. The space of functionals annihilating
+\((A-zI)^2 E\) consists of sums as in \eqref{eq:rows} with
+\(b_x(A(x)-zI)^2=0\). This follows by the same inversion off
+\(X_z\) as in \Lem{lem:compacttests}. It has dimension \(2m\).
+On this space the map
+\[
+ T_z:\ell\longmapsto\big(\ell B,\ell((A-zI)B)\big)
+\]
+is an isomorphism onto \(\C^{1\times 2m}\). Indeed, for a polynomial
+column \(p\) the value of \(\ell\) on the associated profile is
+\begin{equation}\label{eq:twolayers}
+             (\ell B)p(z)+\ell((A-zI)B)p'(z).
+\end{equation}
+The kernel therefore annihilates a dense space.
+
+For the standard rows \(e_i\) of \(\C^{1\times 2m}\), consider
+the points \(z\) of the arc satisfying
+\[
+           \max_{1\le i\le 2m}\norm{T_z^{-1}e_i}\le j .
+\]
+For each positive integer \(j\) this set is closed. Indeed, the
+ball of radius \(j\) in \(E^*\) is weak-star compact, and the
+equations \(\ell(A-zI)^2=0,\ T_z\ell=e_i\) pass to limits there
+as \(z\) varies. These sets cover the arc. By Baire one of them
+contains a nondegenerate compact subarc \(J\).
+
+For each \(\eps>0\) we can find \(e\in E\) with
+\[
+ |\ell(e)-\ell((A-zI)B_1)|\le\eps\norm{\ell}
+                  \quad(z\in J,\ \ell(A-zI)^2=0).
+\]
+At each \(x_0\) choose by Hermite interpolation a polynomial with
+value zero and derivative one at every root of \(A(x_0)\) in \(J\).
+Applied to \(B_1\), this gives the required identities on all the
+corresponding rows at \(x_0\). As in \eqref{eq:approx-lift}, compactness
+of the graph of unit rows satisfying the squared equation gives
+the estimate nearby. Use a partition of unity and \eqref{eq:ellnorm},
+which holds for these rows as well.
+
+Approximate \(e\) by a polynomial profile with error less than
+\(\eps\). Evaluating \eqref{eq:twolayers} at \(\ell=T_z^{-1}e_i\)
+bounds the coordinate errors of \(p\) and \(p'-\mathbf e_1\) on
+\(J\) by \(2j\eps\). If \(z_1,z_2\) are the distinct endpoints,
+integration along this fixed arc gives
+\[
+ \big|p_1(z_2)-p_1(z_1)-(z_2-z_1)\big|
+ \le \operatorname{length}(J)\,\sup_J |p_1'-1|.
+\]
+As \(\eps\to0\) the right side tends to zero and the left side to
+\(|z_2-z_1|>0\).
+\end{proof}
+
+The length here bounds the integral of the error. The integral of
+the constant \(1\) is the displacement \(z_2-z_1\). In
+\Sec{sec:discussion} we use \Lem{lem:graph} to examine the
+constant-input assertion of Dirr and Sch\"onlein
+\cite[v2, Proposition~6]{DirrSchoenlein} on an arc of infinite length.
+
+\subsection{When are controllable input matrices dense?}
+
+A polynomial change of columns describes how the existence of a
+single controllable input matrix affects nearby approximation problems.
+In this subsection suppose \(B\) is controllable with \(A\).
+For an \(m\times m\) polynomial matrix \(P\) over \(\F\) define
+\begin{equation}\label{eq:colchange}
+             C_i=\sum_{j=1}^m P_{ji}(A)B_j,\qquad 1\le i\le m .
+\end{equation}
+
+\begin{lemma}\label{lem:change}
+If \(\det P\) is not the zero polynomial, \(C\) is controllable with
+\(A\) if and only if it satisfies the joint rank condition at each
+root of \(\det P\) in \(Y\).
+\end{lemma}
+
+\begin{proof}
+Necessity follows from \Prop{prop:rank}. By the adjugate identity
+and density for \(B\), the closed polynomial span of \(C\) contains
+\((\det P)(A)E\), using complexification throughout.
+If the span were proper, its nonzero annihilator would be invariant
+under \(\ell\mapsto\ell A\) and annihilated by the polynomial
+\(\det P\) in this action. The orbit of any nonzero member would
+span a nonzero finite-dimensional invariant subspace, containing
+an eigenfunctional at some root \(z\) of \(\det P\). As in
+\Lem{lem:compacttests}, this functional belongs to \(\cL_z\),
+so \(z\in Y\). Its vanishing on \(C\) contradicts the rank condition.
+\end{proof}
+
+The following result assumes existence at the given width and
+allows unbounded projections. We first give a proof common to both
+fields and then relate complex density to the general operator
+theory.
+
+\begin{proposition}\label{prop:generic}
+Suppose some \(m\)-column matrix gives uniform ensemble
+controllability for \(A\). The set of such matrices is a \(G_\delta\)
+in \(C(X,\F^{n\times m})\). It is dense if and only if
+\(\F=\C\) or \(S\cap\R\) contains no nondegenerate interval.
+\end{proposition}
+
+\begin{proof}
+The \(G_\delta\) assertion follows from \eqref{eq:krylov} by asking
+for approximation of a countable dense set of targets to within
+every positive reciprocal integer. Each single request with strict
+inequality is open.
+
+\Case{Density}
+Assume \(\F=\C\) or that \(S\cap\R\) contains no nondegenerate
+interval. By controllability of \(B\) the matrices in \eqref{eq:colchange} can
+approximate any given continuous column tuple. We perturb the coefficients of
+\(P\) arbitrarily little to meet the condition of \Lem{lem:change}.
+
+First fix a degree bound \(h\ge1\) at least as large as all the entry
+degrees. We may arrange that the leading matrix is invertible and
+\(\det P\) has \(mh\) simple roots. These are nonvanishing polynomial
+conditions on the coefficients, realized by diagonal matrices
+with all roots real and distinct. Locally number the roots. Each
+one depends openly on the coefficients, with values in the plane
+or, for a real root of a real matrix polynomial, the real line.
+Indeed its differential under a matrix polynomial variation \(H\)
+is
+\[
+        -\frac{\tr(\operatorname{adj}(P(z))H(z))}{(\det P)'(z)}.
+\]
+The adjugate is nonzero at a simple root. At a nonreal root
+real variations of the form \(H_0+zH_1\) can realize every complex
+matrix. In the other cases constant variations suffice. Thus the
+differentials are surjective, which proves openness locally.
+
+By \Prop{prop:necessary} and \Lem{lem:compacttests}, \(S\) is a
+countable union of closed nowhere dense planar sets. In the real
+case \(S\cap\R\) is also such a union on the line by hypothesis.
+The preimages of these closed sets under the respective open root
+maps are nowhere dense. Hence one can move all roots off \(S\)
+simultaneously by Baire.
+
+Finally replace \(P\) by \(VP\) with \(V\) a constant invertible
+matrix close to the identity. At each of the finitely many roots
+\(z\in Y\), let \(F_z\) be the \(d(z)\times m\) matrix of evaluations
+of \(B\) in a basis of \(\cL_z\). We need \(F_zVP(z)\) of rank
+\(d(z)\). Since \(F_z\) has full row rank and \(P(z)\) has rank
+\(m-1\ge d(z)\), some \(d(z)\)-minor is a nonzero polynomial in
+the entries of \(V\). It cannot vanish on a real open set either,
+by the one-variable polynomial identity applied in each coordinate.
+We can thus meet all these requirements over the given field.
+\Lem{lem:change} proves density.
+
+\Case{Failure of density on a real interval}
+Let \(\F=\R\) and suppose \(S\cap\R\) contains a nondegenerate
+interval. By joint rank and \eqref{eq:mindual},
+\(\delta_B(z)>0\) for all \(z\in S\), so \(S=\bigcup_{j\ge1}K(B,1/j)\).
+Applying Baire to a nondegenerate closed subinterval gives a
+nondegenerate closed \(J\subset K(B,c)\cap\R\) for some \(c>0\).
+For \(z\in J\) let \(\ell_i(z)\) be the unique element of
+\(\cL_z\) taking \(B\) to the \(i\)-th coordinate row. These rows
+of functionals are real on real states by uniqueness. Their norms
+are at most \(1/c\) by \eqref{eq:mindual}, so they are weak-star
+continuous by compactness and uniqueness of subsequential limits.
+For any real input matrix \(U\) the matrix with rows \(\ell_i(z)U\)
+is therefore continuous in \(z\). Its determinant for
+\[
+                  U=((A-aI)B_1,B_2,\ldots,B_m),
+                      \qquad a\in J^\circ,
+\]
+is \(z-a\). The opposite endpoint signs persist for all columns
+near \(U\), so every such tuple fails the rank condition somewhere
+in \(J\).
+\end{proof}
+
+For comparison, suppose \(\F=\C\) and \(r=m_*(A)<\infty\).
+If \(X\) is infinite, multiplication \(T\) by \(A\) on the separable
+infinite-dimensional Banach space \(E\) is \(r\)-multicyclic.
+This means that \(r\) is the least size of a tuple with dense
+polynomial span, by \Prop{prop:krylov}. We have \(\sigma(T)=Y\)
+by pointwise inversion off \(Y\) and the eigenfunctionals
+\eqref{eq:rows} on \(Y\). For a generating \(r\)-tuple
+\((v_1,\ldots,v_r)\), a bounded point evaluation at \(z\in Y\)
+means that
+\[
+ \sum_{i=1}^r |p_i(z)|\le C_z
+      \Big\|\sum_{i=1}^r p_i(T)v_i\Big\|
+      \qquad(p_i\in\C[z])
+\]
+for some \(C_z<\infty\). By El Guendafi, Mbekhta and Zerouali
+\cite[(10) and Theorem~4]{EMZ} these points are precisely those with
+\(\dim\ker(T'-zI)=r\), where \(T'\) is the complex-linear Banach
+transpose. The inversion and cutoff argument of
+\Lem{lem:compacttests} identifies this kernel with \(\cL_z\)
+(and with zero off \(Y\)). Thus the set is \(\{d=r\}\), which has
+empty interior by \Prop{prop:necessary} at width \(r\).
+
+For an \(r\)-multicyclic operator on a complex separable
+infinite-dimensional Banach space, empty interior of the set of
+bounded point evaluations suffices for density of the cyclic
+\(r\)-tuples \cite[p.~206, after (12), and Theorem~10]{EMZ}.
+This proves the complex density assertion at width \(r\).
+El Guendafi, Mbekhta and Zerouali credit the density criterion to
+Herrero and Rodman \cite{HR} in \cite[pp.~199 and~203]{EMZ}.
+For finite \(X\), density follows directly from a nonvanishing
+controllability minor. At any \(m>r\) it suffices to vary the first
+\(r\) columns. This argument starts with finite \(m_*(A)\).
+The existence bound \eqref{eq:inputbound} and the real interval
+criterion require separate arguments.
+

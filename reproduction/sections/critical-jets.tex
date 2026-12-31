@@ -1,0 +1,554 @@
+\section{Higher derivatives at saturated eigenvalues}\label{sec:criticaljets}
+
+We prove \Thm{thm:criticalplus}. A polynomial chosen to approximate
+the degree-zero coefficient on \(K(B,\eps)\) may have large derivatives
+even very close to this set. We approximate the state where
+\(\delta_B\) stays positive. To control nearby points we also
+approximate every jet coefficient on selected subsets of rectangle
+sides. After proving a local approximation result, we enlarge the
+compact set finitely many times, in order of the number of parameter
+points in a fibre.
+
+\subsection{A local test on a set of polynomial approximation}
+
+Let \(K\subset\C\) be compact with \(\cP(K)=C(K)\), and let
+\(\mu\) be a vector of measures on \(K\), viewed as a functional on
+\(C(K,\bR^m)\). For \(v\in C(K,\bR^m)\) write
+\((v\cdot\mu)(c)=\mu(vc)\). We will localize as in
+\Sec{sec:jets} under the weaker assumption that only the
+positive-degree measures of \(v\cdot\mu\) vanish locally.
+
+\begin{lemma}\label{lem:localjet}
+There is a dense \(G_\delta\) of \(v\in C(K,\bR^m)\) with the
+following property simultaneously for every continuous linear
+functional \(\mu\) on \(C(K,\bR^m)\) and every open \(O\subset\C\).
+If
+\[
+ \mu(\pjet p)=0\quad(p\in\C[z]^m),\qquad
+ \mu(vu c)=0\quad(c\in C(K,\bR),\ \supp c\subset O),
+\]
+then \(\mu|_O=0\).
+\end{lemma}
+
+\begin{proof}
+We first show that a compactly supported distribution \(S_0\) on
+\(K\) annihilating holomorphic polynomials and locally a measure
+in an open set \(U\) must vanish in \(U\). Put
+\(T=E_1*S_0\), with \(E_1=1/(\pi z)\).
+Its expansion at infinity vanishes by the moments, so
+\(\supp T\subset K\) by holomorphicity off \(K\) and connectedness
+of the complement. The expansion is valid for distributions by
+convergence through any fixed finite order on a neighborhood of
+the support. In \(U\), \(T\) is locally integrable, since locally
+it is the sum of the convolution of a measure with \(E_1\) and a
+holomorphic function. For \(\chi\in C^\infty_c(U)\) the distribution
+\[
+                \bpartial(\chi T)=\chi S_0+(\bpartial\chi)T
+\]
+is a measure supported on \(K\) and annihilates all holomorphic
+polynomials. Hence it is zero by \(\cP(K)=C(K)\). Convolution
+with \(E_1\) gives \(\chi T=0\), so \(S_0|_U=0\).
+
+Consequently, where \(v=\pjet V_0\) locally for a polynomial
+column \(V_0\), the hypotheses of the lemma imply \(v\cdot\mu=0\)
+locally in \(O\), including degree zero. Indeed apply the preceding
+argument to
+\[
+ f\longmapsto
+     \mu\left((\pjet V_0)\sum_{j<L}\frac{\partial_z^j f}{j!}u^j\right).
+\]
+This distribution annihilates polynomials by multiplicativity
+of jets. On the specified open part it reduces to a measure on
+values, since the positive degrees vanish.
+
+We strengthen \Lem{lem:half} as follows. Given \(\xi>0\), in
+addition to its approximation requirements we can obtain the
+following decomposition of the \emph{whole} testing compact \(Z\).
+Use the coordinates \(y,\tau,\tau_0\) from that proof.
+\begin{itemize}
+\item On \(Z\cap\{\tau\le\tau_0\}\) we have \(\norm{\pjet q}<\xi\).
+This closed part includes \(Z\cap\{y\le a\}\) and the strip
+where \(V\) returns to \(V_*\).
+\item Finitely many disjoint closed transition bands in
+\(Z\cap\{\tau>\tau_0\}\) satisfy \(|q|<\xi\). They lie in
+\(y>a\) since \(\norm\phi_\infty<(b-a)/10\).
+\item On the remaining relatively open part, also in \(y>a\),
+\(V\) agrees locally with a polynomial jet.
+\end{itemize}
+The level \(\tau=\tau_0\) belongs to the low part and both edges
+of every band belong to that band. These assignments allow measures
+to charge the interfaces.
+
+To see this, keep \(\eta,\Delta H\) from Step~1 of
+\Lem{lem:half}. Choose \(M_1\) so large that
+\(1/(M_1\eta)<\xi/3\). In each overlap perform \(M_1\) pairs of
+transitions as in Figure~\ref{fig:transitions}. In each pair move
+\(V_i\) to \(V_i+\eta\Delta H\) while increasing the target by
+\(\Delta H/M_1\), then return to \(V_i\) with the target fixed.
+Finally move to \(V_{i+1}\) with target \(H_{i+1}\).
+The multipliers in \eqref{eq:band} are \(1/(M_1\eta)\) on the
+outward transitions and zero on the others. The target models stay
+between the original two and the change in the column is as small
+as before. All bands can be placed strictly above \(\tau_0\), with
+positive margins between them. With this finite family fixed,
+Steps~2 and~3 of \Lem{lem:half} give the stated bounds, including
+the jet estimate up to \(\tau_0\).
+
+To obtain the generic assertion, use the rational coordinates
+\eqref{eq:inversion} with \(z_0\notin K\), on all of \(K\).
+The compact set \(w(K)\) again has empty interior and connected
+complement, since inversion is a homeomorphism of the sphere
+and deleting a point from an open connected planar region does
+not disconnect it. Pulling \(w\)-jets back to \(K\) by the
+substitution following \eqref{eq:inversion} preserves products
+and the positive-degree ideal. Composing a functional with this
+pullback gives a functional on \(w(K)\). If the original one
+annihilates polynomial jets, so does the transformed one by
+\eqref{eq:rationaljets} on \(K\) with pole \(z_0\).
+
+In these coordinates set \(Z=w(K)\), \(y=\Im w\) and take positive
+rationals \(a<b\). Fix \(H\in C(Z,\bR^m)\) supported in \(\{y>b\}\).
+For \(\eps>0\) require \(|\mu(H)|<\eps\) for every functional
+\(\mu\) of norm at most one satisfying the two annihilations of
+\Lem{lem:localjet} with \(O=\{y>a\}\).
+Here \(v,\mu\) are expressed in the new coordinate. This condition
+is open in \(v\) by weak-star compactness. The annihilations
+persist under joint uniform convergence of \(v\) and weak-star
+convergence of bounded functionals.
+
+For density apply the strengthened construction to \(H\) and
+the given column, with approximation errors below \(\xi\).
+Call the perturbed column \(v\). On the open polynomial pieces
+\(v\cdot\mu\) vanishes in every degree by the distribution argument.
+On the closed bands the positive degrees vanish since \(y>a\),
+and the remaining measure tests only \(q\). On the low part the
+entire jet is small. Each coefficient measure of \(v\cdot\mu\)
+has variation at most \(\norm v_\infty\), by testing one coefficient
+at a time. Hence
+\[
+ |\mu(H)|\le \norm{H-\pjet p-v\pjet q}_Z
+                  +|(v\cdot\mu)(\pjet q)|
+           \le \xi+L\norm v_\infty\,\xi .
+\]
+We may take \(\xi\) arbitrarily small with \(\norm v_\infty\)
+bounded. The estimate is uniform over the specified unit ball.
+
+Use a countable dense family of targets in each indicated subspace
+and tolerances tending to zero, for all the rational choices. Every
+point \(z_*\in K\cap O\) lies in a cap \(U_2\) with
+\(\cl{U_1}\subset O\) in the original plane. Indeed, since \(K\)
+has empty interior, we can choose a rational-coordinate pole
+\(z_0\notin K\) so close to \(z_*\) that some
+\(\gamma\in\mathbb Q+\ii\mathbb Q\) satisfies
+\[
+ 2|z_*-z_0|<|\gamma|<\dist(z_0,\C\setminus O),\qquad
+               \Im\frac{\gamma}{z_*-z_0}>2 .
+\]
+These strict inequalities give the two inclusions as in
+\eqref{eq:cap}. For any functional in the lemma we can rescale
+its transform into the unit ball. The countable conditions then
+exclude support anywhere in \(K\cap O\).
+\end{proof}
+
+\subsection{Keeping specified jets while approximating the state}
+
+Return to \(A\) with bounded projections and fix columns \(B\)
+satisfying the joint rank condition everywhere. For a jet matrix
+\(R\in C(Y,\mathrm{GL}_m(\bR))\), the columns \(C=B[R]\) satisfy
+\(C[H]=B[RH]\). For a compact \(K\subset Y\) let
+\(E|_K=E[\Sigma(K)]\). The norm of the restriction of any class
+is bounded below by \(\sup_{z\in K}\norm{e_z}\) and above by \(nM\)
+times this supremum by \eqref{eq:fibre-norm} and
+\Lem{lem:quotnorm}. Thus \(C[H]|_K\) for \(H\) defined only on
+\(K\) is well defined by arbitrary continuous extension.
+
+\begin{lemma}\label{lem:stableapprox}
+Let \(P_0\subset K\subset Y\) be compact,
+\(\cP(K)=C(K)\), and suppose
+\[
+             d(z)=m,\qquad d_2(z)<m
+                            \qquad(z\in K\setminus P_0).
+\]
+Let \(H\in C(K,\bR^m)\) have restriction to \(P_0\) uniformly
+approximable by polynomial jets. Take invertible jet matrices
+\(R\in C(Y,\mathrm{GL}_m(\bR))\) equal to the identity on \(P_0\)
+and write \(C=B[R]\). For a dense \(G_\delta\) of such \(R\),
+simultaneously for all such targets \(H\), each \(\eps>0\) admits a
+polynomial column \(p\) with
+\begin{equation}\label{eq:stableapprox}
+  \norm{C[\pjet p-H]|_K}<\eps,\qquad
+                       \norm{\pjet p-H}_{P_0}<\eps .
+\end{equation}
+In particular \(R\) may be arbitrarily close to the identity.
+In the real case assume \(K,P_0\) symmetric and \(K\cap\R\subset P_0\).
+The same conclusion holds in the space of symmetric \(R\) equal
+to the identity on \(P_0\cup(Y\cap\R)\). For symmetric targets
+one may then take \(p\) with real coefficients.
+\end{lemma}
+
+\begin{proof}
+Cover \(K\setminus P_0\) by countably many compact pieces \(Z\)
+supporting a continuous solution \(v\) of
+\eqref{eq:secondrelation}. This is possible by \Lem{lem:strata}
+and the argument for \eqref{eq:secondrelation}, using a compact
+exhaustion off \(P_0\) and shrinking the pieces. In the real case
+take pieces on one side of the real axis at a time.
+
+Fix such a piece, set \(w=R^{-1}v\) there, and let \(O\) range over
+a countable base of open sets with closures disjoint from \(P_0\).
+For measures on \(K\) we impose the implication
+\begin{equation}\label{eq:supportcondition}
+ \left.
+ \begin{aligned}
+ \mu(\pjet p)&=0 &&(p\in\C[z]^m),\\
+ O\cap\supp\mu&\subset Z,\\
+ \mu(wu c)&=0 &&(c\in C(K,\bR),\ \supp c\subset O)
+ \end{aligned}
+ \right\}
+ \quad\Longrightarrow\quad \mu|_O=0 .
+\end{equation}
+For the tests in \eqref{eq:supportcondition} extend \(w\) continuously
+to \(K\). The support condition ensures that only its values on
+\(Z\) matter. Use a countable dense family of \(H\in C(K,\bR^m)\)
+supported in \(O\). For each such \(H\) and each positive rational
+\(\eps\), require
+\[
+ |\mu(H)|<\eps \qquad
+ \bigl(\norm\mu\le1,\ \mu\text{ satisfying the hypotheses of }
+ \eqref{eq:supportcondition}\bigr).
+\]
+The intersection of these conditions is exactly
+\eqref{eq:supportcondition}.
+For a convergent sequence of \(R\)'s the \(w\)'s converge on \(Z\).
+One can extend them to \(K\) with uniform convergence by extending
+their differences from the limit. Weak-star limits of the bounded
+functionals preserve the annihilations and the support condition,
+the latter by testing in \(O\setminus Z\). Weak-star compactness
+therefore gives openness of each condition.
+
+For density, extend \(w\) to \(K\) and perturb this extension slightly
+to \(\widetilde w\) given by \Lem{lem:localjet}. On \(Z\) it still
+has a continuous left inverse \(b\), bounded for sufficiently small
+perturbations, since its constant term stays bounded away from zero.
+Modify \(R\) on \(Z\) to
+\[
+                        R+(v-R\widetilde w)b .
+\]
+The new inverse sends \(v\) to \(\widetilde w\). This is an arbitrarily
+small change, which extends to \(Y\) preserving the identity on
+\(P_0\) and invertibility. In the real case prescribe the reflected
+change on the disjoint reflected piece, and extend symmetrically
+with zero change on the real axis. The extension used to apply
+\Lem{lem:localjet} need not itself be symmetric. Only its values
+on \(Z\) are used in \eqref{eq:supportcondition}. Thus the
+implication holds for this modified matrix on the chosen piece.
+Invertibility is open in the closed affine space with the specified
+restrictions, also for symmetric matrices. Baire therefore gives all
+the implications for a dense \(G_\delta\) of admissible matrices.
+
+Fix such an \(R\) and suppose \((\ell,\nu)\) annihilates
+\((C[\pjet p]|_K,\pjet p|_{P_0})\) for every complex polynomial
+column. Define
+\[
+                 \mu(H)=\ell(C[H]|_K)+\nu(H|_{P_0}).
+\]
+If \(T=\supp\mu\) is not contained in \(P_0\), the locally compact
+space \(T\setminus P_0\) is covered by the countably many compact
+pieces intersected with \(T\). Baire gives a nonempty relatively
+open part in one piece. Choose a base set \(O\) with
+\(\varnothing\ne T\cap O\subset Z\) and \(\cl O\cap P_0=\varnothing\).
+On \(Z\), \(C_z[u w]=N_z B_z[v]=0\). Hence for every \(c\)
+supported in \(O\) the state \(C[wu c]\) vanishes on all fibres
+over \(T\). To check \(\mu(wu c)=0\), multiply the argument by
+cutoffs equal to one on \(T\) and supported on shrinking neighborhoods
+of \(T\). This leaves the measure pairing unchanged. The \(\nu\)
+term is zero and the first term tends to zero by upper semicontinuity
+of the fibre norms and \eqref{eq:fibre-norm}. This contradicts
+\eqref{eq:supportcondition}.
+
+Thus \(\mu\) is supported on \(P_0\) and annihilates polynomial jets.
+It annihilates every \(H\) as in the lemma. Hahn--Banach in the
+product space \(E|_K\times C(P_0,\bR^m)\) gives
+\eqref{eq:stableapprox}. In the symmetric case average the polynomial
+column with its reflection for symmetric targets.
+\end{proof}
+
+\subsection{Controlling the cost of a change of columns}
+
+Assume the hypotheses of \Thm{thm:criticalplus}, including
+\(\cP(K_\eta)=C(K_\eta)\) for every \(\eta>0\) and, over \(\R\),
+conditions (1) and (2). Write \(F_0=\varnothing\) over \(\C\)
+and \(F_0=Y\cap\R\) over \(\R\). Let \(B\) satisfy the joint
+rank condition, with a generating restriction to \(\Sigma(F_0)\).
+Through all changes of columns we keep
+\(s(z)=\delta_B(z)\) for this original \(B\) and \(r(z)=\# X_z\).
+For every \(c>0\) we have
+\begin{equation}\label{eq:uniontest}
+               \cP(F_0\cup\{s\ge c\})=C(F_0\cup\{s\ge c\}).
+\end{equation}
+Indeed, \(\{s\ge c\}=K(B,c)\) lies in some \(K_\eta\) with
+\(\eta>0\) by \Lem{lem:compacttests}. It inherits polynomial density
+from \(K_\eta\) by continuous extension. For real data this set is
+symmetric. By \eqref{eq:adjoin} and \eqref{eq:lavrentiev} we can
+adjoin a compact real interval containing \(F_0\) while preserving
+polynomial density, then restrict to the union in \eqref{eq:uniontest}.
+
+\begin{lemma}\label{lem:cost}
+Let \(G\in C(Y,\bR^m)\) and \(\eps,\delta>0\). In any neighborhood
+of the identity in \(C(Y,\mathrm{GL}_m(\bR))\) one can find \(R\)
+with \(R|_{F_0}=I_m\), together with a compact set \(K\) satisfying
+\(F_0\subset K\subset Y\) and \(\cP(K)=C(K)\).
+There are then a polynomial column \(p\) and a continuous
+\(0\le\theta\le1\) on \(Y\), equal to one near \(K\), with the
+following bounds for \(C=B[R]\) and \(h=\theta(\pjet p-G)\).
+\begin{equation}\label{eq:cost}
+ \sup_{z\in Y}\norm{C_z[h(z)]}<\eps,\qquad
+           s(z)(1+\norm{h(z)})<\delta\quad(z\in Y\setminus K).
+\end{equation}
+In the real case we assume \(G\) symmetric and take symmetric
+choices, with real polynomials.
+\end{lemma}
+
+\begin{proof}
+Choose \(0<\delta_0<\cdots<\delta_m<\delta\).
+We construct \(F_j,p_j,\theta_j,h_j\) for \(0\le j\le m\), with
+\(h_j=\theta_j(\pjet p_j-G)\) and \(\theta_j=1\) near \(F_j\),
+updating \(C\) by successive arbitrarily small invertible changes
+of columns that preserve the restriction to \(F_0\).
+The compact sets are increasing, \(F_j\setminus F_0\) lies in
+some \(\{s\ge c_j\}\), \(c_j>0\), and we require
+\begin{equation}\label{eq:inductive}
+ s(z)(1+\norm{h_j(z)})<\delta_j
+       \quad (z\in S\setminus F_j,\ r(z)\le j).
+\end{equation}
+We keep \(\sup_z\norm{C_z[h_j(z)]}<(j+1)\eps/(m+2)\).
+
+Start with \(C=B\). By generation on \(F_0\), choose \(p_0\)
+so the fibre errors \(B_z[\pjet p_0-G]\) on \(F_0\) have norm
+strictly below \(\eps/(m+2)\). Upper semicontinuity permits a
+cutoff \(\theta_0\) equal to one near \(F_0\) and supported where
+the same strict bound holds. For empty \(F_0\) take \(p_0=\theta_0=0\).
+There are no points to check in \eqref{eq:inductive} for \(j=0\).
+
+Fix \(1\le j\le m\), put \(K_*=F_{j-1}\), \(w=1+\norm{h_{j-1}}\)
+pointwise, and choose \(\delta_{j-1}<a<b<\delta_j\).
+We describe the enlargement, the approximation on it, and the
+estimate just outside it.
+
+\Case{Step 1. The enlarged set and its selected side intersections}
+For \(c=a,b\) define
+\[
+         L_c=\{z\in S:r(z)\le j,\ s(z)w(z)\ge c\}.
+\]
+These sets are compact by upper semicontinuity of \(s\) and
+\Lem{lem:strata} on \(\{s\ge c/\norm w_\infty\}\).
+On \(L_a\setminus K_*\) one has \(r=j\) by
+\eqref{eq:inductive} for \(j-1\), hence \(s\) is continuous there.
+Cover \(L_b\setminus K_*\) by the interiors of closed axis-parallel
+rectangles \(D_i\) disjoint from \(K_*\), locally finite off \(K_*\),
+with \(sw>a\) on \(D_i\cap L_a\). Such rectangles exist by relative
+continuity. For local finiteness one may cover successive compact
+bands of distances between \(2^{-l-1}\) and \(2^{-l}\) from \(K_*\)
+by finitely many rectangles of diameter less than \(2^{-l-2}\),
+using also a finite cover farther away. If \(K_*=\varnothing\)
+only a finite cover is needed.
+
+We may choose every side line to meet \(L_a\) in a compact set
+containing no interval. For example, for each nondegenerate interval
+with rational endpoints the set of abscissas whose vertical section
+contains that interval is closed and has empty interior, since
+\(L_a\) has empty interior by \eqref{eq:uniontest}. The countably
+many such sets leave a dense set of allowable lines by Baire.
+Use the same argument horizontally. In the real case take the
+rectangles in reflected pairs, since the new part misses \(F_0\).
+
+Put
+\begin{equation}\label{eq:edge}
+ F_j=K_*\cup\Big(L_a\cap\bigcup_i D_i\Big),\qquad
+ P_0=K_*\cup\Big(L_a\cap\bigcup_i\partial D_i\Big).
+\end{equation}
+Both sets are compact by local finiteness off \(K_*\), and
+\(L_b\subset F_j\). On \(F_j\setminus K_*\) we have
+\(s\ge a/\norm w_\infty\). Taking the minimum with the previous
+positive bound on \(K_*\setminus F_0\) gives \(c_j>0\) with
+\(F_j\subset F_0\cup\{s\ge c_j\}\). Thus \(\cP(F_j)=C(F_j)\)
+by \eqref{eq:uniontest} and restriction. Every point in
+\(P_0\setminus K_*\) has arbitrarily small neighborhoods relatively
+open and closed in \(P_0\), missing \(K_*\). Indeed, locally there are finitely many
+side lines. To cut out a small box, its two vertical boundaries
+can avoid the finitely many vertical lines and the nowhere dense
+compact sets of abscissas on the horizontal lines. Choose horizontal
+boundaries in the same way.
+
+Figure~\ref{fig:levels} shows the distinction in \eqref{eq:edge}.
+The higher level \(L_b\) determines what must be covered.
+The lower level \(L_a\) determines which points to retain inside
+the rectangles and on their sides. Crosses and squares together
+mark \(P_0\) in the schematic.
+
+\begin{figure}[tbp]
+ \centering
+ \input{figures/levels}%
+ \caption{Schematic of \eqref{eq:edge}. The dashed box isolates a
+ relatively open and closed piece of \(P_0\) at the limit point in
+ \eqref{eq:edge-limit}.}\label{fig:levels}
+\end{figure}
+
+\Case{Step 2. Approximation on \(F_j\)}
+Put \(H=G+h_{j-1}\). On \(K_*\), \(H=\pjet p_{j-1}\), and \(H\)
+is a uniform limit of polynomial jets on \(P_0\). To prove the
+latter assertion subtract \(\pjet p_{j-1}\). The compact part
+where the norm of the difference is at least a given positive
+tolerance lies in \(P_0\setminus K_*\). By Step~1 it is covered
+by finitely many disjoint relatively open and closed pieces of
+arbitrarily small diameter, taking successive differences of a
+finite cover. On each, use the ordinary Taylor polynomial whose
+jet is the prescribed difference at a chosen point of the piece.
+The approximation is uniform by continuity and boundedness of
+the coefficients. On the rest use zero. This piecewise polynomial
+is holomorphic on a neighborhood of \(P_0\) with disjoint pieces.
+Since \(\C\setminus P_0\) is connected, a sufficiently small filled
+neighborhood as in \eqref{eq:fullneighborhoods} lies inside that
+neighborhood. Runge approximation there and Cauchy estimates give
+the desired jet approximation. Average by reflection when required.
+
+Now \(F_j\setminus P_0\subset S\setminus F_0\), so \(d_2<m\)
+there. Apply \Lem{lem:stableapprox} with the current columns
+in place of \(B\), obtaining an arbitrarily small change to columns
+\(C'\) and a polynomial \(p_j\) such that
+\begin{equation}\label{eq:jnear}
+ \norm{C'[\pjet p_j-H]|_{F_j}}
+       \quad\text{and}\quad \norm{\pjet p_j-H}_{P_0}
+                      \quad\text{are arbitrarily small}.
+\end{equation}
+The first error is a state norm in \(E|_{F_j}\). The second
+controls every coefficient in \(C(P_0,\bR^m)\) and will be used
+in Step~3. Since \(h_{j-1}\) is fixed before changing the columns,
+we can also make \(\norm{(C'-C)[h_{j-1}]}\) arbitrarily small.
+The triangle inequality gives
+\[
+       \norm{C'_z[\pjet p_j-G]}<(j+1)\eps/(m+2)
+                                      \qquad(z\in F_j).
+\]
+Set \(C=C'\). Every change is by an invertible jet matrix equal to
+the identity on \(F_0\), retaining the joint ranks. Their finite
+product can be kept arbitrarily close to the identity.
+
+\Case{Step 3. Estimating the cost outside \(F_j\)}
+Consider a sequence \(z_i\in S\setminus F_j\) with \(r(z_i)\le j\)
+and \(z_i\to z\in F_j\). We claim
+\begin{equation}\label{eq:edge-limit}
+            \inf_i s(z_i)>0\quad\Longrightarrow\quad z\in P_0.
+\end{equation}
+Indeed \(K_*\subset P_0\). If \(z\notin K_*\), then \(r(z)=j\)
+by Step~1. A positive lower bound on \(s(z_i)\) gives a common
+compact positive level containing the sequence and its limit.
+By \Lem{lem:strata}, \(r(z_i)=j\) eventually and \(s(z_i)\to s(z)\).
+Since \(s(z)w(z)>a\), eventually \(z_i\in L_a\). If \(z\) were
+interior to any \(D_k\), the sequence would then enter \(F_j\).
+Hence \(z\) lies on a side in \eqref{eq:edge}.
+
+Every \(\zeta\in S\setminus F_j\) with \(r(\zeta)\le j\) satisfies
+\(s(\zeta)w(\zeta)<b\) since \(L_b\subset F_j\). Choose the jet error in
+\eqref{eq:jnear} below \((\delta_j-b)/(2(1+\sup s))\).
+When \(\inf_i s(z_i)>0\), use \eqref{eq:edge-limit}, continuity of
+\(\pjet p_j-H\) and \(H-G=h_{j-1}\) to obtain
+\[
+       \limsup_i s(z_i)\big(1+\norm{\pjet p_j(z_i)-G(z_i)}\big)
+                \le b+(\delta_j-b)/2<\delta_j .
+\]
+The estimate holds for arbitrary such sequences by passing to a
+subsequence realizing the upper limit and along which \(s(z_i)\)
+converges. If \(s(z_i)\to0\), the product tends to zero because
+\(p_j\) is now fixed.
+By compactness there is a neighborhood of \(F_j\) where this
+strict bound holds on \(\{z\in S\setminus F_j:r(z)\le j\}\).
+By upper semicontinuity we may shrink the neighborhood so that
+\(\norm{C_z[\pjet p_j-G]}<(j+1)\eps/(m+2)\) throughout its
+intersection with \(Y\). Choose \(\theta_j\) supported there and
+equal to one near \(F_j\).
+Multiplication by \(\theta_j\) increases neither error. For
+\(z\in S\setminus F_j\) with \(r(z)\le j\) outside this support,
+\(h_j(z)=0\) and \(s(z)\le s(z)w(z)<b\). This proves
+\eqref{eq:inductive} and the required state estimate.
+
+After \(m\) steps every saturated point has \(r\le m\), and
+\(s=0\) off \(S\). Taking \(K=F_m,\ p=p_m,\ \theta=\theta_m\)
+therefore gives \eqref{eq:cost}.
+\end{proof}
+
+\subsection{Completion of the critical input criterion}
+
+The second bound in \eqref{eq:cost} is designed for
+\Prop{prop:perturb} with the weight \(1+\norm h\). This controls
+the change of the state contributed by \(h\) even if the polynomial
+derivatives in \(h\) are large.
+
+\begin{proof}[Proof of \Thm{thm:criticalplus}]
+\Case{Necessity}
+\Prop{prop:necessary} gives \(\cP(K_\eta)=C(K_\eta)\) for every
+\(\eta>0\). Restriction of generating real columns to the real
+spectrum gives conditions (1) and (2) by \Prop{prop:realaxis}.
+
+\Case{Sufficiency and relative density}
+For both fields assume \(\cP(K_\eta)=C(K_\eta)\) for every
+\(\eta>0\). In the real case assume also (1) and (2), and fix
+any real \(B^0\) generating on \(\Sigma(F_0)\). Such restrictions
+exist by \Prop{prop:realaxis}. In the complex case
+\(F_0=\varnothing\) and the space of extensions is unrestricted.
+
+By \Lem{lem:compacttests} and \eqref{eq:lavrentiev}, \(S\) is
+the union of the compact sets \(K_{1/j}\) with empty interior.
+Hence \(S\) has empty interior by Baire. Given a nonempty relatively
+open set of extensions, \Prop{prop:genericrank} with \(F=F_0\)
+gives \(B\) in it with all joint ranks. For a fixed target \(e\),
+use \Lem{lem:module} to choose \(G\) with \(B[G]\) as close to
+\(e\) as desired. The same positive-level approximation equalities
+supply \eqref{eq:uniontest} for the use of \Lem{lem:cost}.
+
+Choose a small budget \(\zeta>0\) and take \(0<\delta<\zeta/24\).
+Apply \Lem{lem:cost} with these data and a small \(\eps>0\).
+We can require the constant term \(R_0\) of its matrix \(R\)
+to have norm at most two everywhere. For \(C=B[R]\),
+\begin{equation}\label{eq:scompare}
+                           \delta_C(z)\le 2s(z).
+\end{equation}
+Indeed, \(q_z C_z=q_z B_z R_0(z)\). For the least expansion of
+this product use the normalized preimage under \(R_0(z)\) of a
+minimizing unit vector for \(q_z B_z\).
+
+Take \(N_1,N_2\) as in \eqref{eq:fullneighborhoods} about \(K\),
+so that \(\theta=1\) on \(Y\cap N_2\), with the empty-set convention
+as before. Set \(Z=Y\setminus\inter N_1\) and \(t=1+\norm h\).
+On \(Z\), \(d_2<m\), and \eqref{eq:cost} and \eqref{eq:scompare}
+give \(12t\delta_C<24\delta<\zeta\). In the real case \(Z\)
+misses the real axis. Apply \Prop{prop:perturb} to \(C\), with
+a cutoff supported on \(Z\) and equal to one off \(\inter N_2\).
+Put \(B'=C+\Delta\), \(H=G+h\). On \(N_2\cap Y\) we have
+\(H=\pjet p\). Thus \eqref{eq:relativejets} applies to
+\(H-\pjet p\), and \eqref{eq:perturb} gives \(B'[vc]=0\)
+for \(c\in I_{N_2}\). Consequently \(B'[H]\in\cM_\Sigma(B')\).
+
+Finally, the target error is
+\[
+ B'[H]-e=(B[G]-e)+(C-B)[G]+C[h]+\Delta[G]+\Delta[h].
+\]
+We chose \(G\) to approximate \(e\) by \(B[G]\), then \(R\) close
+enough to the identity to make \(\norm{(C-B)[G]}\) arbitrarily small.
+By \eqref{eq:cost} and \eqref{eq:fibre-norm},
+\(\norm{C[h]}\le nM\eps\). On \(Z\) we have
+\((1+\norm{h(z)})\norm{\Delta_z}<\zeta\), and \(\Delta_z=0\)
+elsewhere. Since \(N_z\) is uniformly bounded, \eqref{eq:fibre-norm}
+gives
+\[
+ \norm{\Delta[G]}+\norm{\Delta[h]}
+                 \le C_0\zeta(1+\norm G_\infty)
+\]
+with \(C_0\) depending only on the action and the dimensions.
+Likewise \(B'\) is arbitrarily close to \(B\) and its prescribed
+restriction is unchanged. For each target and
+accuracy this gives a dense open approximation condition in the
+chosen space of extensions. As in \Thm{thm:extension}, intersecting
+over countably many dense targets and reciprocal integer errors gives
+exactly the generating extensions. The intersection is dense by Baire.
+\end{proof}

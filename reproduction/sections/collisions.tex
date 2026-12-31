@@ -1,0 +1,205 @@
+\section{Eigenvalue collisions without a projection bound}\label{sec:collisions}
+
+When spectral projections are unbounded, the coefficient action in
+\eqref{eq:scalar-action} may fail to preserve continuous states.
+We use \Thm{thm:extension} on compact parts of the graph where
+projections are bounded and multiply the resulting columns by a
+single continuous weight. The rate at which this weight tends to zero
+will depend on a countable list of polynomial approximations.
+
+\subsection{Generation of the kernel of a restriction}
+
+For a nonempty relatively open \(U\subset\Gamma\) put
+\[
+  \Lambda=\Gamma\setminus U,\qquad
+  I=\ker\big(E[\Gamma]\longrightarrow E[\Lambda]\big),\qquad
+  D_U=\sup_{z\in Y_\Gamma}\ \sum_{x:(x,z)\in U}
+                         \dim_\C\ker(A(x)-zI_n).
+\]
+For real systems take all sets symmetric. Weights depending on
+\((x,z)\) enter the construction of the input columns. The polynomial
+coefficients used subsequently still depend only on \(z\).
+
+\begin{lemma}\label{lem:weight}
+If \(M_\Gamma\) is bounded on every compact subset of \(U\), then
+there exist \(D_U+1\) columns in \(I\) with closed polynomial
+span \(I\). For a real system these columns can be chosen real.
+\end{lemma}
+
+\begin{proof}
+We first construct the admissible multipliers. For \(h\in C(\Gamma)\)
+compactly supported in \(U\), set
+\begin{equation}\label{eq:graphweight}
+        (L_h e)(x)=\sum_{z\in\Gamma_x}h(x,z)P_z^\Gamma(x)e(x).
+\end{equation}
+The formula in \eqref{eq:graphweight} takes values in \(Q_\Gamma(x)\).
+It defines a class in \(E[\Gamma]\) by the cluster argument for
+\eqref{eq:scalar-action}. At a retained center in \(U\), the
+projections are locally bounded and \(h\) has arbitrarily small
+oscillation in small product neighborhoods. At a center outside \(U\)
+the weights vanish nearby. Since each summand commutes with
+the induced matrix, \(L_h A_\Gamma=A_\Gamma L_h\).
+By \eqref{eq:est-quot},
+\begin{equation}\label{eq:weightedbound}
+ \norm{L_h e}\le n\sup_{(x,z)\in U}
+               |h(x,z)|M_\Gamma(x,z)\norm{e_{x,z}}.
+\end{equation}
+The definition and estimate extend to continuous \(h\) vanishing on
+\(\Lambda\) such that for each \(\eps>0\) some compact \(K\subset U\)
+satisfies \(|h|M_\Gamma<\eps\) on \(U\setminus K\).
+Multiply \(h\) by cutoffs compactly supported in \(U\)
+and equal to one on these compact sets. By \eqref{eq:weightedbound}
+the corresponding operators converge in norm, and on every single
+graph point the limit acts as multiplication by \(h(x,z)\).
+
+Exhaust \(U\) by increasing compact sets \(C_j\) with interiors
+relative to \(\Gamma\) covering \(U\). They can be taken symmetric
+in the real case. If \(\Lambda=\varnothing\) take \(C_j=\Gamma\).
+Let \(m=D_U+1\). The projections on \(E[C_j]\) are bounded for
+each \(j\) by \Lem{lem:quotnorm}, and \(D_{C_j}<m\). By
+\Thm{thm:extension} with empty prescribed set, generating \(m\)-tuples
+are a dense \(G_\delta\) in each quotient. The restrictions from
+\(E[\Gamma]^m\) are continuous open surjections, also on the real
+forms by averaging lifts. Pulling back these dense open conditions
+and using Baire, choose a single tuple \(V\) generating on every
+\(C_j\).
+
+For complex systems let \((e_j)\) list a countable dense subset
+of \(I\), each member repeated infinitely often. For real systems
+choose \(V\) real and use such a list in the fixed real subspace
+\(I_{\R}=\{e\in I:\bar e=e\}\).
+Choose \(p^{[j]}\in\F[z]^m\) so that
+\[
+     r_j=\sum_i p^{[j]}_i(A_\Gamma)V_i-e_j,\qquad
+                  \norm{r_j|_{C_j}}<2^{-j}.
+\]
+The full norm of \(r_j\) can be large. After choosing these
+polynomials, take a continuous \(0\le h\le1\), positive on \(U\)
+and zero on \(\Lambda\), satisfying
+\begin{equation}\label{eq:weighttail}
+ hM_\Gamma\le 1\quad\text{on }U,\qquad
+ hM_\Gamma\le\frac{2^{-j}}{1+\norm{r_j}}
+                  \quad\text{on }U\setminus C_j\quad(j\ge1).
+\end{equation}
+To construct it use a locally finite partition of unity on \(U\)
+subordinate to relatively compact open sets with closures in
+interiors of some \(C_j\). On each such set \(M_\Gamma\) is bounded
+and only finitely many of the second bounds can apply. Take a
+sufficiently small positive constant there and combine by the
+partition. Since \(M_\Gamma\ge1\), the extension by zero is continuous
+at \(\Lambda\). Reflection averaging is possible in the real case.
+
+Put \(B_i=L_h V_i\). The columns lie in \(I\), and
+\begin{equation}\label{eq:weightedr}
+ \Big\|\sum_i p^{[j]}_i(A_\Gamma)B_i-L_h e_j\Big\|
+                 =\norm{L_h r_j}\le n\,2^{-j}.
+\end{equation}
+Indeed, on \(C_j\) each class \((r_j)_{x,z}\) has norm less than
+\(2^{-j}\) by \eqref{eq:est-quot} applied to the restriction. On
+\(U\setminus C_j\) we use \(\norm{(r_j)_{x,z}}\le\norm{r_j}\)
+and the second bound in \eqref{eq:weighttail}. This proves
+\eqref{eq:weightedr} by \eqref{eq:weightedbound}. Since each
+target recurs infinitely often, the closed complex polynomial span
+contains \(L_h I\). In the real case we first obtain \(L_h I_\R\)
+with real polynomials and then use \(I=I_\R+\ii I_\R\).
+
+It remains to show \(\cl{L_h I}=I\). Take a decreasing sequence of
+closed neighborhoods of \(\Lambda\) in \(\Gamma\) with intersection
+\(\Lambda\). By \eqref{eq:decreasing}, classes vanishing on one
+such neighborhood are dense in \(I\). Given such a class \(e\),
+choose a cutoff \(\chi\) compactly supported in \(U\) and equal to
+one off that neighborhood's interior. Then \(L_{\chi/h} e\in I\)
+and \(L_h L_{\chi/h} e=e\) by evaluation at each graph point. If
+\(\Lambda=\varnothing\) we use \(\chi=1\). This proves the density
+without requiring uniformly bounded operators for cutoffs approaching
+one on \(U\).
+\end{proof}
+
+\subsection{How many restrictions are needed?}
+
+For a closed graph \(\Gamma\) we retain precisely the closed set
+\begin{equation}\label{eq:badgraph}
+ \Delta(\Gamma)=\{\xi\in\Gamma: M_\Gamma\text{ is unbounded on
+ every relative neighborhood of }\xi\}.
+\end{equation}
+The use of the projections of the current quotient is essential. A
+large norm there requires another \emph{retained} eigenvalue of the
+same matrix nearby.
+
+\begin{lemma}\label{lem:double}
+If each \((x,z)\in\Gamma\) has algebraic multiplicity at least \(a\)
+as a root of the characteristic polynomial of \(A(x)\), then each
+point of \(\Delta(\Gamma)\) has algebraic multiplicity at least \(2a\).
+\end{lemma}
+
+\begin{proof}
+Let \((x_j,z_j)\to(x,z)\) in \(\Gamma\), with
+\(M_\Gamma(x_j,z_j)\to\infty\). The distance from \(z_j\) to the
+other retained roots of \(A(x_j)\) must tend to zero, counting
+distance to the empty set as infinite. Otherwise a subsequence
+admits circles about \(z_j\) of one fixed positive radius \(r\)
+with all other retained roots at distance at least \(2r\) from
+\(z_j\). On \(Q_\Gamma(x_j)\) the induced matrices have dimension
+at most \(n\) and norm at most \(\norm A_\infty\). On each circle
+the absolute determinant of the resolvent denominator is at least
+\(r^{\dim Q_\Gamma(x_j)}\), and the adjugate is uniformly bounded
+in orthonormal coordinates. Formula \eqref{eq:riesz} would give a
+uniform projection bound. Thus a second retained root at the same
+\(x_j\) also tends to \(z\). A fixed disk isolating \(z\) at \(x\)
+has locally constant total multiplicity by the rank of
+\eqref{eq:riesz}. For large \(j\) it contains both roots, proving
+the estimate. Every point in \eqref{eq:badgraph} admits such a
+sequence.
+\end{proof}
+
+Combining the two lemmas proves the finite-input criterion and gives
+a more precise bound than \eqref{eq:inputbound}.
+
+\begin{proof}[Proof of \Thm{thm:finite}]
+Necessity and the lower bound follow from \Prop{prop:rank}. Since
+\(\#X_z\le d(z)\le n\#X_z\), the two finiteness conditions agree.
+Suppose \(D<\infty\), and set
+\[
+       \Gamma_0=\Sigma,\qquad
+       \Gamma_{i+1}=\Delta(\Gamma_i),\qquad
+       U_i=\Gamma_i\setminus\Gamma_{i+1}.
+\]
+By \Lem{lem:double} each retained root in \(\Gamma_i\) has algebraic
+multiplicity at least \(2^i\). Thus the number of nonempty graphs
+is at most \(1+\lfloor\log_2 a_*\rfloor\).
+Let \(\Gamma_N\) be the first empty graph. For \(0\le i<N\) write
+\[
+  q_i:E[\Gamma_i]\longrightarrow E[\Gamma_{i+1}]
+\]
+for the restriction. On compact subsets of \(U_i\), \(M_{\Gamma_i}\)
+is bounded by a finite cover. By \Lem{lem:weight} we can therefore
+generate \(\ker q_i\) with \(D_{U_i}+1\) columns for each nonempty
+\(U_i\). Lift these columns to \(E\), taking real lifts for
+real systems by averaging, and collect all the lifts in a tuple \(B\).
+
+For \(0\le i\le N\) let
+\[
+ \cM_i=\cM_{\Gamma_i}(B|_{\Gamma_i})\subset E[\Gamma_i]
+\]
+be the closed complex polynomial span of the restricted columns
+under \(A_{\Gamma_i}\). For \(i<N\) it contains \(\ker q_i\) by
+construction. Hence \(q_i^{-1}(q_i(\cM_i))=\cM_i\), so \(q_i(\cM_i)\)
+is closed by the quotient property in \Lem{lem:quotnorm}. Since
+\(q_i A_{\Gamma_i}=A_{\Gamma_{i+1}}q_i\), the image of the polynomial
+span before closure is exactly the polynomial span at stage \(i+1\).
+Since \(q_i\) is continuous and \(q_i(\cM_i)\) is closed, we obtain
+\(q_i(\cM_i)=\cM_{i+1}\).
+
+Starting with \(\cM_N=E[\varnothing]=0\), we obtain
+\(\cM_i=q_i^{-1}(\cM_{i+1})=E[\Gamma_i]\) by descending induction.
+Thus \(B\) generates on \(\Sigma\), also over the reals by averaging
+the approximants for real targets. Consequently
+\[
+          m_*(A)\le \sum_{i:U_i\ne\varnothing}(D_{U_i}+1)
+                 \le (1+\lfloor\log_2 a_*\rfloor)(D+1).
+\]
+The bounded-projection statement follows from
+\Thm{thm:extension} as explained in \Sec{sec:bounded}. For each
+\(m\ge m_*(A)\) we can append zero columns to an optimal tuple
+and apply \Prop{prop:generic}.
+\end{proof}

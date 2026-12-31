@@ -1,0 +1,371 @@
+\section{Choosing columns with bounded spectral projections}\label{sec:bounded}
+
+Assume that \(\Gamma\subset\Sigma\) is closed, \(D_\Gamma\le m\)
+and \(M_\Gamma\) is bounded. Write \(Y'=Y_\Gamma\), and use the
+action \eqref{eq:action}. Our aim is to perturb the columns so
+that the error \(vc\) in \eqref{eq:relativejets} contributes zero
+to the state. We first do this on a compact set of spectral values.
+Allowing a variable bound on the perturbation will be useful at the
+critical number of inputs.
+
+\subsection{Relations among the columns at a spectral value}
+
+For \(z\in Y'\) set
+\begin{equation}\label{eq:second}
+ d_{\Gamma,2}(z)=\dim\big(N_z E_\Gamma(z)/N_z^2 E_\Gamma(z)\big).
+\end{equation}
+This counts the retained Jordan chains of length at least two,
+including all parameter points over \(z\). Write \(q_z\) for the map
+from \(E_\Gamma(z)\) onto \(E_\Gamma(z)/N_z E_\Gamma(z)\).
+For \(B\in E[\Gamma]^m\), \(B_z a\) denotes the linear action
+on constant vectors \(a\in\C^m\), with values in \(E_\Gamma(z)\).
+We reserve \(B_z[v]\) for the action on jets in \Def{def:jet},
+and use the same convention for perturbations of \(B\).
+Define \(\delta_B\) on \(Y'\) by \eqref{eq:delta} with the retained
+rows. Then
+\begin{equation}\label{eq:qmin}
+ \delta_B(z)=\min_{|a|=1}\norm{q_z B_z a}.
+\end{equation}
+For each retained \((x,z)\), the \(x\)-summand of
+\(E_\Gamma(z)/N_z E_\Gamma(z)\) is isometric to
+\(\C^n/(A(x)-zI)\C^n\), since
+\(\ker P_z(x)\subset (A(x)-zI)\C^n\).
+Its norm is the maximum over unit left eigenrows. The direct sum
+uses the maximum norm.
+
+A vector \(v=\sum_{j<L}v_j u^j\in\bR^m\) with \(v_0\ne0\) has a
+left inverse, since a scalar jet is a unit precisely when its
+constant term is nonzero. We use the space
+\[
+  \cV=\{v\in\bR^m:v_0\ne0\}/\bR^\times,\qquad
+                v\sim v c\quad(c\in\bR^\times).
+\]
+The charts divide all entries by an invertible component. The
+condition \(B_z[v]=0\) depends only on the class \([v]\), as
+multiplication by \(c\) acts invertibly through \(u\mapsto N_z\).
+Each class has a leading line \(\C v_0\). For a unit vector \(a\)
+on this line there is a unique representative with \(a^*v=1\)
+in \(\bR\), obtained by
+dividing by \(a^*v\). Its constant term is \(a\).
+Scale the higher coefficients of this normalized representative
+to zero. Changing \(a\) by a phase multiplies the whole
+representative by that phase, so this defines a deformation
+retraction of \(\cV\) onto \(\mathbb{CP}^{m-1}\). In particular it is
+path connected and simply connected. For the latter fact one can
+lift a loop of lines to unit vectors, closing the lift by adjusting
+its phase, and fill it on the unit sphere when \(m\ge2\). For \(m=1\)
+the space is a point. Real classes have real representatives and
+the corresponding real space is path connected.
+
+Fix a positive continuous function \(t\ge1\) on a compact
+\(Z\subset Y'\). For \(\rho_0>0\) let
+\begin{equation}\label{eq:choices}
+ \mathcal W_{\rho_0}(z)=
+ \big\{[v]\in\cV:\ \exists D_0:\C^m\to E_\Gamma(z),\
+       t(z)\norm{D_0}<\rho_0,\quad (B_z+D_0)[v]=0\big\}.
+\end{equation}
+In \eqref{eq:choices}, \(D_0\) is linear and its columns act on jets using \(N_z\),
+just as those of \(B_z\) do. We need paths and fillings in these
+sets, including when an equation can be solved only with very large
+higher coefficients of \(v\).
+
+\begin{lemma}\label{lem:paths}
+Suppose \(B\) satisfies the joint rank condition on \(\Gamma\).
+The sets \(\mathcal W_{\rho_0}\) have open graph relative to \(Z\).
+At a point \(z\) with \(d_\Gamma(z)<m\), each is nonempty, path
+connected and simply connected. At a real such point with real
+data, the choices with real \(v,D_0\) are nonempty and path connected.
+
+At a point with \(d_\Gamma(z)=m\) and \(d_{\Gamma,2}(z)<m\), if
+\(2t(z)\delta_B(z)<\rho_0\), the set \(\mathcal W_{\rho_0}(z)\)
+is nonempty and any two of its points can be joined in
+\(\mathcal W_{5\rho_0}(z)\).
+\end{lemma}
+
+\begin{proof}
+For openness lift a feasible \(D_0\) to columns \(D\in E[\Gamma]^m\).
+In a chart choose representatives \(v\) and left inverses \(b\)
+continuously, with \(bv=1\). For a fixed nearby class the columns
+\begin{equation}\label{eq:repair}
+              D_j-\rho(b_j)(B+D)[v]
+\end{equation}
+restore the exact relation at every point, with the chart entries
+viewed as constant jets. At the original class and point \(z\)
+we have \((B_z+D_0)[v]=0\). Thus the subtracted term
+\(\rho(b_j)(B+D)[v]\) vanishes on that fibre, and the resulting
+columns there are exactly \(D_0\). Upper semicontinuity of fibre norms and
+continuity in the chart keep the strict bound locally. For operator
+norms one uses compactness of the ordinary unit sphere of \(\C^m\).
+The same formula works for continuous families in a chart. At a
+fixed point the feasible corrections are convex for a given class.
+Consequently along a path or loop of feasible classes we can choose
+corrections continuously by local choices and a partition of unity.
+
+We detail the finite-dimensional perturbations used below.
+For a complex \(p\times q\) matrix with \(p\le q\) the stratum of
+rank \(r<p\) has real codimension \(2(p-r)(q-r)\). In a chart
+with an invertible \(r\)-minor this follows by expressing the
+opposite block by the other three blocks. For real matrices the
+codimension is \((p-r)(q-r)\). On a point, path, circle or disk
+of real dimension strictly below these codimensions a continuous
+matrix can be perturbed arbitrarily little to full row rank.
+Indeed, first approximate by a piecewise smooth map. The constant
+shifts for which it meets a rank stratum lie in countably many
+images of smooth maps of dimension smaller than the matrix space,
+and hence have measure zero. If full rank already holds on a
+closed part, choose a small neighborhood where it persists, and
+cut off the perturbation there, keeping the closed part fixed.
+Whenever the matrix entries are obtained by a continuous family
+of surjective linear maps of free columns, the perturbations lift
+by continuous right inverses, for instance \(T^*(TT^*)^{-1}\)
+in Euclidean coordinates. No uniform bound over different \(z\)
+is used.
+
+For the rest of the proof fix \(z\) and abbreviate \(N_z,E_\Gamma(z)\)
+by \(N_0,E_0\). Let \(C=B_z+D_0\). We identify a list of ordinary
+columns in \(E_0\) with the \(\bR\)-linear map from \(\bR^m\)
+specified by their images of the standard basis, where \(u\) acts
+on \(E_0\) by \(N_0\). Thus a change of basis in \(\bR^m\) and
+its inverse act continuously on lists of ordinary columns.
+If \(q_z C\) has full row rank,
+then \(C\) generates \(E_0\) over \(\bR\) by the iteration in
+\Lem{lem:module}. More generally, if the map
+\begin{equation}\label{eq:secondmap}
+ \C^m\longrightarrow N_0 E_0/N_0^2 E_0,\qquad
+     a\longmapsto N_0 C a\bmod N_0^2 E_0
+\end{equation}
+has full row rank, the same iteration on \(N_0 E_0\) shows that
+\(b\mapsto N_0 C[b]\) maps \(\bR^m\) onto \(N_0 E_0\).
+In either case a unit \(a\in\ker q_z C\) lifts to a
+relation \(v=a+u b\) by solving
+\begin{equation}\label{eq:higher}
+                        N_0 C[b]=-C a .
+\end{equation}
+
+\Case{Case 1. \(d_\Gamma(z)<m\)}
+With \(D_0=0\) there is a unit kernel vector, hence a relation by
+\eqref{eq:higher}. For path connectedness start with two given
+classes, and for simple connectedness with a loop. Choose corrections
+on this boundary as above. Keeping the classes fixed, we can make
+\(q_z C\) surjective on the boundary by an arbitrarily small
+perturbation. To see the available freedom, complete the given \(v\)
+to a basis over \(\bR\) by adjoining an ordinary orthonormal basis
+of the orthogonal complement of its leading line. This is an
+invertible matrix over \(\bR\) because its constant term is
+invertible. In this basis the first column of the map is zero and
+the other \(m-1\ge d_\Gamma(z)\) columns are free. After perturbing
+them, transform back. Along a complex loop continuous unit
+representatives and orthonormal frames exist by successive orthogonal
+projection on short intervals, correcting the end frames by a path
+in the unitary group. Thus the boundary perturbation is permitted
+by the codimension calculation. In the real case the boundary consists
+only of two points.
+
+Extend the corrections to the interval or disk in their open norm ball
+by convexity, then perturb in the interior relative to the boundary.
+All \(m\) columns are now free, so full rank of \(q_z C\) is possible
+on the whole interval or disk, including over \(\R\) for the interval.
+Its kernel admits a continuous frame there. For example, project an
+initial frame along a straight contraction in uniformly small steps
+and orthonormalize after each step. In this frame the boundary lines
+extend, by path connectedness of real or complex projective space in
+the interval case, and simple connectedness of complex projective
+space in the disk case. Lift the extended lines to continuous unit
+vectors \(a\) by the same projection construction. Normalize the
+prescribed boundary representatives using \(a^*v=1\). Extend their
+higher coefficients arbitrarily and correct the residual in
+\eqref{eq:higher} by a continuous right inverse. The residual is zero
+on the boundary. This gives the required paths and fillings.
+
+\Case{Case 2. \(d_\Gamma(z)=m\) and \(d_{\Gamma,2}(z)<m\)}
+Take a minimizing unit vector \(a\) in \eqref{eq:qmin}. Lift
+\(-q_z B_z a\) to \(e\in E_0\) with
+\(\norm e\le 2\delta_B(z)\) and use \(D_0=e a^*\).
+Then \(q_z C a=0\). Complete \(a\) to an orthonormal basis of
+\(\C^m\). Keeping \(Ca\) fixed, we can perturb \(C\) arbitrarily
+little on \(a^\perp\) to make \eqref{eq:secondmap} surjective.
+Indeed \(N_0:E_0\to N_0 E_0/N_0^2 E_0\) is onto after composition
+with the quotient map, and \(m-1\ge d_{\Gamma,2}(z)\).
+The strict inequality \(2t(z)\delta_B(z)<\rho_0\) leaves room for
+this perturbation. Now \eqref{eq:higher} gives nonemptiness.
+
+Given two feasible classes, first use the basis change of Case~1 at
+each endpoint, this time arranging surjectivity of
+\eqref{eq:secondmap} while retaining the prescribed relation.
+Let their corrections be \(D_1,D_2\) and their leading unit vectors
+\(a_1,a_2\), phased so that \(\Re(a_1^*a_2)\ge0\).
+For \(0\le s\le1\) put
+\[
+ a_s'=(1-s)a_1+s a_2,\qquad
+ D_s'=\big((1-s)D_1a_1+sD_2a_2\big)\frac{(a_s')^*}{|a_s'|^2}.
+\]
+Then \(|a_s'|\ge1/\sqrt2\), \(q_z(B_z+D_s')a_s'=0\), and
+\(t(z)\norm{D_s'}<2\rho_0\). Join the end corrections back to
+\(D_1,D_2\) by segments with the corresponding \(a_i\) fixed.
+Along the resulting path perturb only on the orthogonal complement
+of the leading vector, keeping both endpoints fixed. The complex
+codimension calculation on a path gives full row rank in
+\eqref{eq:secondmap} throughout, within \(5\rho_0\) after weighting.
+Normalize the leading vectors and extend the higher coefficients
+by \eqref{eq:higher} as in Case~1. This joins the given classes.
+\end{proof}
+
+\subsection{A perturbation on a compact spectral set}
+
+We combine the paths and fillings at individual spectral values
+to choose a continuous direction to which \Thm{thm:relativejets}
+applies. The weight \(t\) controls the allowable change of columns.
+
+\begin{proposition}\label{prop:perturb}
+Suppose \(B\) satisfies the joint rank condition on \(\Gamma\).
+Given a compact \(Z\subset Y'\), a continuous \(t:Z\to[1,\infty)\)
+and \(\zeta>0\), suppose \(Z\cap S_\Gamma\) has empty planar interior and
+\begin{equation}\label{eq:perturb-assume}
+ d_{\Gamma,2}(z)<m,\qquad
+         12t(z)\delta_B(z)<\zeta\qquad(z\in Z).
+\end{equation}
+For real data suppose also that \(Z,t\) are symmetric and
+\(d_\Gamma(z)<m\) on \(Z\cap\R\).
+For every continuous \(0\le\chi\le1\) supported in \(Z\), symmetric
+in the real case, there are columns \(\Delta\in E[\Gamma]^m\) and
+a \(v\) satisfying \Thm{thm:relativejets} such that
+\begin{equation}\label{eq:perturb}
+ \begin{aligned}
+ \Delta_z&=0 &&(\chi(z)=0),\\
+ t(z)\norm{\Delta_z}&<\zeta &&(z\in Z),\\
+ (B+\Delta)_z[v(z)]&=0 &&(\chi(z)=1).
+ \end{aligned}
+\end{equation}
+For real data we can take real \(\Delta\) and symmetric \(v\).
+\end{proposition}
+
+\begin{proof}
+Put \(\rho_0=\zeta/6\). By \eqref{eq:perturb-assume},
+\(2t\delta_B<\rho_0\) on \(Z\). Outside \(Z\), in a large rectangle
+containing \(Y'\), set both \(\mathcal W_{\rho_0}\) and
+\(\mathcal W_{5\rho_0}\) equal to \(\cV\).
+The graphs remain open. We adapt the triangulation in
+\Lem{lem:avoidance} using the local conclusions of \Lem{lem:paths}.
+Choose constants in \(\mathcal W_{\rho_0}\) on a closed cover and
+join every incident pair by a path in \(\mathcal W_{5\rho_0}\)
+on a smaller neighborhood. As before, choose
+a sufficiently fine triangulation so that each boundary loop is
+allowed on its entire triangle. At an interior point outside
+\(Z\cap S_\Gamma\), the larger choice set is simply connected.
+A filling there extends to a small similar triangle by openness, and
+the radial extension of the boundary values completes the selection.
+
+In the real case triangulate the upper half of a symmetric rectangle,
+with the real axis a union of edges. Take real constants at real
+centers and use the strict rank inequality there to join incident
+pairs by real paths. Choose all cover sets and neighborhoods with
+nonreal centers disjoint from the real axis. Thus the vertex values and edge paths on the real axis are real.
+Reflection completes the construction.
+The continuous field of leading lines on the rectangle has a continuous
+unit representative, by successive orthogonal projection along a
+contraction to a point. In the symmetric case contract to a real point
+and start with a real vector. Normalization by \(a^*v=1\) now lifts the
+classes to actual continuous vectors.
+
+Restrict to \(Y'\) and perturb this vector slightly to a \(v\) as in
+\Thm{thm:relativejets}. On \(Z\) its constant term stays nonzero and
+its class stays in \(\mathcal W_{\zeta}\), by compactness and the open
+graph. To realize the corrections, lift at each center a feasible
+matrix of fibre columns to \(E[\Gamma]^m\). Use \eqref{eq:repair}
+with \(v\) varying continuously and with a continuous left inverse,
+for instance \(v_0^*/(v_0^*v)\) where \(v_0\ne0\).
+On a neighborhood in \(Z\) the equation holds and the weighted
+norm is strictly less than \(\zeta\). Extend the scalar jet
+coefficients from smaller closed neighborhoods to \(Y'\) and use a
+finite partition of unity on \(Z\), with the weights extended to \(Y'\).
+The equations are linear in the corrections for fixed \(v\) and
+the norm constraints are convex. In the real case average with
+the conjugate construction. Finally multiply by \(\pi(\chi)\).
+This proves \eqref{eq:perturb}.
+\end{proof}
+
+\subsection{Extension from the saturated spectrum}
+
+Suppose columns have already been prescribed over a compact set
+\(K\) containing every saturated value. If their classes generate
+on \(\Gamma(K)\), we can first approximate a target there and then
+perturb only outside \(K\). The restriction in \(E[\Gamma(K)]^m\)
+stays fixed throughout.
+
+\begin{theorem}\label{thm:extension}
+Let \(D_\Gamma\le m\) and \(M_\Gamma\) be bounded. Let \(K\subset\C\)
+be compact with connected complement and \(S_\Gamma\subset K\).
+In the real case take \(K\) symmetric. A generating \(m\)-tuple
+exists on \(\Gamma\) if and only if one exists on \(\Gamma(K)\).
+For each \(B^0\) generating on \(\Gamma(K)\), the generating
+extensions form a dense \(G_\delta\) in
+\(\{B\in E[\Gamma]^m:B|_{\Gamma(K)}=B^0\}\), with both the
+prescription and the extensions taken over the given field.
+\end{theorem}
+
+\begin{proof}
+Restriction commutes with the polynomial action, proving necessity.
+For sufficiency fix \(B^0\) and a nonempty relatively open subset
+of its extensions. Every retained left eigenfunctional at
+\(z\in Y'\cap K\) vanishes on the discarded subspaces and so
+descends to \(E[\Gamma(K)]\). As in the proof of \Prop{prop:rank},
+if it annihilates \(B^0\), it annihilates the dense polynomial
+span and is zero.
+Thus every extension meets the joint rank condition over \(K\).
+Since \(d_\Gamma<m\) outside \(F=Y'\cap K\),
+\Prop{prop:genericrank} gives an extension \(B\) in the chosen open
+subset with joint rank everywhere.
+
+Given a target \(e\) and a desired error, choose \(p_0\) so that
+\(e-B[\pjet p_0]\) is small on \(\Gamma(K)\). In particular
+the fibre errors are small on \(Y'\cap K\), hence also throughout
+a neighborhood of \(K\) in the plane intersected with \(Y'\).
+Choose compact neighborhoods
+\begin{equation}\label{eq:fullneighborhoods}
+           K\subset\inter N_1\subset N_1\subset\inter N_2
+\end{equation}
+in this neighborhood, both with connected complement. We can fill
+the bounded components of the complements of successively small
+closed distance neighborhoods of \(K\). These filled neighborhoods
+decrease to \(K\), since any point outside \(K\) has a path to
+infinity at positive distance from \(K\). For empty \(K\) take
+\(N_1=N_2=\varnothing,\ p_0=0\). All choices respect reflection
+for real data and targets.
+
+By \Lem{lem:module} we can choose \(G\in I_{N_2}^m\) such that
+\(B[\pjet p_0+G]\) approximates \(e\) to less than half the desired
+error. Indeed, approximate the residual first with unrestricted
+coefficients, then multiply those coefficients by a scalar cutoff
+which vanishes on \(N_2\) and is one outside the neighborhood of
+small residual. The error is controlled by \eqref{eq:fibre-norm},
+taking the initial errors sufficiently small.
+
+Apply \Prop{prop:perturb} to \(Z=Y'\setminus\inter N_1\) with
+\(t=1\) and \(\chi\) supported in \(Z\), equal to one off
+\(\inter N_2\). On \(Z\) we have \(d_\Gamma<m\), hence
+\(\delta_B=0\). The budget \(\zeta\) can be arbitrarily small. Set \(B'=B+\Delta\).
+The restriction has been preserved and \(\norm{\Delta_j}\le nM\zeta\)
+by \eqref{eq:fibre-norm}. Since \(p_0,G\) were fixed first,
+\(B'[\pjet p_0+G]\) remains within the desired error and \(B'\)
+stays in the prescribed open subset. By \eqref{eq:perturb},
+\(B'[vc]=0\) for \(c\in I_{N_2}\). Applying
+\eqref{eq:relativejets} to \(G\) gives
+\[
+                    B'[\pjet p_0+G]\in\cM_\Gamma(B').
+\]
+The extension \(B'\) may depend on the target and tolerance. For
+each such request the existence of a polynomial approximation with
+strictly smaller error is open in the columns. We have proved density
+of this open condition in the affine space. Intersecting for a
+countable dense family of targets and reciprocal integer errors
+gives a dense \(G_\delta\) of tuples, each generating for all targets.
+For real data one takes real targets and polynomials in this argument,
+then complexifies.
+\end{proof}
+
+In particular one may take for \(K\) the closure of the saturated
+set with its bounded complementary components filled in. If \(m>D_\Gamma\)
+one may take \(K=\varnothing\). This proves the bounded-projection
+part of \Thm{thm:finite} for \(\Gamma=\Sigma\), since \(E[\Sigma]=E\)
+and \Prop{prop:krylov} identifies the closed polynomial span with
+the reachable closure.

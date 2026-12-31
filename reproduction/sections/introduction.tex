@@ -1,0 +1,305 @@
+\begin{abstract}
+We study uniform approximation of continuous terminal states by a
+common control for a family of linear systems. We prove that a
+continuous drift on a compact metric space admits finitely many
+continuous input columns giving controllability precisely when
+the number of parameter points sharing an eigenvalue is uniformly
+bounded. With bounded spectral projections, the minimum in this case
+is the largest sum of geometric multiplicities at a common eigenvalue
+or one more. We distinguish these possibilities for semisimple
+matrices and for a class with
+variable Jordan structure. On compact subsets of \(\mathbb R^k\)
+with interior, \(k\ge2\), we prove that a controllable \(C^s\) pair
+exists exactly when \(k=2\) and there are at least \(s+2\) inputs,
+with even state dimension required over the reals. The highest
+derivatives can be Lipschitz. We also determine the minimum number of
+columns for simultaneous polynomial approximation on a rectangle.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+For a single finite-dimensional linear system, the least number of input
+columns that can give controllability is the largest geometric multiplicity
+of an eigenvalue. If several systems share the same control, one applies
+this observation to their direct sum. For a continuum of systems the
+finite sums still give necessary conditions, but polynomial approximation
+on the spectrum also enters the problem
+\cite{DirrSchoenlein,LiZhangTie,Chen}. We ask when finitely many columns
+suffice and how the answer changes with the regularity of the coefficients.
+
+Let \(X\) be a nonempty compact metric space and \(\F=\R\) or \(\C\).
+For positive integers \(n,m\), consider
+\begin{equation}\label{eq:system}
+ \dot{\xi}(t,x)=A(x)\xi(t,x)+B(x)u(t),\qquad \xi(0,x)=0,\qquad x\in X,
+\end{equation}
+with \(A\in C(X,\F^{n\times n})\) and \(B\in C(X,\F^{n\times m})\).
+We call the pair \emph{uniformly ensemble controllable} if for every
+\(T>0\), \(f\in C(X,\F^n)\) and \(\eps>0\) there is a piecewise constant
+\(u:[0,T]\to\F^m\) with
+\(\sup_{x\in X}|\xi(T,x)-f(x)|<\eps\).
+The control is common to all parameters. Its amplitude and number of
+switches may depend on \(T,f,\eps\).
+
+\subsection{How many columns does a fixed drift require?}
+
+Write \(m_*(A)\) for the least number of continuous columns giving
+uniform ensemble controllability, with value \(+\infty\) if there are none.
+We compute spectra and multiplicities over \(\C\) in both cases. Put
+\begin{equation}\label{eq:multiplicity}
+ \begin{aligned}
+ Y&=\bigcup_{x\in X}\sigma(A(x)), & X_z&=\{x:z\in\sigma(A(x))\},\\
+ d(z)&=\sum_{x\in X_z}\dim_{\C}\ker(A(x)-zI), & D&=\sup_{z\in Y}d(z).
+ \end{aligned}
+\end{equation}
+An infinite fibre \(X_z\) contributes \(+\infty\).
+Let \(a_*\) be the largest algebraic multiplicity of one eigenvalue of
+one matrix \(A(x)\). By a spectral projection we mean the projection
+\(P_z(x)\) onto the entire generalized eigenspace at \(z\) along the other
+generalized eigenspaces. We say the projections are bounded if
+\(\sup_{x\in X,\ z\in\sigma(A(x))}\norm{P_z(x)}<\infty\).
+
+For compact planar parameter sets, Dirr and Sch\"onlein
+\cite[v2, Proposition~4(b), p.~17]{DirrSchoenlein} recall that uniform
+ensemble reachability with \(m\) columns requires \(\#X_z\le m\)
+for every \(z\). They cite Lemma~1 of Helmke and Sch\"onlein
+(their reference~25). We prove a converse for arbitrary compact metric
+\(X\) when both the number and the choice of continuous columns are free.
+
+\begin{mainthm}\label{thm:finite}
+For every continuous \(A\) as in \eqref{eq:system},
+\[
+ m_*(A)<\infty\quad\Longleftrightarrow\quad
+ \sup_{z\in Y}\# X_z<\infty\quad\Longleftrightarrow\quad D<\infty.
+\]
+If \(D<\infty\), then
+\begin{equation}\label{eq:inputbound}
+ D\le m_*(A)\le (1+\lfloor\log_2 a_*\rfloor)(D+1).
+\end{equation}
+If also the spectral projections are bounded, then
+\(m_*(A)\in\{D,D+1\}\).
+
+For every \(m\ge m_*(A)\), the controllable choices of \(B\) form
+a \(G_\delta\) in \(C(X,\F^{n\times m})\) with the uniform norm.
+This set is dense if and only if \(\F=\C\) or
+\(\{z\in Y\cap\R:d(z)=m\}\) contains no nondegenerate interval.
+\end{mainthm}
+
+The bound with \(D+1\) for bounded projections allows arbitrary changes
+in Jordan type. The main approximation problem is to prescribe the
+values and derivatives of the same polynomials at every spectral
+value. We construct continuous real functions \(\phi\) on intervals
+such that, along the graph \(x+\ii\phi(x)\), polynomial values and
+any finite list of derivatives can approximate independent data.
+By joining approximations on translates of one such graph, we show how
+one additional column can serve all the Jordan chains. When projections
+are unbounded we work on successive closed subsets of the graph
+\(\{(x,z):x\in X_z\}\). A loss of local boundedness at the next stage
+at least doubles the minimum algebraic multiplicity. This accounts for
+the logarithm in \eqref{eq:inputbound}.
+
+Once existence is known, complex density also follows from results
+on multicyclic operators \cite[Theorems~4 and~10]{EMZ}, as explained
+in the discussion of \Prop{prop:generic}. Our direct proof by
+polynomial changes of columns treats both fields and identifies the
+sign obstruction on a real interval.
+
+For a prescribed \(m\), \Thm{thm:defect} characterizes density
+without a projection bound. It tests multiplication by a separating
+family of scalar functions using normalized residuals of polynomial
+matrices evaluated at \(A\). This requires an infimum over all
+polynomial degrees. With bounded projections we can often decide
+existence from the geometry of compact spectral sets and, over
+\(\R\), a rank condition.
+
+To decide whether \(m=D\) suffices for semisimple matrices, one must
+keep track of what happens when distinct parameter points approach one
+another. Write \(E=C(X,\C^n)\). For each \(z\) with \(X_z\) finite,
+let \(\cL_z\) be the space of functionals on \(E\) of the form
+\begin{equation}\label{eq:rows}
+ \ell(e)=\sum_{x\in X_z} b_x e(x),\qquad
+ b_x\in\C^{1\times n},\qquad b_x A(x)=z b_x .
+\end{equation}
+For \(z\) with \(d(z)=m\) and for each \(\eta>0\), put
+\begin{equation}\label{eq:BL}
+ s_m(z)=\min_{\ell\in\cL_z,\ \norm{\ell}=1}
+ \ \sup_{\norm{e}_\infty\le1,\ \Lip(e)\le1}|\ell(e)| ,
+ \qquad K_\eta=\{z\in Y:d(z)=m,\ s_m(z)\ge\eta\}.
+\end{equation}
+Here \(\norm{\ell}\) is the dual norm for the uniform norm. If \(D\le m\),
+then \(K_\eta\) is compact for each \(\eta>0\) by \Lem{lem:compacttests}.
+These sets record uniform separation of left eigenfunctionals by a
+bounded equicontinuous family of states.
+When \(D\le m\), the \emph{real-spectrum rank condition} requires
+one real continuous \(n\times m\) matrix \(B_{\R}\) for which
+\[
+  \ell\longmapsto(\ell((B_{\R})_j))_{j=1}^m
+ \quad\text{is injective on }\cL_z\quad(z\in Y\cap\R).
+\]
+The subscript \(j\) denotes a column. This is a simultaneous rank condition,
+with no polynomial approximation requirement.
+
+\begin{mainthm}\label{thm:critical}
+Suppose that \(A(x)\) is diagonalizable over \(\C\) for every \(x\)
+and that the spectral projections are bounded. Then \(m_*(A)\le m\)
+if and only if \(D\le m\), every \(K_\eta\), \(\eta>0\), has empty
+interior and connected complement in \(\C\), and, over \(\R\), the
+real-spectrum rank condition holds.
+\end{mainthm}
+
+With bounded projections, \Thm{thm:criticalplus} also treats Jordan
+blocks. Write \(d_2(z)\) for the number of chains of length at least
+two, summed over \(X_z\). That theorem assumes \(d_2(z)<m\) on \(Y\)
+for complex systems and on \(Y\setminus\R\) for real systems.
+Over \(\R\) the criterion then includes one further test on the
+axis, excluding nondegenerate intervals on which \(d_2=m\).
+For either field, even without a projection bound,
+\Prop{prop:arc} rules out \(d_2=m\) throughout a nondegenerate
+rectifiable arc. The distinction between the hypothesis and the
+obstruction matters on arcs of infinite length (\Sec{sec:discussion}).
+
+For the complex drift \(A(z)=zI_d\) on a closed disk of positive
+radius, take \(m=d\). Constant states give \(s_d(z)=1\) everywhere,
+so \(K_1\) is the full disk. Thus exactly \(d+1\) columns are needed.
+On a real interval the same drift admits \(d\) constant columns.
+Example~\ref{ex:circle} shows why testing the entire set \(\{d=m\}\)
+in place of the positive levels in \Thm{thm:critical} can fail.
+
+\subsection{Regularity on a parameter set with interior}
+
+We now allow both coefficients to vary in a prescribed class.
+On a compact subset of Euclidean space, \(C^{s,\alpha}\) means restriction
+from a neighborhood, with integer \(s\ge0\) and \(0\le\alpha\le1\).
+We use \(C^{s,0}=C^s\), and for \(\alpha>0\) we require locally
+\(\alpha\)-H\"older derivatives of order \(s\). Thus \(C^{s,1}\) uses
+locally Lipschitz derivatives.
+
+For a parameter set with interior in dimension at least two,
+Dirr and Sch\"onlein \cite[v2, Corollary~2]{DirrSchoenlein} state
+the single-input obstruction. We give an independent proof in
+\Sec{sub:branch}, since their argument through Theorem~3(d) uses
+the rank assertion discussed in \Sec{sec:discussion}.
+Chen \cite[Definition~1 and Theorems~1.1 and~1.2]{Chen} rules out
+uniform controllability and \(L^p\) controllability for
+\(2\le p<\infty\) if both coefficients are real analytic at a common
+interior point.
+For a planar domain, Danhane \cite[Theorems~5.2.1 and~5.2.5]{Danhane}
+gives uniform obstructions for \(C^{2m-1}\) coefficients and, in the
+continuous case, for a real eigenvalue at each parameter.
+Danhane, Loh\'eac and Jungers \cite[abstract]{DLJ} study uniform
+approximation of outputs \(C(x)\xi(T,x)\) from continuous initial
+states. Identity output gives the full-state problem. For a given
+initial profile, subtracting its free evolution at time \(T\) from
+the target reduces the problem to \eqref{eq:system}.
+
+\begin{mainthm}\label{thm:state}
+Let \(X\subset\R^k\) be compact with nonempty interior, \(k\ge2\).
+There exists a uniformly ensemble controllable pair in \(C^{s,\alpha}\)
+with \(n\) states and \(m\) inputs if and only if
+\begin{equation}\label{eq:threshold}
+ k=2,\qquad m\ge s+2,\qquad n\text{ is even if }\F=\R .
+\end{equation}
+When both coefficients are free, the drift can be affine and normal
+with simple spectrum in the open left half-plane, and \(B\) can
+have rank one everywhere. For a prescribed constant \(B=B_0\),
+existence of a \(C^{s,\alpha}\) drift is characterized by
+\eqref{eq:threshold} with \(\rank B_0\) in place of \(m\).
+\end{mainthm}
+
+In the plane, subject to the parity condition, \(m\ge2\) inputs
+allow \(C^{m-2,1}\) coefficients. Simultaneous \(C^{m-1}\)
+regularity on any nonempty open subset of \(X^\circ\) is impossible.
+The distinction already occurs for two inputs, between Lipschitz and
+continuously differentiable coefficients.
+
+Danhane \cite[p.~136, items~2--3 and (6.1)]{Danhane} asks whether
+continuous systems with several inputs can be controllable on a set
+with planar interior. Danhane, Loh\'eac and Jungers
+\cite[HAL v2, pp.~2 and~13]{DLJ} also ask about continuous
+coefficients in the absence of real eigenvalues. Danhane's related
+question on a closed disk \(D_0\) concerns polynomial approximation.
+Can finitely many continuous multiples of the disk algebra,
+together with the algebra itself, span a dense subspace of \(C(D_0)\)?
+The algebra consists of functions continuous on the disk and
+holomorphic in its interior. Polynomials are uniformly dense in it
+by Mergelyan's theorem. Replacing the algebra by polynomials in the
+sum preserves its closure since all the multipliers are bounded.
+
+One multiplier suffices by Yang \cite[Theorem~1.2]{YangModules}.
+For compact \(K\subset\C\) and open \(U\subset K\), he obtains a
+continuous \(\phi\) such that the closure of \(p+\phi q\) for
+polynomials \(p,q\) consists of all continuous functions on \(K\)
+holomorphic in \(U\). Take \(U=\varnothing\). For a disk in the open
+upper half-plane, prescribe the conjugate data on the reflected disk.
+Runge approximation on the two disks and averaging with the reflection
+give real polynomial coefficients. Identifying \(\C\) with \(\R^2\)
+yields continuous real two-state examples.
+
+For the sharp count we consider a closed axis-parallel rectangle
+\(Q\subset\C\) with interior. We minimize \(m\) over
+\(F\in C^{s,\alpha}(Q,\C^{d\times m})\) for which \(FP\),
+\(P\in\C[z]^m\), are dense in the chosen space of \(\C^d\)-valued
+functions. Such rows arise from independent left eigenvectors with
+a common spectral coordinate. With
+\(t=\lfloor(s+\ind_{\{\alpha=1\}})/2\rfloor\), \Thm{thm:rows} gives
+the minimum
+\[
+                       d(t+1)+s-t+1 .
+\]
+This holds both for uniform density and for each finite \(L^p\) norm,
+\(1\le p<\infty\), with area measure. We derive the lower bound by
+differentiating in \(\bar z\) and controlling holomorphic coefficients
+on smaller disks. To attain it, we integrate a measurable cyclic weight
+depending on one real coordinate and use disjoint sets of frequencies
+to separate the rows.
+
+For full-state approximation in finite \(L^p\) norms with Lebesgue
+measure, \Thm{thm:lp} shows that \eqref{eq:threshold} persists for
+Lipschitz or smoother classes. Below the Lipschitz endpoint a
+single column suffices in every parameter dimension when the
+coefficients can be chosen. This is possible because a continuous
+real eigenvalue can be injective on a set of full measure even when
+finite-to-one maps of the whole domain to the line are impossible.
+
+Finally, for a prescribed pair, the full collection of finite rank
+tests may miss an obstruction even on a real interval. In the
+pointwise diagonalizable family of \Thm{thm:gaps}, let \(K\)
+be the closed set of values where the two eigenvalues coincide.
+For each open interval \(I\) meeting \(K\) in a nonempty set of
+Lebesgue measure zero, consider the sum in \eqref{eq:gapseries}
+over gaps of \(K\) whose closures lie in \(I\).
+The pair is controllable exactly when every such sum diverges.
+In the smooth examples of Corollary~\ref{cor:smooth}, \(K\) is null,
+so every open interval meeting \(K\) is tested.
+Divided differences at colliding eigenvalues account for the
+obstruction. Deleting an upper triangular
+coupling while retaining the same inputs can change the answer in
+either direction. This contradicts the equivalence stated in the
+preprint by Li, Zhang and Tie \cite[Theorem~4(i)--(ii)]{LiZhangTie}.
+
+\paragraph{Organization.}
+\Sec{sec:tests} gives the polynomial reduction, necessary spectral
+tests and the density assertion of \Thm{thm:finite}.
+\Sec{sec:quotients} constructs spectral quotients and proves
+\Thm{thm:defect}. In Sections~\ref{sec:jets} and~\ref{sec:bounded}
+we reduce the choice of columns for bounded projections to a closed
+spectral set containing all values at which \(d=m\). \Sec{sec:collisions} completes
+\Thm{thm:finite} on the graph of the spectrum.
+Sections~\ref{sec:critical} and~\ref{sec:criticaljets} prove
+\Thm{thm:critical} and its extension, \Thm{thm:criticalplus}.
+The regularity proofs in Sections~\ref{sec:rows} and~\ref{sec:state}
+use \Sec{sec:tests} and the contour formula \eqref{eq:riesz}
+from \Sec{sec:quotients}.
+\Sec{sec:interval} treats the fixed-input problem on an interval.
+\Sec{sec:discussion} discusses the remaining restrictions.
+
+\paragraph{Conventions and notation.}
+We use \(\subset\) for inclusion allowing equality.
+All norms on \(\F^n\) are Euclidean unless indicated. A row acts
+complex linearly, \(^{\trans}\) denotes transpose and \(^{*}\) adjoint.
+We use \(z=x+\ii y\) in the plane, with \(x\) also denoting a parameter
+when the domain is \(X\). Polynomials in \(z\) use no \(\bar z\) terms.
+For functions of \(z\) we write \(f^\#(z)=\overline{f(\bar z)}\), with
+conjugation applied entrywise. A symmetric function satisfies \(f^\#=f\).
+For a compact planar set \(K\), \(\cP(K)\) denotes the uniform closure
+of \(\C[z]\) on \(K\). On compact spaces \(C(K)\) denotes complex-valued
+continuous functions unless a different field is indicated.

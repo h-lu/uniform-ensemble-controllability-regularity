@@ -1,0 +1,381 @@
+\section{The sharp column count on a planar spectral region}\label{sec:rows}
+
+Continuous input columns can give density on a set with planar interior.
+We now quantify the loss of this freedom as regularity increases.
+In \Sec{sec:state} a local change of parameter will give the matrix
+problem studied here. This part uses the polynomial reduction and
+\eqref{eq:lavrentiev} but is independent of the constructions for
+bounded and unbounded projections.
+
+Let \(Q\subset\C\) be a closed rectangle with sides parallel to the
+axes and nonempty interior. For a \(d\times m\) matrix \(F\) put
+\[
+             \cM_F=\{F(z)P(z):P\in\C[z]^m\}.
+\]
+We use area measure \(\dd A\) and write \(C^q(Q)\) for functions
+with all real partial derivatives through order \(q\) continuous up
+to the boundary, with their uniform norms. The Sobolev spaces
+\(W^{q,p}(Q^\circ)\) use all weak derivatives through order \(q\)
+in \(L^p\). The two spaces at \(q=0\) are \(C(Q)\) and
+\(L^p(Q^\circ)\), respectively.
+
+\begin{mainthm}\label{thm:rows}
+Let \(d,m\ge1\), \(0\le q\le s\) be integers and \(0\le\alpha\le1\).
+Set
+\begin{equation}\label{eq:rowcount}
+ t=\left\lfloor\frac{s+q+\ind_{\{\alpha=1\}}}{2}\right\rfloor,
+ \qquad h=t+1,\qquad r=s-t+1 .
+\end{equation}
+For any one of the target spaces
+\[
+         C^q(Q,\C^d),\qquad
+         W^{q,p}(Q^\circ,\C^d),\quad 1\le p<\infty ,
+\]
+there exists \(F\in C^{s,\alpha}(Q,\C^{d\times m})\) with \(\cM_F\)
+dense if and only if
+\begin{equation}\label{eq:rowthreshold}
+                         m\ge dh+r .
+\end{equation}
+For fixed \(d,s,\alpha,q\) one real-valued \(F\) depending only on
+\(y=\Im z\) attains the bound for all these target spaces at once.
+\end{mainthm}
+
+For one row the threshold is \(s+2\). For \(q=0\) and \(d>1\)
+the Lipschitz endpoint matters already at \(s=1\), when the minimum
+rises from \(d+2\) for \(\alpha<1\) to \(2d+1\) for \(\alpha=1\).
+
+\subsection{Ranks of the antiholomorphic derivatives}
+
+For the lower bound fix \(F\in C^{s,\alpha}(Q,\C^{d\times m})\).
+Write \(\bpartial=(\partial_x+\ii\partial_y)/2\). For a holomorphic
+column \(P\) with values in \(\C^m\) and \(0\le j\le s\) we use the stacks
+\begin{equation}\label{eq:stack}
+ W_j=\operatorname{col}(F,\bpartial F,\ldots,\bpartial^j F),
+ \qquad W_j P=\operatorname{col}(FP,\bpartial(FP),\ldots,\bpartial^j(FP)).
+\end{equation}
+Here \(\operatorname{col}\) means vertical concatenation.
+We need a bound on the holomorphic coefficients when the stack has
+full column rank. This type of bound is related to bounded point
+evaluations for polynomial modules. Yang
+\cite[Theorem~2]{YangEvaluations} uses a nonvanishing determinant of
+antiholomorphic derivatives for locally polyanalytic generators.
+Here the stack can be rectangular. We use continuity of its entries
+to compare the stack with a constant matrix on a small disk.
+
+\begin{lemma}\label{lem:holbound}
+Suppose \(F\in C^{s,\alpha}(Q,\C^{d\times m})\) and \(W_j\) in
+\eqref{eq:stack} has full column rank at an interior point for some
+\(0\le j\le s\). There are concentric disks \(U'\Subset U\Subset Q^\circ\)
+about that point and a constant \(C\) such that
+\begin{equation}\label{eq:holbound}
+              \sup_{U'}|P|\le C\norm{FP}_{L^1(U)}
+\end{equation}
+for every column \(P\) holomorphic on a neighborhood of \(\cl U\).
+Consequently such products cannot approximate every smooth compactly
+supported target in \(L^1(U)\).
+\end{lemma}
+
+\begin{proof}
+Choose \(U=B(a,R)\), \(R\le1\), with least singular value of \(W_j\)
+at least \(c>0\) on \(\cl U\) and oscillation in operator norm less
+than \(c\,2^{-j-3}\). Write \(H=FP\) and
+\(\rho(z)=R-|z-a|\). If \(P\) is nonzero, let \(z_0\) maximize
+\(\rho^{j+2}|P|\) on \(\cl U\) and put \(\rho_0=\rho(z_0)>0\).
+A nonnegative smooth radial kernel of integral one, scaled to
+\(B(z_0,\rho_0/2)\) and denoted by \(\psi\), gives by the mean
+value property
+\[
+ W_j(z_0)P(z_0)=
+   \int\psi W_jP\dd A+\int\psi\big(W_j(z_0)-W_j(z)\big)P(z)\dd A .
+\]
+In the first integral transfer the derivatives of \(H\) in
+\eqref{eq:stack} to \(\psi\). Their contribution has norm at most
+\(C_j\rho_0^{-j-2}\norm H_{L^1(U)}\). On the kernel support
+\(|P(z)|\le 2^{j+2}|P(z_0)|\) by maximality. Thus the second
+integral has norm at most \(c|P(z_0)|/2\). Absorbing this term gives
+\eqref{eq:holbound} on the concentric disk of radius \(R/2\).
+
+If \(FP_\nu\) converges in \(L^1(U)\), applying \eqref{eq:holbound}
+to differences gives a holomorphic limit \(P_*\) on \(U'\) and the
+target equals \(FP_*\) there almost everywhere. Choose a nonzero
+smooth target supported in a strictly smaller concentric disk.
+Equality holds throughout \(U'\) by continuity. On the intervening
+annulus \(W_j P_*=0\) by \eqref{eq:stack}. Full column rank implies
+\(P_*=0\) there and hence everywhere in \(U'\), a contradiction.
+\end{proof}
+
+Under the density assumption, integration by parts gives full row
+rank at order \(t\) on a suitable disk. We then use \eqref{eq:holbound}
+to exclude both a repeated rank above order \(t\) and full column rank.
+
+\begin{proof}[Necessity in \Thm{thm:rows}]
+Inside any given open subdisk choose a smaller disk where all
+\(W_j\), \(0\le j\le s\), have constant ranks. This follows by
+successively taking open sets where each rank attains its local
+maximum. We can further restrict to disks where any required
+nonzero minor stays nonzero.
+
+\Case{Step 1. \(W_t\) has full row rank}
+Otherwise a left null relation from such a minor gives rows \(a_j\)
+in \(C^{s-t,\alpha}\), not all zero, satisfying
+\begin{equation}\label{eq:rowrelation}
+                     \sum_{j=0}^t a_j\bpartial^j(FP)=0 .
+\end{equation}
+For zero rank take a constant relation. For \(j>q\),
+\[
+ j-q\le t-q\le s-t+\ind_{\{\alpha=1\}} .
+\]
+Thus \(a_j\) has locally bounded weak derivatives through order
+\(j-q\), including the last weak derivative of a Lipschitz function
+when needed. Multiply \eqref{eq:rowrelation} by a smooth compactly
+supported scalar \(\psi\) and integrate, moving \(j-q\) derivatives
+to \(\psi a_j\) for \(j>q\). This yields a continuous functional
+on every stated target space, including \(p=1\) in the Sobolev
+exponent. These functionals cannot all vanish identically. If a
+component \(a_{j_0,i}(z_0)\ne0\), take near \(z_0\) the target
+\((\bar z-\bar z_0)^{j_0}\mathbf e_i/j_0!\), cut off within the disk.
+Applying the differential expression at \(z_0\) gives
+\(a_{j_0,i}(z_0)\), so some choice of \(\psi\) gives a nonzero
+functional. This contradicts density.
+
+\Case{Step 2. The rank increases at each order after \(t\)}
+Suppose \(W_{j-1},W_j\) have equal rank \(l\) for some \(t<j\le s\).
+Choose \(l\) independent rows of \(W_{j-1}\). After a column
+permutation and multiplication on the left by an invertible minor's
+inverse, their matrix is \((I_l,G)\). These rows are \(C^1\).
+Their \(\bpartial\) derivatives belong pointwise to the same row
+space, by the product rule and equality of the ranks. Since the
+first \(l\) columns of \((0,\bpartial G)\) vanish, this gives
+\(\bpartial G=0\). Consequently
+\[
+       F=(F_0,F_0G),\qquad FP=F_0(P_1+GP_2)
+\]
+with \(P_1+GP_2\) holomorphic. The stack of \(F_0\) through order
+\(j-1\) has full column rank, since it consists of the chosen pivot
+columns of \(W_{j-1}\). This contradicts \Lem{lem:holbound}.
+The smooth target used there extends by zero to \(Q\), and all
+the target norms control its local \(L^1\) error.
+
+By \Lem{lem:holbound} also \(\rank W_s<m\). The two steps now give
+\(m>\rank W_s\ge d(t+1)+s-t\), which is \eqref{eq:rowthreshold}.
+The argument only uses approximation on the chosen open patch.
+\end{proof}
+
+\subsection{A measurable weight and its primitives}
+
+The construction starts with a weight for ordinary polynomial
+cyclicity in area norm. Zaigler and Castrigiano
+\cite[Theorem~(3)]{Zaigler} prove existence of a positive measurable
+cyclic weight for finite Borel measures in the plane. We need a
+bounded weight depending on the vertical coordinate alone, so that
+integration in this coordinate raises regularity.
+
+\begin{lemma}\label{lem:weighty}
+There exists a measurable \(0<w(y)\le1\) on the vertical interval of
+\(Q\) such that \(w(y)\C[z]\) is dense in \(L^p(Q,\dd A)\)
+simultaneously for \(1\le p<\infty\).
+\end{lemma}
+
+\begin{proof}
+In the vertical interval \(J\) take increasing closed nowhere dense
+sets \(E_j\) with \(|J\setminus E_j|\to0\). For instance, delete
+open intervals about a countable dense set with radii decreasing in
+\(j\) and total length tending to zero. Put \(E_0=\varnothing\).
+Each
+\(S_j=\{z\in Q:\Im z\in E_j\}\) has empty interior and connected
+complement, since a missing horizontal line leads out of the rectangle.
+By \eqref{eq:lavrentiev} polynomials are dense on \(S_j\) uniformly
+for continuous data and hence also in every finite \(L^p\) norm.
+
+Choose a sequence
+\[
+       (g_j,p_j)\in(\mathbb Q+\ii\mathbb Q)[x,y]\times\{1,2,\ldots\}
+\]
+in which every pair occurs infinitely often. We use \(p_j\) as the
+integrability exponent. On \(E_j\setminus E_{j-1}\) set \(w=c_j>0\),
+starting with \(c_1=1\).
+At this stage \(w\) is bounded below on \(S_j\), so choose a
+holomorphic polynomial \(P_j\) with
+\[
+ \norm{wP_j-g_j}_{L^{p_j}(S_j)}<2^{-j}.
+\]
+Then choose \(0<c_{j+1}\le c_j/2\) so small that
+\(c_{j+1}\norm{P_j}_{L^{p_j}(Q)}\le2^{-j}\).
+Assign \(w=1\) on the remaining null set. The final error on \(Q\)
+is at most \(2^{1-j}+\norm{g_j}_{L^{p_j}(Q\setminus S_j)}\).
+Along the subsequence for any fixed pair this tends to zero.
+Density of the listed functions and the finite area of \(Q\) give
+the assertion for every finite exponent.
+\end{proof}
+
+We use the fundamental solution
+\begin{equation}\label{eq:El}
+        E_l(z)=\frac{\bar z^{\,l-1}}{\pi(l-1)!\,z},\qquad
+        \bpartial^l E_l=\delta_0,\qquad l\ge1 .
+\end{equation}
+The identity follows by the product rule from
+\(\bpartial(1/(\pi z))=\delta_0\). We record how support and
+integrability enter the argument, including for derivative norms.
+
+\begin{lemma}\label{lem:transform}
+Suppose \(\mu\) is a sum of real partial derivatives through order
+\(q<l\) of finite complex measures supported on \(Q\). If
+\(\mu(y^j P)=0\) for \(0\le j<l\) and all \(P\in\C[z]\), then
+\(U=E_l*\mu\) is supported on \(Q\), belongs to \(L^{3/2}(\C)\)
+and satisfies \(\bpartial^l U=\mu\).
+If \(G\) is a function of \(y\) in \(W^{l,\infty}\) on an open
+interval containing the vertical interval, use its \(C^{l-1,1}\)
+representative. Then for \(P\in\C[z]\)
+\begin{equation}\label{eq:ibp}
+      \mu(GP)=(-\ii/2)^l\int_Q U(z)G^{(l)}(y)P(z)\dd A .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Derivatives of \(E_l\) of order \(j\le q\) are locally integrable
+kernels of size \(O(|z|^{l-2-j})\) near zero. Integration by parts
+off a shrinking disk gives no boundary mass at these orders, since
+the boundary error at order \(j\ge1\) is \(O(\eps^{l-j})\).
+Each kernel is locally in \(L^{3/2}\), even at the worst power
+\(-1\). Convolution with a compactly supported finite measure
+preserves this local integrability. The derivative identity follows
+from \eqref{eq:El}.
+
+For \(z\notin Q\), expand \(E_l(z-\zeta)\) as a sum of powers
+\(\bar\zeta^j\), \(j<l\), times functions holomorphic in \(\zeta\)
+near \(Q\). Approximate the holomorphic factors by polynomials on
+a slightly larger rectangle avoiding \(z\), and use Cauchy's
+inequalities to approximate all required derivatives on \(Q\).
+Since \(\bar\zeta=\zeta-2\ii\Im\zeta\), the assumed moments give
+\(U(z)=0\). Finally use \(\bpartial^l U=\mu\) on \(GP\), with a
+cutoff equal to one near \(Q\). This gives \eqref{eq:ibp} first
+for smooth \(G\). Taking smooth convolutions of \(G\) locally gives
+uniform convergence through order \(q\) and \(L^3\) convergence of
+the derivative of order \(l\). The measure representation of \(\mu\)
+and \(U\in L^{3/2}\) justify the limit.
+\end{proof}
+
+Extend \(w\) by zero to a bounded open interval containing the
+vertical interval of \(Q\). For \(r\ge2\) let \(H_r\) be the
+\((r-1)\)-fold integral of \(w\) in \(y\), with zero initial values
+at the lower end of the vertical interval. Define the real rows
+\begin{subequations}
+\begin{equation}\label{eq:br}
+        b_1=(w),\qquad b_r=(1,y,\ldots,y^{r-2},H_r)\quad(r\ge2).
+\end{equation}
+For \(r\ge2\) we have \(b_r\in C^{r-2,1}\). The two closures we need are
+\begin{equation}\label{eq:brdensity}
+  \cl{b_r\C[z]^r}^{\,\norm\cdot_\infty}=C(Q)\quad(r\ge2),
+  \qquad
+  \cl{b_r\C[z]^r}^{\,L^3}=L^3(Q)\quad(r\ge1).
+\end{equation}
+\end{subequations}
+Indeed, for \(r\ge2\) let \(\mu\) be a finite measure annihilating
+the products. Apply \Lem{lem:transform} with \(q=0,\ l=r-1\).
+The last entry in \eqref{eq:br} gives \(\int_Q U w P\dd A=0\)
+for all \(P\in\C[z]\). By \Lem{lem:weighty} with exponent three,
+\(U=0\), and then \(\mu=0\). Hahn--Banach and Riesz representation
+give uniform density, hence also density in \(L^3\). For \(r=1\)
+the \(L^3\) assertion is \Lem{lem:weighty}.
+
+\subsection{Separating several rows with the same columns}
+
+The \(d\) rows will share the last \(r\) columns. A lacunary series
+in each of \(d-1\) distinct sets of frequencies makes it possible
+to recover the individual components of an annihilating functional.
+
+\begin{proof}[Sufficiency in \Thm{thm:rows}]
+It suffices to take \(m=dh+r\), since further columns can be zero.
+Put \(e=h-q\ge1\) and choose \(0<\beta<1\), with \(\beta>\alpha\)
+if \(\alpha<1\). Set \(a_1(y)=1\). For \(d>1\) take pairwise
+disjoint infinite subsets \(N_2,\ldots,N_d\) of the positive integers
+and let
+\begin{equation}\label{eq:lacunary}
+ a_j(y)=\sum_{n\in N_j}2^{-n(e-1+\beta)}\cos(2^n y),
+                  \qquad 2\le j\le d .
+\end{equation}
+These functions are in \(C^{e-1,\beta}\). After \(e-1\)
+differentiations, bound an increment with step \(u\) by a constant
+times \(\sum_n2^{-n\beta}\min(2^n|u|,2)\). Splitting at
+\(2^n|u|=1\) gives \(O(|u|^\beta)\). Write \(a\) for the resulting
+column.
+
+Use as the first \(dh\) columns of \(F\) the vectors
+\(y^k\mathbf e_i\), \(0\le k<h,\ 1\le i\le d\). For the remaining
+\(r\) columns we integrate the real matrix \(a b_r\) successively
+\(h\) times on the larger interval used in \eqref{eq:br}, obtaining
+\begin{equation}\label{eq:G}
+                          G^{(h)}(y)=a(y)b_r(y).
+\end{equation}
+When \(r=1\), \(h=s+1\) and \(b_1=(w)\) is only bounded and
+measurable. In \eqref{eq:G} the derivative is then weak and the
+equality holds almost everywhere. We use the \(C^{s,1}\)
+representative of \(G\in W^{h,\infty}\) on this interval, since
+\(G^{(s)}\) is an integral of \(a w\).
+When \(r\ge2\), \(b_r\) is continuous and \eqref{eq:G} holds
+classically. By \eqref{eq:rowcount},
+\(s-h=r-2\) and \(e-1+\beta\ge s-h+\alpha\).
+Thus \(a b_r\in C^{s-h,\alpha}\) and \(G\in C^{s,\alpha}\).
+
+Let an arbitrary continuous functional on the chosen target space
+annihilate \(\cM_F\). Write it as a column \(\mu=(\mu_i)\) of
+distributions paired bilinearly with the target. Each \(\mu_i\)
+is a sum of derivatives through order \(q\) of finite measures on
+\(Q\). Indeed, embed the target using its derivatives in a finite
+product of continuous or \(L^p\) spaces and extend by Hahn--Banach.
+In the Sobolev case the dual densities, including bounded densities
+for \(p=1\), give finite measures on the rectangle. These distributions
+determine the functional, since restrictions of smooth functions
+are dense in each target space. For that density first compose with
+a dilation towards the center of \(Q\) of factor increasing to one.
+The functions are then defined on larger rectangles. Convergence
+of each derivative follows by uniform continuity or by continuity
+of dilation in finite \(L^p\), followed by mollification.
+
+By \Lem{lem:transform} for \(l=h\), the column \(U=E_h*\mu\)
+is supported on \(Q\), is in \(L^{3/2}\), and satisfies
+\(\bpartial^h U=\mu\). Using \eqref{eq:ibp} for the last
+\(r\) columns and \eqref{eq:G} gives
+\[
+           \int_Q (a^\trans U)b_r P\dd A=0
+                    \qquad(P\in\C[z]^r).
+\]
+By \eqref{eq:brdensity} in \(L^3\), the function \(a^\trans U\in L^{3/2}\)
+vanishes almost everywhere.
+
+To separate the components, for each smooth compactly supported
+\(\psi\) on the plane and every real \(\nu\) we have
+\begin{equation}\label{eq:fourier}
+   \left|\int U_i\psi e^{-\ii\nu y}\dd A\right|
+                     \le C_\psi(1+|\nu|)^{-e}.
+\end{equation}
+In fact, apply \(\bpartial^h U_i=\mu_i\) to \(\psi e^{-\ii\nu y}\).
+The right side is \(O_\psi((1+|\nu|)^q)\). On the left, the term
+with no derivative on \(\psi\) is \((-\nu/2)^h\) times the integral
+in \eqref{eq:fourier}. Each other term is a similar integral with
+a derivative of \(\psi\), times a polynomial in \(\nu\) of degree
+at most \(h-1\). Suppose that for every test the integral is
+\(O_\psi(|\nu|^{-\sigma})\) for \(|\nu|\ge1\). This applies also
+to each derivative of \(\psi\). Dividing by \((-\nu/2)^h\) gives
+the new bound
+\[
+  O_\psi\big(|\nu|^{q-h}+|\nu|^{-\sigma-1}\big),
+  \qquad \sigma\longmapsto\min\{h-q,\sigma+1\}.
+\]
+Starting at \(\sigma=0\) by integrability, we reach \(e=h-q\)
+after \(e\) steps. The initial bound covers \(|\nu|\le1\).
+
+For \(j\ge2\) test \(a^\trans U=0\) against
+\(\psi e^{-\ii\nu y}\) with \(\nu=2^n,\ n\in N_j\).
+All other signed frequencies in \eqref{eq:lacunary}, and zero,
+are at distance at least \(\nu/2\) from \(\nu\). The coefficients
+are absolutely summable. Hence \eqref{eq:fourier} gives
+\[
+     \tfrac12 \nu^{-(e-1+\beta)}\int U_j\psi\dd A
+                           =O_\psi(\nu^{-e}).
+\]
+Since \(\beta<1\), it follows that \(U_j=0\) for \(j\ge2\).
+Now \(a_1=1\) gives \(U_1=0\), also when \(d=1\).
+Therefore \(\mu=\bpartial^h U=0\), proving density in all the
+claimed spaces.
+\end{proof}

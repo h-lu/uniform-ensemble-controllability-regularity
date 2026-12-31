@@ -1,0 +1,118 @@
+% Editable author manuscript. Run ./build.sh from this directory.
+% The drawings use native TikZ paths. EPS conversion is unnecessary.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\listfiles
+% Text extraction for the large Latin Modern operators and delimiters.
+\ifdefined\pdfglyphtounicode
+  \pdfgentounicode=1
+  \pdfglyphtounicode{mapsto}{007C}
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{vextendsingle}{007C}
+  \pdfglyphtounicode{vextenddouble}{2016}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{circleplusdisplay}{2A01}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{uniontext}{22C3}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{uniondisplay}{22C3}
+  \pdfglyphtounicode{intersectiondisplay}{22C2}
+  \pdfglyphtounicode{tildewide}{02DC}
+  \pdfglyphtounicode{bracketleftBig}{005B}
+  \pdfglyphtounicode{bracketrightBig}{005D}
+  \pdfglyphtounicode{radicalBig}{221A}
+\fi
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{xcolor,tikz}
+\usepackage{enumitem}
+\usepackage[unicode,bookmarksnumbered,hidelinks]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\hypersetup{
+ pdftitle={Finite inputs and sharp regularity thresholds for uniform ensemble controllability},
+ pdfauthor={Haibo Lu},
+ pdfsubject={Linear systems with a common control and polynomial approximation},
+ pdfkeywords={ensemble controllability, spectral multiplicity, polynomial approximation, Jordan blocks}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=*}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\bpartial}{\overline{\partial}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\pjet}{J_L}
+\newcommand{\bR}{R_L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Thm}[1]{Theorem~\ref{#1}}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Prop}[1]{Proposition~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\Def}[1]{Definition~\ref{#1}}
+\newcommand{\Case}[1]{\par\noindent\textbf{#1.}\enspace}
+\definecolor{curveblue}{RGB}{0,95,161}
+\definecolor{curveorange}{RGB}{184,71,10}
+\title{Finite inputs and sharp regularity thresholds for uniform ensemble controllability}
+\author{Haibo Lu\\\normalsize Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\input{sections/introduction}
+\input{sections/spectral-tests}
+\input{sections/spectral-quotients}
+\input{sections/jets}
+\input{sections/bounded-projections}
+\input{sections/collisions}
+\input{sections/critical}
+\input{sections/critical-jets}
+\input{sections/planar-rows}
+\input{sections/state}
+\input{sections/interval}
+\input{sections/discussion}
+\input{sections/references}
+\end{document}

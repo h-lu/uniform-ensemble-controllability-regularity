@@ -1,0 +1,84 @@
+\section{Consequences and limits of the criteria}\label{sec:discussion}
+
+The two existence problems separate the effect of fixing the drift
+from that of prescribing regularity. For a given continuous drift,
+\Thm{thm:finite} decides whether \emph{some} finite number of common
+inputs suffices. Uniform boundedness of the fibre cardinalities is
+enough even when collisions prevent a continuous decomposition into
+individual spectral subspaces. The bound in \eqref{eq:inputbound}
+counts separate groups of columns for successive quotients. Whether
+one can always share columns so as to obtain \(m_*(A)\le D+1\)
+without a projection bound remains open here.
+
+With bounded projections, \Thm{thm:extension} reduces generation
+at \(m=D\) to a closed spectral set with connected complement
+containing the saturated values. \Thm{thm:criticalplus} treats
+\(d_2<m\) throughout \(Y\) for complex systems and throughout
+\(Y\setminus\R\) for real systems. The general endpoint remains open.
+For real systems a single continuous real matrix \(B\) must give
+an injection \(\ell\mapsto\ell B\) on \(\cL_z\) for every real
+\(z\in Y\), as in \Def{def:rank}.
+Example~\ref{ex:realrank} shows why the dimensions alone do not
+settle its existence.
+
+Even without a projection bound, \(\cP(K_\eta)=C(K_\eta)\) for all
+\(\eta>0\) is necessary, and \Prop{prop:arc} excludes \(d_2=m\)
+on a nondegenerate rectifiable arc. On the graph of
+\Lem{lem:graph} take \(m\) copies of multiplication by \(z+u\) on
+\(\bR\), \(L\ge2\), with \(z\) the graph coordinate. The unit in
+each copy gives a constant column. They generate by independent jet
+approximation although \(d_2=m\) throughout. In particular every
+nondegenerate subarc has infinite length.
+
+Dirr and Sch\"onlein \cite[v2, (29) and Proposition~6,
+pp.~18--20]{DirrSchoenlein} consider a continuous complex upper
+triangular drift with common diagonal entry \(\lambda\) and constant
+\(B\), \(m\ge n\). On a compact contractible subset of \(\C\) with
+more than one point, they assert that uniform ensemble reachability
+requires both injectivity of \(\lambda\) and \(\rank B=n\).
+
+Consider one copy of the preceding example with \(L=2\). On the
+parameter set \([0,1]\subset\C\) let \(\lambda(x)=x+\ii\phi(x)\) be the
+injective parametrization from \Lem{lem:graph}. In the basis \(u,1\),
+with a second zero column, the complex system has \(m=n=2\) and
+\[
+ J(x)=\begin{pmatrix}\lambda(x)&1\\0&\lambda(x)\end{pmatrix},
+ \qquad B=(\mathbf e_2,0),\qquad
+ p(J(x))\mathbf e_2=
+ \begin{pmatrix}p'(\lambda(x))\\p(\lambda(x))\end{pmatrix}.
+\]
+These profiles are dense in \(C([0,1],\C^2)\). By \Prop{prop:krylov}
+this gives uniform reachability from zero even at each fixed positive
+time with piecewise constant controls. It therefore gives the
+reachability required in \cite[v2, (7)]{DirrSchoenlein}, although
+\(\rank B=1\). Thus full row rank is not necessary under the
+hypotheses of that preprint proposition. Replacing the zero column by
+a second copy of \(\mathbf e_2\) preserves both the rank and the
+polynomial span.
+
+In the lower bound following (31) on p.~19, used again after (32)
+on p.~20 of v2, the constant term \(c>0\) contributes
+\[
+ \left|\int_{\gamma_N}c\,\mathrm d z\right|=c|z_2-z_1|
+ \le c\,\operatorname{length}(\gamma_N)
+\]
+for a polygonal path from \(z_1\) to \(z_2\). Using the larger
+quantity as a lower bound for this term is invalid. With fixed
+endpoints and diverging lengths the displacement stays fixed while
+the estimate for the integral of \(p'-c\) involves the length.
+The proof of \Prop{prop:arc} uses a single finite length for that
+error estimate.
+
+Regularity imposes a separate constraint even on simple spectra.
+For the affine drift with disjoint rectangles in the proof of
+\Thm{thm:state}, \(D=1\). With \(m\ge2\) the controllable continuous
+input matrices form a dense \(G_\delta\) by \Thm{thm:finite}.
+Their complement is also dense. Indeed, matrices with entries
+polynomial in the real coordinates are dense by Stone--Weierstrass.
+Such inputs and the affine drift are both \(C^{m-1}\), so the local
+obstruction in the necessity proof of \Thm{thm:state} excludes
+controllability. Thus no open neighborhood consists entirely of
+controllable choices.
+
+\paragraph{Use of artificial intelligence.}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.

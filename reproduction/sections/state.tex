@@ -1,0 +1,398 @@
+\section{State dimension, regularity and the number of inputs}\label{sec:state}
+
+We apply \Thm{thm:rows} to \eqref{eq:system} on a compact set
+\(X\subset\R^k\) with nonempty interior, \(k\ge2\).
+A local eigenvalue branch must be finite-to-one under uniform
+controllability. This restricts the parameter dimension. When
+\(A\) is continuously differentiable on an open patch, we also
+obtain local spectral coordinates by the constant rank theorem.
+
+\subsection{A local eigenvalue and a dimension bound}\label{sub:branch}
+
+In any open patch of \(X^\circ\), take a point with the maximum
+number of distinct eigenvalues in the patch. Use disjoint disks and
+\eqref{eq:riesz} near this point. Each disk contains exactly one
+distinct eigenvalue in a smaller open patch, since any splitting
+would increase their total number. A branch and its cluster
+projection satisfy
+\begin{equation}\label{eq:trace}
+                         \lambda=\frac{\tr(AP)}{\tr P}.
+\end{equation}
+Both have the local regularity of \(A\), by the resolvent formula.
+On a still smaller patch the rank of \(A-\lambda I\) is constant,
+by taking a maximum rank point. Solving by an invertible minor gives a frame of
+left eigenrows with the same regularity, with a constant frame
+when the rank is zero. For real matrices
+with a real eigenvalue at every parameter one may choose a real
+branch. Use a real-centered disk at the maximum point and uniqueness
+of the distinct root in it under conjugation.
+
+Here is the dimension fact needed when \(\lambda\) is only continuous.
+
+\begin{lemma}\label{lem:dimension}
+A continuous finite-to-one map from a nondegenerate closed \(k\)-cube
+to the plane requires \(k\le2\). For \(k=2\) its image has nonempty
+planar interior.
+\end{lemma}
+
+\begin{proof}
+A compact subset of the plane admits finite relatively open covers
+of arbitrarily small mesh and multiplicity at most three, by open
+vertex stars of fine triangulations. For a compact set of empty
+interior one can reduce the multiplicity to two. In each square
+of a fine square grid choose a missing interior point and project
+radially to the boundary of the square. The projections agree on
+edges and move points by at most a square diameter. Pull back fine
+open star covers of the resulting finite graph.
+
+These multiplicity bounds transfer to the source of a continuous
+finite-to-one map of compact spaces. Indeed, enclose the finite
+preimage of each image point in disjoint open sets of small diameter.
+The inverse image of a whole neighborhood lies in their union by
+compactness. Refine the resulting cover of the image using a fine
+cover of the indicated multiplicity. Split the preimage of each
+member among the corresponding disjoint sets. The multiplicity has
+not increased.
+
+For completeness the unit \(k\)-cube cannot have arbitrarily fine
+finite open covers of multiplicity at most \(k\). Choose one point
+in each member and form their convex combination \(g(x)\) with a
+subordinate partition of unity. Then \(g\) is uniformly close to
+the identity and its image lies in a finite union of simplices of
+dimension at most \(k-1\). If the distance to the identity is less
+than \(1/4\), then for any \(y\in[1/4,3/4]^k\) the map
+\(x\mapsto x+y-g(x)\) maps the cube into itself. Brouwer's fixed
+point theorem gives \(g(x)=y\), a contradiction.
+\end{proof}
+
+Under uniform ensemble controllability every such branch on a small
+closed cube is finite-to-one by \Prop{prop:rank}. Therefore \(k=2\)
+and a real branch is impossible. This requires even \(n\) over
+\(\R\). If \(m=1\), all of \(Y\) would be saturated,
+contrary to \Prop{prop:necessary} and
+\Lem{lem:dimension}.
+
+Still assuming uniform controllability, suppose \(A\) is \(C^1\)
+on a nonempty open subset of \(X^\circ\). Choose a branch there
+as in \eqref{eq:trace} and take a point where the real derivative
+of \(\lambda\) on its patch has maximal rank. The rank is constant
+near that point. Rank less than two would give positive-dimensional
+fibres by the constant rank theorem. Hence on a smaller patch
+\(z=\lambda(x)\) is a \(C^1\) diffeomorphism
+onto a planar open set. For \(A\) of class \(C^{s,\alpha}\) with
+\(s\ge1\) the inverse is in that class locally, by the inverse
+derivative formula and differentiation.
+
+If \(V(x)\) is a full row rank frame of left eigenvectors, projected
+polynomial profiles in this coordinate have the form
+\begin{equation}\label{eq:effective}
+        F(z)p(z),\qquad F(z)=V(\lambda^{-1}(z))B(\lambda^{-1}(z)).
+\end{equation}
+All continuous targets on a small closed spectral rectangle can
+be prescribed after projection. Use \(V^*(VV^*)^{-1}\) to lift the
+target, followed by continuous extension to \(X\). By
+\Prop{prop:krylov} we may work over \(\C\) also for real data.
+More generally, suppose finitely many disjoint compact parameter
+patches map homeomorphically to the same rectangle \(Q\) by their
+respective branches. With continuous full row rank frames on each
+patch we can lift independent targets on all patches at once.
+Stack the matrices in \eqref{eq:effective} into \(d\) rows. If this
+matrix belongs to \(C^{s,\alpha}(Q,\C^{d\times m})\), uniform
+controllability requires \eqref{eq:rowthreshold} with \(q=0\),
+by \Thm{thm:rows}.
+
+For the repeated complex drift \(zI_d\) on \(Q\) the bound is
+attained by taking the matrix from \Thm{thm:rows} as input.
+For its real form on a rectangle in the open upper half-plane,
+identify the state with \(\C^d\) over \(\R\) and use the same
+real-valued input. A complex polynomial column on \(Q\) can be
+approximated by real polynomial columns. Indeed, prescribe its
+reflection on \(\{\bar z:z\in Q\}\), apply Runge approximation
+on the two disjoint rectangles and average with the reflection.
+Thus this model also attains the bound. The lifting argument gives
+only necessity for a prescribed arrangement of branches.
+
+\subsection{Realizations with free and prescribed constant inputs}
+
+We now prove the state threshold. The same polynomial column must
+work on all the spectral rectangles. This is why the construction
+separates their closures and also separates their reflections.
+
+\begin{proof}[Proof of \Thm{thm:state}]
+\Case{Necessity}
+\Sec{sub:branch} gives \(k=2\), the parity condition and \(m\ge2\).
+This proves necessity when \(s=0\).
+For \(s\ge1\) use just one nonzero left row in
+\eqref{eq:effective}. The case \(d=1,\ q=0\) of
+\Thm{thm:rows} gives \(m\ge s+2\). This is local, so a pair with
+\(m\ge2\) cannot be simultaneously \(C^{m-1}\) on any nonempty
+open subset of \(X^\circ\). If \(B_0\) is constant, take a basis
+of its column space. Constant linear combinations of the controls
+give exactly the same endpoints, so the bound applies to its rank.
+Rank zero is impossible.
+
+\Case{Sufficiency with freely chosen columns}
+Put \(l=s+2\) and use the row \(b_l\) of \eqref{eq:br}.
+Translate a rectangle containing \(X\) into the open upper
+half-plane, then take horizontal translates \(Q_j\) with pairwise
+disjoint closures, all in the open left half-plane. Write \(z_j\)
+for the translated coordinates and \(y\) for their common imaginary
+part. Use \(n\) rectangles for a complex system and \(n/2\) for
+a real one. In the complex case the drift is diagonal with entries
+\(z_j\) and every row of the input matrix is \(b_l(y)\). In the
+real case use the blocks
+\begin{equation}\label{eq:realform}
+ J(z)=\begin{pmatrix}\Re z&-\Im z\\ \Im z&\Re z\end{pmatrix},
+ \qquad A_j=J(z_j),\qquad B_j^{\rm block}=\binom{b_l(y)}{0}.
+\end{equation}
+Identify each real block with one complex coordinate. A continuous
+target extends to its rectangle. By \eqref{eq:brdensity} on each rectangle
+separately, a complex polynomial column gives any prescribed
+accuracy there. The same weight works on the translates since a
+translation parallel to the real axis preserves the polynomial
+class and \(y\).
+
+Approximate these separate polynomial columns by one polynomial
+column on the union of the rectangles. In the real case prescribe
+also the reflected polynomials on the reflected rectangles. The
+finite disjoint union has connected complement, so Runge approximation
+applies to these functions holomorphic on disjoint neighborhoods.
+In the real case replace the resulting polynomial \(p\) by
+\((p+p^\#)/2\), which has real coefficients and retains the accuracy.
+The same real polynomials now act in every block through
+\eqref{eq:realform}. By \Prop{prop:krylov} the system is controllable.
+The matrices have the stated spectral properties and the input has
+rank one, since the first component of \(b_l\) is one. Append zero
+columns if needed.
+
+\Case{Sufficiency with prescribed constant input}
+Select \(l\) independent columns of \(B_0\) and ignore all others.
+By a constant state change they can be any prescribed full column
+rank matrix \(V\in\F^{n\times l}\). Choose \(V\) with each complex
+block row \(v_j\) nonzero, for example a real Vandermonde matrix
+on \(n\) distinct nodes. In the real case pair adjacent rows as real
+and imaginary parts. Choose invertible complex \(l\times l\)
+matrices \(R_j\) with first row \(v_j\) and remaining rows arbitrarily
+small. In the previous construction replace the complex input row
+in each block by \(b_l R_j\), taking real and imaginary parts for
+a real system. Call the resulting matrices \(A_*,B_*\).
+Each block has the same polynomial span over \(\C\), and the
+separated approximation and reflection argument remains valid.
+Moreover \(B_*\) is arbitrarily close to \(V\).
+
+Take a constant left inverse \(L_0 V=I_l\). Then
+\[
+    S=I_n+(B_*-V)L_0,\qquad SV=B_*,\qquad A'=S^{-1}A_* S .
+\]
+For a sufficiently close approximation \(S\) is invertible on a
+neighborhood of \(X\) and \(A'\) is \(C^{s,\alpha}\).
+Multiplication by \(S\) is a bounded isomorphism of continuous
+state spaces intertwining \((A',V)\) and \((A_*,B_*)\) with the
+same control. Undo the constant state change and restore all
+unused columns of \(B_0\).
+\end{proof}
+
+\subsection{Where finite \texorpdfstring{\(L^p\)}{Lp} approximation differs}
+
+For a real or complex pair on \(X\), take the closure of the endpoints
+in \(L^p(X,\F^n)\) with restricted Lebesgue measure. The proof of
+\Prop{prop:krylov} works in this norm since the measure is finite.
+A uniform obstruction proved by evaluation at individual parameters
+need not survive. The change occurs exactly at the Lipschitz
+endpoint for the following existence question.
+
+\begin{theorem}\label{thm:lp}
+Let \(X\subset\R^k\) be compact with interior, \(k\ge2\), and
+\(1\le p<\infty\). When both coefficients may be chosen, the conditions
+for \(L^p\) density at every prescribed positive time are as follows.
+\begin{enumerate}
+ \item In \(C^{0,\alpha}\), \(0\le\alpha<1\), all \(n,m\ge1\)
+ are possible in every such dimension. A single pair can work for
+ every \(\alpha<1\).
+ \item In \(C^{s,\alpha}\) with \(s\ge1\), or with \(s=0,\alpha=1\),
+ the exact conditions are \eqref{eq:threshold}.
+\end{enumerate}
+In each case the pair can work for all finite \(p\) simultaneously.
+\end{theorem}
+
+In \Thm{thm:lp}\textup{(2)} we will obtain finite support of conditional
+measures in place of finite fibres. To deduce the dimension restriction
+we must allow a Lipschitz map to have variable rank on every open patch.
+For a map \(f\) on an open box
+\(U\) write \(\nu=f_*(\dd x|_U)\) for the image measure.
+By conditional Lebesgue probabilities over \(f\) we mean a
+measurable family \((\nu_z)\) of probabilities on the closed box,
+supported on \(f^{-1}(z)\) for \(\nu\)-almost every \(z\), with
+\(\dd x|_U=\int\nu_z\dd\nu(z)\).
+
+\begin{lemma}\label{lem:lipschitzrank}
+Let \(U\subset\R^k\) be an open box with compact closure, and let
+\(f:\cl U\to\R^b\) be Lipschitz. Suppose that conditional Lebesgue
+probabilities over \(f\) are supported on finitely many points for
+almost every value with respect to the image measure. Then \(Df\)
+has rank \(k\) on a set of positive measure in \(U\).
+\end{lemma}
+
+\begin{proof}
+We use the almost everywhere derivative of a Lipschitz map, which
+agrees with the weak derivative by Rademacher's theorem and
+integration along lines. Assume the essential maximum rank is
+\(r<k\). If \(r=0\), mollification on interior boxes shows that \(f\)
+is constant. The conditional probability at its only value is then
+normalized Lebesgue measure on \(U\), contradicting finite support.
+For \(r>0\), select \(r\) components of \(f\) and \(k-1-r\) coordinate
+functions such that the exterior product
+\(\omega\) of their differentials is nonzero on a set of positive
+measure. This is possible by taking a nonzero minor on such a set
+and adjoining differentials of unused coordinates. Define the
+bounded vector field \(V\) by
+\(\iota_V(\dd x_1\wedge\cdots\wedge\dd x_k)=\omega\).
+For each smooth scalar \(c\) on \(\R^b\) we have, in distributions,
+\begin{equation}\label{eq:divfree}
+                         \operatorname{div}(c(f)V)=0 .
+\end{equation}
+Indeed, for smooth maps the exterior derivative of \(c(f)\omega\)
+is \(\dd(c(f))\wedge\omega\). Mollify \(f\) on compact subboxes
+to pass the identity to Lipschitz \(f\). The gradients are uniformly
+bounded and converge locally in every finite \(L^p\), so all products
+converge in \(L^1\). The last wedge vanishes almost everywhere
+by the rank bound.
+
+To construct the conditional probabilities, let \(g\) range over
+the countable unital algebra generated over \(\mathbb Q\) by the
+coordinates and the components of \(f\) on \(\cl U\). Put
+\[
+           D_g=\frac{\dd f_*(g\dd x|_U)}{\dd\nu}.
+\]
+Off one \(\nu\)-null set, \(g\mapsto D_g(z)\) is positive and
+\(\mathbb Q\)-linear, with \(D_1(z)=1\) and
+\(|D_g(z)|\le\norm g_\infty\). The algebra is uniformly dense in
+\(C(\cl U,\R)\). By continuous extension and Riesz representation
+there is a probability \(\nu_z\) with \(D_g(z)=\int g\dd\nu_z\)
+on the algebra. Testing the components of \(f\) and their squares
+gives \(\int|f-z|^2\dd\nu_z=0\) almost everywhere.
+For each Borel set \(L\subset\R^b\) the identity
+\[
+ \int_{U\cap f^{-1}(L)}g(x)\dd x
+        =\int_L\left(\int_{\cl U}g(x)\dd\nu_z(x)\right)\dd\nu(z)
+\]
+and measurability of the inner integral extend first to continuous
+\(g\) by uniform approximation, then to bounded Borel \(g\) by the
+monotone class theorem. We use a bounded Borel representative of
+\(V\), extended by zero on the boundary.
+
+For \(\psi\in C^\infty_c(U)\), \eqref{eq:divfree} says that
+\(f_*((V\cdot\nabla\psi)\dd x|_U)=0\), by testing with \(c\).
+Consequently \(\int V\cdot\nabla\psi\dd\nu_z=0\) almost everywhere.
+Use a countable \(C^1\)-dense family on a compact exhaustion to obtain
+this for all such \(\psi\) on a common full measure set. The
+conditional measures give zero mass to the boundary almost
+everywhere. At finitely many interior atoms the gradients of
+\(\psi\) can be prescribed independently by disjoint cutoffs of
+affine functions. Thus \(V=0\) at the atoms almost everywhere
+over \(z\). Integration gives \(V=0\) almost everywhere on \(U\),
+contrary to the choice of \(\omega\).
+\end{proof}
+
+For \Thm{thm:lp}\textup{(1)} we construct a real function injective
+on one set of full measure. Izzo \cite[Theorem~1.2]{Izzo} proved
+existence of such a bounded continuous function
+for a regular \(\sigma\)-finite Borel measure on a metric space.
+In the present Euclidean setting we need simultaneous H\"older
+estimates up to every exponent below one.
+
+\begin{proof}[Proof of \Thm{thm:lp}]
+\Case{(1)}
+Place \(X\) in the interior of a closed cube \(Q_0\).
+Let \(\beta_j\uparrow1\) with \(0<\beta_j<1\). In the topology
+of the countably many \(C^{0,\beta_j}(Q_0)\) norms take the closure
+of smooth real functions inside the intersection of these spaces.
+This is a complete metrizable space, by completeness in each norm
+and uniqueness of the uniform limit.
+
+For \(\delta,\eta>0\), require finitely many closed boxes of diameter
+less than \(\delta\) whose union misses less than \(\eta\) of the
+volume of \(Q_0\), with pairwise disjoint images under a function
+\(a\). This condition is open by compactness. To see density start
+with a smooth function and partition the cube into equal small
+cubes of side \(h_0\). Trim a relative width \(\tau\) at each face,
+with \(\tau>0\) so small that the lost volume is less than \(\eta\).
+On each retained box use a constant within \(h_0\) of the central
+value, distinct for each box. Smoothly cut back to the original
+function before the small cube boundary, with cutoff gradient
+\(O(1/(\tau h_0))\). The change is \(O(h_0)\) uniformly and has
+Lipschitz bound \(O(1/\tau)\). Its \(C^{0,\beta}\) norm for fixed
+\(\beta<1\) is \(O_\tau(h_0^{1-\beta})\), by taking the smaller of
+the uniform and Lipschitz increment bounds. This suffices for
+every basic neighborhood.
+
+By Baire impose these conditions for \(\delta=\eta=2^{-j}\).
+Almost every point belongs to the selected union for all large
+\(j\), since the lost volumes are summable. Any two distinct such
+points eventually lie in different boxes, hence have different
+images. This full measure set is a countable union of compact sets,
+and the inverse is Borel there, by compactness on each piece.
+Restriction to \(X\) preserves the assertion for restricted Lebesgue
+measure. Thus arbitrary \(L^p\) functions on \(X\) can be approximated
+by polynomials in \(a\), by passing to the image measure, approximating
+by continuous functions and applying Weierstrass approximation on a
+real interval. For \(n\) states use a diagonal drift with \(n\)
+real translates of \(a\) on disjoint real intervals and one input
+column of ones. The same polynomial approximates on all the intervals
+by continuous extension to their convex hull. The construction works
+over both fields.
+
+\Case{(2)}
+Uniform density implies finite \(L^p\) density on \(X\), so
+\Thm{thm:state} gives sufficiency. For necessity take the branch
+\(f=\lambda\) in \eqref{eq:trace} and one row \(V\) of the frame
+of left eigenvectors constructed just after \eqref{eq:trace}.
+On a smaller closed box, \(V\) has the bounded right inverse
+\(V^*(VV^*)^{-1}\) used for \eqref{eq:effective}. With this inverse we lift scalar \(L^p\) targets
+to state targets on the box and extend them by zero to \(X\).
+Thus the profiles \(b(x)P(f(x))\), with \(b=VB\), must be dense
+in scalar \(L^p\) on the box. We use complex targets, complexifying
+the state space for real data.
+
+Disintegrate Lebesgue measure on this box over \(f\) as in
+\Lem{lem:lipschitzrank}. For a countable uniformly dense family
+of continuous scalar targets, choose for each target approximations
+with summable \(p\)-th powers of the errors. On almost every
+conditional measure they converge in \(L^p\) for all the chosen
+targets. On that fibre all the approximants belong to the span of
+the \(m\) entries of \(b\). This finite-dimensional space is closed
+and contains a dense family, so the conditional \(L^p\) space has
+dimension at most \(m\). Its measure must be supported on at most
+\(m\) points, since otherwise there are \(m+1\) disjoint sets of
+positive measure. By \Lem{lem:lipschitzrank}, applied to a complex
+branch as a map to \(\R^2\) or to a real branch as a map to
+\(\R\), we must have \(k=2\) and no real branch on an open patch.
+In particular \(n\) is even in the real case.
+
+For \(s\ge1\) the derivative of \(f\) is invertible somewhere,
+so \eqref{eq:effective} applies on a small rectangle with the
+Jacobian and its inverse bounded. Necessity in \Thm{thm:rows} for
+\(d=1,\ q=0\) gives \(m\ge s+2\).
+For \(s=0,\alpha=1\) it remains to exclude \(m=1\).
+By continuity and density we can restrict to a smaller box on
+which \(|b|\) has a positive lower bound. The projected profiles
+are dense on this box too, by extension of targets by zero. Thus
+the conditional probabilities for the restricted map again have
+finite support almost everywhere. By \Lem{lem:lipschitzrank} there
+is an interior differentiability point with invertible derivative.
+The image of a small neighborhood contains a disk \(D_0\).
+Indeed, after translation and an invertible linear change, the map
+differs from the identity by \(o(R)\) on a ball of radius \(R\)
+about zero. The fixed point argument of \Lem{lem:dimension} applies
+on that ball. A Lipschitz map in the plane satisfies
+\[
+ |E_0|\le C\,\Lip(f)^2 |f^{-1}(E_0)|
+                   \qquad(E_0\subset D_0\ \text{Borel}),
+\]
+with preimages restricted to the box. Cover the preimage by squares
+of total area arbitrarily close to its measure and use the image
+diameter bound on each square. Approximation of \(b\bar f\) by
+\(bP(f)\) would now imply \(P\to\bar z\) in \(L^p(D_0)\).
+This is impossible because \(\bpartial\bar z=1\) while polynomial
+limits in distributions have zero \(\bpartial\).
+\end{proof}

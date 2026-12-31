@@ -1,0 +1,514 @@
+\section{Restrictions to the graph of the spectrum}\label{sec:quotients}
+
+To prove sufficiency we will need to retain an eigenvalue at some
+parameter points while discarding it at others. This is possible by
+taking quotients of the space of continuous states. We first describe
+their norms, then show how bounded spectral projections permit continuous
+coefficients in a polynomial approximation problem. We construct
+columns satisfying all the joint rank tests and give a criterion
+for a prescribed number of columns without a projection bound.
+
+\subsection{The quotient norm and the individual fibres}
+
+Let \(\Sigma=\{(x,z):z\in\sigma(A(x))\}\), a compact subset of
+\(X\times\C\). A closed subset \(\Gamma\) of \(\Sigma\) determines the
+sets \(\Gamma_x=\{z:(x,z)\in\Gamma\}\) and
+\(Y_\Gamma=\bigcup_x\Gamma_x\). We use complex spaces throughout the
+construction. For real systems the subsets \(\Gamma\) are invariant
+under \((x,z)\mapsto(x,\bar z)\), and real classes are the fixed points
+of conjugation. They always have real representatives by averaging.
+
+\begin{definition}
+For \(\Gamma\subset\Sigma\) closed put\label{def:quotients}
+\[
+ \begin{aligned}
+ H_\Gamma(x)&=\bigcap_{z\in\Gamma_x}\ker P_z(x),
+ &Q_\Gamma(x)&=\C^n/H_\Gamma(x),\\
+ H_\Gamma&=\{e\in E:e(x)\in H_\Gamma(x)\text{ for all }x\},
+ &E[\Gamma]&=E/H_\Gamma .
+ \end{aligned}
+\]
+An empty intersection is \(\C^n\). Denote by \(A_\Gamma\) the operator
+induced by \(A\), and by \(P_z^\Gamma(x)\) the projection induced by
+\(P_z(x)\) on \(Q_\Gamma(x)\), for \(z\in\Gamma_x\).
+Set \(M_\Gamma(x,z)=\norm{P_z^\Gamma(x)}\).
+For \(\Lambda\subset\Gamma\) closed write \(e|_\Lambda\) for the image
+of \(e\in E[\Gamma]\) in \(E[\Lambda]\).
+\end{definition}
+
+These are Banach space quotients, since the indicated kernels are
+closed. At a single point of the graph, write
+\(Q_z(x)=\C^n/\ker P_z(x)\) and let \(e_{x,z}\) be the corresponding
+class of the value at \(x\). The quotient norms matter when angles
+between eigenspaces tend to zero.
+
+\begin{lemma}\label{lem:quotnorm}
+For \(e\in E[\Gamma]\) write \(e(x)\) for its class in \(Q_\Gamma(x)\).
+Then
+\begin{equation}\label{eq:est-quot}
+ \norm e=\sup_{x\in X}\norm{e(x)},\qquad
+ \norm{P_z^\Gamma(x)e(x)}
+       \le M_\Gamma(x,z)\norm{e_{x,z}} .
+\end{equation}
+Restrictions to smaller closed subsets are quotient maps, and the norms
+of the retained projections cannot increase. If
+\(\Gamma_j\downarrow\Lambda\) are closed subsets of \(\Sigma\), then
+\begin{equation}\label{eq:decreasing}
+ H_\Lambda=\cl{\bigcup_j H_{\Gamma_j}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the local extension argument for the kernels. Fix \(x_0\).
+Separate the distinct roots of \(A(x_0)\) by disjoint small closed
+disks. On a neighborhood of \(x_0\) all roots stay in their interiors,
+and the projection for a disk \(D_0\) is
+\begin{equation}\label{eq:riesz}
+ \frac{1}{2\pi\ii}\int_{\partial D_0}(\zeta I-A(x))^{-1}\dd\zeta .
+\end{equation}
+This follows by integrating the finite resolvent expansion on each
+Jordan block. The projection is continuous there. A disk about a root
+outside \(\Gamma_{x_0}\) may be chosen so that its product with a
+closed neighborhood of \(x_0\) misses \(\Gamma\). Applying the sum of
+these discarded cluster projections to any \(h\in H_\Gamma(x_0)\)
+extends \(h\) to a local continuous section with values in
+\(H_\Gamma(x)\).
+
+Given a representative of \(e\), take a best approximation to its
+value at \(x_0\) in \(H_\Gamma(x_0)\) and extend that approximation
+locally. On a smaller neighborhood the error is at most
+\(\sup_x\norm{e(x)}+\eps\). A finite partition of unity gives a global
+element of \(H_\Gamma\) with this bound. The reverse norm inequality
+is immediate. The projection \(P_z^\Gamma(x)\) factors through the
+further quotient \(Q_z(x)\), with the same operator norm, giving the
+second inequality in \eqref{eq:est-quot}. The assertions about
+restriction follow from nested kernels and the quotient norm.
+
+For \eqref{eq:decreasing}, apply the local extension construction to
+\(e\in H_\Lambda\), using \(h=e(x_0)\). Each of the finitely many
+closed products missing \(\Lambda\) also misses some \(\Gamma_j\) by
+compactness. Taking a finite cover and a common sufficiently large
+\(j\), the partition of unity now approximates \(e\) within \(\eps\)
+by an element of \(H_{\Gamma_j}\). The opposite inclusion follows
+from \(\Lambda\subset\Gamma_j\).
+\end{proof}
+
+In the graph constructions of Sections~\ref{sec:quotients}--\ref{sec:criticaljets}
+we assume \(D<\infty\). A class \(e\in E[\Gamma]\) has two useful
+evaluations. At fixed \(x\), the class \(e(x)\in Q_\Gamma(x)\)
+retains all the selected roots of the single matrix \(A(x)\).
+At fixed \(z\in Y_\Gamma\), we collect the single-root classes
+\(e_{x,z}\) from every parameter with \((x,z)\in\Gamma\). Put
+\begin{equation}\label{eq:fibres}
+ E_\Gamma(z)=\bigoplus_{x:(x,z)\in\Gamma} Q_z(x),\qquad
+ e_z=(e_{x,z})_{x:(x,z)\in\Gamma},
+ \qquad \norm{e_z}=\max_{x:(x,z)\in\Gamma}\norm{e_{x,z}} .
+\end{equation}
+The map \(E[\Gamma]\to E_\Gamma(z)\), \(e\mapsto e_z\), is onto by
+interpolation at finitely many points. For fixed \(e\), the function
+\(z\mapsto\norm{e_z}\) is upper semicontinuous. Indeed, for any
+representative \(e^0\),
+\[
+ \norm{e_{x,z}}=\max\{|b e^0(x)|:|b|=1,\ b(A(x)-zI)^n=0\}.
+\]
+These rows span the annihilator of \(\ker P_z(x)\), as is seen in
+Jordan coordinates, and their graph over \(\Gamma\) is compact.
+Thus the maximum in \eqref{eq:fibres} is upper semicontinuous.
+Write \(M=\sup_\Gamma M_\Gamma\) for nonempty \(\Gamma\).
+On the empty graph set \(M=1\) and \(\sup_z\norm{e_z}=0\).
+If \(M<\infty\), then
+\begin{equation}\label{eq:fibre-norm}
+ \sup_z\norm{e_z}\le\norm e\le nM\sup_z\norm{e_z}.
+\end{equation}
+The second inequality follows by summing the retained projections in
+\eqref{eq:est-quot} at each parameter point.
+
+\subsection{Continuous coefficients for truncated Taylor polynomials}
+
+Suppose now that \(M_\Gamma\) is bounded. Write \(Y'=Y_\Gamma\).
+We first explain how a scalar continuous function \(f\) on \(Y'\)
+acts on \(E[\Gamma]\). On pointwise quotients the formula is
+\begin{equation}\label{eq:scalar-action}
+      (\pi(f)e)(x)=\sum_{z\in\Gamma_x} f(z)P_z^\Gamma(x)e(x).
+\end{equation}
+In particular, \((\pi(f)e)_z=f(z)e_z\).
+To see that \eqref{eq:scalar-action} defines a class, take the disks
+at \(x_0\) used for \eqref{eq:riesz}. In each retained cluster replace
+\(f(z)\) by its value at the center. Clusters discarded at \(x_0\)
+have no retained roots nearby. The replacement is represented locally
+by a continuous function, since the entire cluster projection induces
+the sum of the retained projections on the quotient. The error is
+bounded by \(nM\norm e\) times the largest oscillation of \(f\) in
+these disks. With arbitrarily small disks, finite partitions of unity
+give uniform approximations by classes. The image of the complete
+space \(E[\Gamma]\) in the product with supremum norm is closed by
+\eqref{eq:est-quot}. This proves the assertion. Formula
+\eqref{eq:scalar-action} defines a bounded unital algebra homomorphism.
+
+Write \(N=A_\Gamma-\pi(z)\), with \(z\) denoting the coordinate
+function. Then \(N\) commutes with \(\pi(f)\) and \(N^n=0\). On
+\(E_\Gamma(z)\) the induced operator \(N_z\) is the nilpotent part
+at that eigenvalue. We use \(L=n\), or \(L=1\) when all retained
+roots are semisimple. More generally any \(L\ge1\) with \(N^L=0\)
+will do.
+
+\begin{definition}\label{def:jet}
+Let \(\bR=\C[u]/(u^L)\), with norm the sum of the absolute values
+of the coefficients. Vectors of coefficients use the sum of their
+Euclidean norms. The jet of a polynomial is
+\[
+       \pjet p(z)=p(z+u)=\sum_{r=0}^{L-1}\frac{p^{(r)}(z)}{r!}u^r .
+\]
+For \(G=\sum_{r<L}G_r u^r\in C(Y',\bR)\) and \(m\) state columns
+\(B=(B_1,\ldots,B_m)\) in \(E[\Gamma]\), define
+\begin{equation}\label{eq:action}
+ \rho(G)=\sum_{r<L}\pi(G_r)N^r,\qquad
+ B[V]=\sum_{j=1}^{m}\rho(V_j)B_j
+       \quad\bigl(V\in C(Y',\bR^m)\bigr).
+\end{equation}
+The corresponding action at \(z\) is written \(B_z[v]\), with \(N_z\)
+in place of \(N\) and \(v\in\bR^m\).
+\end{definition}
+
+By \eqref{eq:action}, \(\rho\) is a bounded homomorphism and
+\(\rho(\pjet p)=p(A_\Gamma)\). Even when the projections are
+unbounded, the closed polynomial span is defined by
+\[
+ \cM_\Gamma(B)=\cl{\left\{\sum_{j=1}^m p_j(A_\Gamma)B_j:
+                         p\in\C[z]^m\right\}}\subset E[\Gamma].
+\]
+We say the columns \emph{generate} on \(\Gamma\) when this is all
+of \(E[\Gamma]\). With bounded projections the sum equals
+\(B[\pjet p]\). For real columns the fixed real part of the span
+closure is the closure obtained with real polynomials, by averaging
+with the conjugate. Generation is then equivalent to density in
+the fixed real subspace with real polynomials. Conjugation on jets
+reflects their coefficients by \(G\mapsto G^\#\) and fixes \(u\).
+
+At a retained value write
+\[
+ d_\Gamma(z)=\sum_{x:(x,z)\in\Gamma}\dim_\C\ker(A(x)-zI),\qquad
+ D_\Gamma=\sup_{z\in Y'}d_\Gamma(z).
+\]
+For the empty graph take \(D_\Gamma=0\).
+We use \Def{def:rank} on \(\Gamma\) by taking just the rows belonging
+to these points. The rows act on classes because they vanish on the
+discarded subspaces.
+
+\begin{lemma}\label{lem:module}
+Suppose \(M_\Gamma\) is bounded. If \(B\) satisfies the joint rank
+condition on \(\Gamma\), then
+\(v\mapsto B_z[v]\) maps \(\bR^m\) onto \(E_\Gamma(z)\) for every
+\(z\in Y'\). Moreover,
+\(\{B[V]: V\in C(Y',\bR^m)\}\) is dense in \(E[\Gamma]\).
+For real columns and real targets one can use symmetric \(V\).
+\end{lemma}
+
+\begin{proof}
+The dual of \(E_\Gamma(z)/N_z E_\Gamma(z)\) consists of the retained
+left eigenrows, so this quotient has dimension \(d_\Gamma(z)\). The
+columns span it by the joint rank condition. Write a given vector as
+a constant combination of the columns plus \(N_z e'\) and repeat for
+\(e'\). Since \(N_z^L=0\), the resulting expression is \(B_z[v]\).
+
+For a target \(e\), solve this equation for \(e_z\) at each point.
+With \(v\) held constant, the fibre error is upper semicontinuous,
+so it is small throughout a neighborhood. Combining finitely many
+such constants with a partition of unity on \(Y'\) and using
+\eqref{eq:fibre-norm} gives the claimed density. For a real target,
+average \(V\) with \(V^\#\).
+\end{proof}
+
+\subsection{Simultaneous rank by small perturbations}
+
+To apply \Lem{lem:module} we first arrange the joint ranks. The
+following elementary selection argument allows the rank of the
+constraint to vary. In the planar case the exceptional set may be dense.
+
+\begin{lemma}\label{lem:avoidance}
+Let \(Z\) be a compact subset of the plane, and let
+\(\{(z,a):z\in Z,\ a\in T_z\}\subset Z\times\R^q\) be compact.
+Suppose every nonempty \(T_z\) lies in an affine subspace of real
+codimension at least two. Except on a set of empty planar interior,
+suppose the codimension can be taken at least three. For each
+\(\eps>0\) there is a continuous \(f:Z\to\R^q\) with
+\(|f(z)|<\eps\) and \(f(z)\notin T_z\) everywhere.
+\end{lemma}
+
+\begin{proof}
+Set \(T_z=\varnothing\) off \(Z\) in a large closed rectangle.
+The allowed sets \(O_z=\{a:|a|<\eps\}\setminus T_z\) have open graph
+relative to the rectangle. They are nonempty and path connected.
+Indeed, a point on the containing affine subspace can first be
+moved slightly off it while staying in \(O_z\). Two points off
+the subspace can be joined by a broken line through a generic third
+point in the ball. When the codimension is at least three, every
+loop in \(O_z\) also bounds a disk there. Approximate the loop
+by a polygon closely enough for the straight homotopy to avoid
+\(T_z\). Perturb its vertices slightly and cone the polygon to an
+additional point inside the ball. In normal coordinates to the affine
+subspace, with origin on it, the three projected vertices of each
+triangle can be chosen linearly independent. Thus the triangles
+miss the subspace. If \(T_z\) is empty, convexity suffices.
+
+Take a finite closed cover by sets \(C_i\) whose interiors cover the
+rectangle, each with a constant \(a_i\) allowed on a neighborhood.
+At a given point \(z\) choose paths in \(O_z\) joining each pair of
+constants for which \(z\in C_i\cap C_j\). The paths are allowed
+throughout some neighborhood \(U_z\), by compactness of their images.
+Shrink \(U_z\) to miss every \(C_i\) not containing \(z\).
+
+Triangulate the rectangle finely enough that the closed star of each
+vertex lies in one \(C_i\), and the union of the triangles incident
+to any edge lies in one \(U_z\). This is possible by Lebesgue numbers.
+Use the corresponding constants at vertices. For each edge use the
+path chosen at the center \(z\) of its \(U_z\). Both endpoint labels
+occur at that center by construction. Thus each triangular boundary
+loop is allowed throughout its closed triangle.
+
+In the interior of each triangle take a point outside the exceptional
+set. Fill the loop at this point. The filling remains allowed on a
+small similar triangle about the point by openness and compactness.
+On the intervening annulus use the boundary values, constant along
+rays from that point. These extensions agree on common edges.
+Restriction to \(Z\) proves the lemma.
+\end{proof}
+
+\paragraph{Interval variant of \Lem{lem:avoidance}.}
+For compact \(Z\subset\R\) the same conclusion holds if the
+codimensions are at least one everywhere and at least two outside
+a set with empty interior in the line. Extend by empty forbidden sets to an
+interval. As in \Lem{lem:avoidance}, choose constant values at the
+vertices of a fine partition, allowed on both adjoining intervals.
+In the interior of each small interval choose a point outside the
+exceptional set and join its two prescribed values in \(O_z\).
+By openness, this path is allowed on a short subinterval about
+that point. On either side keep the corresponding endpoint value.
+
+In the relative rank problem we prescribe columns over a closed set
+of spectral values. For closed \(F\subset\C\) put
+\[
+ \Gamma(F)=\{(x,z)\in\Gamma:z\in F\},\qquad
+ B|_{\Gamma(F)}\in E[\Gamma(F)]^m
+            \quad\text{for } B\in E[\Gamma]^m .
+\]
+Thus a restriction to \(F\) prescribes quotient classes at the
+retained occurrences of its values. For instance, prescribing the
+restriction to \(Y'\cap\R\) at a matrix with both real and nonreal
+roots leaves its nonreal generalized eigenspaces out of the quotient.
+Every prescription has an extension by \Lem{lem:quotnorm}.
+
+\begin{proposition}\label{prop:genericrank}
+Suppose \(M_\Gamma\) is bounded and \(D_\Gamma\le m\).
+For \(F\subset Y'\) closed, possibly empty, let \(B^0\in E[\Gamma(F)]^m\)
+satisfy the joint rank condition on \(\Gamma(F)\). Assume
+\(S_\Gamma\setminus F\) has empty planar interior, where
+\(S_\Gamma=\{z\in Y':d_\Gamma(z)=m\}\). The columns satisfying the
+joint rank condition on all of \(\Gamma\) form a dense \(G_\delta\)
+in the closed affine space
+\[
+             \{B\in E[\Gamma]^m:B|_{\Gamma(F)}=B^0\}.
+\]
+
+For real columns, take symmetric \(F\) and real prescribed data.
+Retain the hypothesis that \(S_\Gamma\setminus F\) has empty planar
+interior. The same relative statement holds if, in addition,
+\((S_\Gamma\cap\R)\setminus F\) contains no nondegenerate interval.
+\end{proposition}
+
+\begin{proof}
+We identify the left eigenfunctionals of \(A_\Gamma\) at \(z\).
+Pulled back to \(E\), they have the form \eqref{eq:rows}, by the
+range argument in \Lem{lem:compacttests}. A missing root cannot
+contribute a row, since the local kernel extensions in the proof of
+\Lem{lem:quotnorm} allow arbitrary values in its generalized
+eigenspace at that point and zero at the other points of \(X_z\).
+Conversely the retained left rows all descend to the quotient.
+Thus the eigenfunctional space has dimension \(d_\Gamma(z)\) and
+every such functional satisfies
+\(\ell\pi(f)=f(z)\ell\).
+
+\Case{Complex columns}
+Exhaust \(Y'\setminus F\) by a countable family of compact sets
+\(Z\). Fix one \(Z\), one \(g\) from a countable dense subset of
+\(E[\Gamma]\), and an integer \(j\ge1\). Consider
+\[
+ \mathcal D=\{(z,\ell):z\in Z,\ \norm{\ell}\le j,\
+           \ell(g)=1,\ \ell A_\Gamma=z\ell\}.
+\]
+It is compact for the weak-star topology in the second variable.
+The condition \(\ell B\ne0\) throughout \(\mathcal D\) is open
+in \(B\). The intersection of these conditions over all \(Z,g,j\)
+is exactly the desired condition off \(F\), since a nonzero
+functional can be normalized at some \(g\).
+
+Given initial columns \(U\), perturb them by
+\(U_i\mapsto U_i+\pi(f_i)g\). The forbidden values of
+\(f=(f_1,\ldots,f_m)\) at \(z\) are
+\[
+            T_z=\{-\ell U:(z,\ell)\in\mathcal D\}.
+\]
+Their graph is compact. When nonempty, \(T_z\) is contained in
+a complex affine subspace of dimension at most \(d_\Gamma(z)-1\),
+since \(\ell(g)=1\). Its real codimension is at least two everywhere
+and at least four off \(S_\Gamma\). By \Lem{lem:avoidance} there
+is an arbitrarily small continuous choice avoiding \(T_z\) on \(Z\).
+Extend it continuously to \(Y'\), zero on \(F\), with arbitrarily
+small norm by coordinatewise extension. By boundedness of \(\pi\)
+the columns have changed arbitrarily little. Each open condition
+is dense, so the Baire category theorem gives the assertion.
+
+\Case{Real columns}
+For nonreal \(z\) use compact sets \(Z\) in the open upper half-plane
+off \(F\). Extend \(f\) with support in that half-plane disjoint
+from \(F\), and add
+\(\pi(f_i)g+\overline{\pi(f_i)g}\) to each real column. Here the
+bar denotes conjugation on state classes. The reflected summand
+vanishes on \(Z\), and the lower half-plane follows by reflection.
+For the remaining real values use real eigenfunctionals and real
+\(g\) in the same argument. The real dimension of the space of
+functionals is \(d_\Gamma(z)\), since it complexifies to the full
+space at a real eigenvalue. The forbidden sets have real codimension
+at least one, and at least two off \(S_\Gamma\). We use the
+interval variant immediately after the proof of \Lem{lem:avoidance}.
+We then extend the real perturbation functions symmetrically and
+apply Baire in the real affine space.
+\end{proof}
+
+\subsection{A test for a prescribed number of columns without a projection bound}
+
+For the full graph \(\Sigma\) we can obtain the simultaneous ranks
+without a uniform projection bound. The key is that every finite
+fibre can be included in a single compact subset where the projections
+are bounded.
+
+\begin{corollary}\label{cor:rankfree}
+Suppose \(D\le m\), \(S\) has empty planar interior and, over \(\R\),
+\(S\cap\R\) contains no nondegenerate interval. Then the continuous
+\(m\)-column matrices satisfying the joint rank condition everywhere
+are a dense \(G_\delta\).
+\end{corollary}
+
+\begin{proof}
+For every positive integer \(j\) put
+\[
+ \Gamma_j=\{(x,z)\in\Sigma:
+       |\lambda-z|\ge1/j\ \text{for all }\lambda\in\sigma(A(x))
+                                            \setminus\{z\}\}.
+\]
+These graphs are closed by continuity of the multiset of roots.
+The projection norms on \(\Gamma_j\) are uniformly bounded for
+each fixed \(j\). In \eqref{eq:riesz} take radius \(1/(2j)\) about
+\(z\), so the determinant of \(\zeta I-A(x)\) has modulus at
+least \((2j)^{-n}\) on the circle. The adjugates are uniformly
+bounded there. By \Lem{lem:quotnorm} the bound passes to the
+retained projections. Since \(S_{\Gamma_j}\subset S\), apply
+\Prop{prop:genericrank} on each \(\Gamma_j\) with no prescription.
+The restriction of arbitrary columns is an open surjection, also
+on the real forms by averaging representatives. Pull back the
+countably many dense open conditions. For any \(z\) the whole
+fibre lies in some \(\Gamma_j\), since \(X_z\) is finite.
+This proves the assertion.
+\end{proof}
+
+The rank conditions give generation if the closed polynomial span
+is invariant under multiplication by scalar continuous functions.
+A related approach for a specified real system in block diagonal form
+is due to Miao, Cheng and Li \cite[Theorem~3.8]{MiaoChengLi}. Their
+finite-system criterion assumes invariance of the algebraic span of
+the polynomial profiles under multiplication by the matrix \(A^*\)
+in their equation~(3.2). Here we vary the columns and test invariance
+of the closed span on a fixed countable list of real continuous
+functions \(\varphi_i\) separating the points of \(X\). One can
+take distances to a countable dense set, or the coordinate functions
+for a compact subset of Euclidean space.
+
+\begin{definition}\label{def:defect}
+For \(p\in\F[z]^m\) and a test matrix \(U\in C(X,\F^{n\times m})\),
+stack the columns of \(U\) vertically into \(\mathbf u\), and put
+\begin{align}
+ W_i(p)&=\big(p_1(A)-\varphi_i I_n,\ p_2(A),\ldots,p_m(A)\big),
+                   \label{eq:Wi}\\
+ \omega_i(U)&=\inf_{p\in\F[z]^m}
+   \ \sup_{x\in X}
+ \left|\left[\big(I_n+W_i(p)W_i(p)^*\big)^{-1/2}
+                    W_i(p)\mathbf u\right](x)\right| .\label{eq:defect}
+\end{align}
+All matrix operations inside the supremum are pointwise.
+\end{definition}
+
+Only the first block of \eqref{eq:Wi} involves the test function.
+Permuting the columns of \(U\) will test the other blocks. The
+normalization permits approximation after arbitrarily small changes
+of the columns even when the polynomial matrices are large.
+
+\begin{theorem}\label{thm:defect}
+Let \(A\) be any continuous drift and fix \(m\ge1\).
+Controllable \(m\)-column matrices are dense if and only if
+\[
+ \begin{gathered}
+ D\le m,\qquad \inter S=\varnothing,\qquad
+ \text{over }\R,\ S\cap\R\text{ contains no nondegenerate interval},\\
+ \omega_i(U)=0\quad\text{for all } i\text{ and every } U
+                \text{ in a fixed countable dense set of test matrices}.
+ \end{gathered}
+\]
+Over \(\C\), or over \(\R\) if \(S\cap\R\) contains no nondegenerate
+interval, this is also a criterion for \(m_*(A)\le m\).
+\end{theorem}
+
+\begin{proof}
+If \(D=\infty\), both density and the first condition fail by
+\Prop{prop:rank}. Assume \(D<\infty\).
+For any \(n\times nm\) matrix \(W\) and vector \(u\),
+\begin{equation}\label{eq:minimum}
+ |(I+WW^*)^{-1/2}Wu|^2
+     =\min_v \big(|v-u|^2+|Wv|^2\big),
+ \qquad v_{\min}=(I+W^*W)^{-1}u.
+\end{equation}
+Completing the square gives the identity, using
+\(I-(I+W^*W)^{-1}=W^*(I+WW^*)^{-1}W\).
+The minimizing vector depends continuously on \(W,u\). Also
+\(\norm{(I+WW^*)^{-1/2}W}\le1\), so \(\omega_i\) is
+\(1\)-Lipschitz in the uniform norm of the stacked columns.
+Thus testing a dense set tests all \(U\).
+
+\Case{Necessity}
+The spectral conditions follow from Propositions~\ref{prop:rank},
+\ref{prop:necessary} and~\ref{prop:generic}. Approximate any \(U\)
+by a controllable \(V\), and approximate \(\varphi_i V_1\) by a
+polynomial combination of the columns of \(V\). In \eqref{eq:minimum}
+take \(W=W_i(p)\) and \(v\) the stacked columns of \(V\). This gives
+\(\omega_i(U)=0\).
+
+\Case{Sufficiency}
+For each \(i\) and each \(\eps>0\), the condition that
+\(\varphi_i V_1\) be approximable within strict error \(\eps\) by
+a polynomial combination of \(V\) is open in \(V\). It is dense by
+\eqref{eq:minimum} since the pointwise minimizers form a continuous
+tuple arbitrarily close to \(U\) when the expression in
+\eqref{eq:defect} is small. Permute the columns and take the Baire
+intersection over all \(i\), columns and reciprocal integer errors,
+together with the dense \(G_\delta\) of Corollary~\ref{cor:rankfree}.
+
+For each tuple \(B\) in the intersection,
+\(\varphi_i B_j\in\cM(A,B)\) for every \(i,j\). Multiplication by
+\(\varphi_i\) commutes with \(A\), so \(\cM(A,B)\) is invariant
+under it. By Stone--Weierstrass, the unital algebra generated by
+these real functions is uniformly dense in the real continuous
+functions. Thus the span closure is a \(C(X,\F)\)-module. By
+\Prop{prop:rank} on the single sample \(\{x\}\) and Cayley--Hamilton,
+\[
+              T_x=(B(x),A(x)B(x),\ldots,A(x)^{n-1}B(x))
+\]
+has full row rank. The right inverse \(T_x^*(T_xT_x^*)^{-1}\) is
+continuous in \(x\), so every continuous state belongs to this module.
+This proves density, and the assertion on existence follows from
+\Prop{prop:generic}.
+\end{proof}
+
+The test \eqref{eq:defect} uses only \(A\) and prescribed data.
+A strictly positive infimum rules out all controllable tuples
+in a neighborhood of \(U\) by \eqref{eq:minimum}. The degrees
+are unrestricted, so the criterion gives no finite degree bound.
+

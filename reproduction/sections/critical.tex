@@ -1,0 +1,401 @@
+\section{The critical number of columns}\label{sec:critical}
+
+Throughout this section and \Sec{sec:criticaljets} we use the full
+graph \(\Gamma=\Sigma\) and assume bounded spectral projections
+and \(D\le m\). Write \(E_z=E_\Sigma(z)\). By \eqref{eq:second},
+\(d_2=d_{\Sigma,2}\).
+At \(m=D\), \Thm{thm:extension} reduces generation to the restriction
+over a compact set \(K\supset S\) with connected complement, symmetric
+for real systems. The saturated set \(S\) itself need not be compact.
+We work instead with the positive levels in \eqref{eq:BL}, starting
+with semisimple matrices to see where higher derivatives will require
+additional estimates.
+
+\subsection{The semisimple case}
+
+Suppose that all the matrices are diagonalizable over \(\C\), that
+\(\cP(K_\eta)=C(K_\eta)\) for every \(\eta>0\), and that the
+real-spectrum rank condition holds when working over \(\R\).
+Over \(\C\) we work in the full space of columns. Over \(\R\)
+fix the restriction of a matrix \(B_\R\) realizing the rank condition
+to \(\Sigma(Y\cap\R)\), and work in the affine space of all real
+extensions. By \Lem{lem:module} with \(L=1\) and polynomial density
+on \(Y\cap\R\), this restriction generates there.
+
+\begin{proof}[Proof of \Thm{thm:critical}]
+Necessity follows from Propositions~\ref{prop:rank} and
+\ref{prop:necessary}. For sufficiency, each \(K_{1/j}\) is compact
+with empty interior by \Lem{lem:compacttests} and
+\eqref{eq:lavrentiev}. Thus \(S=\bigcup_j K_{1/j}\) has empty
+interior by Baire. In any nonempty open subset of the indicated
+space of columns take \(B\) satisfying the joint rank condition by
+\Prop{prop:genericrank}. For a fixed target \(e\) take a continuous
+column \(G\) on \(Y\) with \(B[G]\) as close to \(e\) as desired,
+by \Lem{lem:module}. Here \(L=1\) and \(\pjet p=p\).
+
+For small \(\eps>0\), let \(K=K(B,\eps)\) from \eqref{eq:delta},
+adjoining in the real case a closed real interval containing
+\(Y\cap\R\). By \Lem{lem:compacttests}, \(K(B,\eps)\) lies in
+some \(K_\eta\) with \(\eta>0\) and inherits polynomial density.
+For real data \(K(B,\eps)\) is symmetric, so \eqref{eq:adjoin}
+and \eqref{eq:lavrentiev} give \(\cP(K)=C(K)\) also after adjunction.
+Extend \(G\) continuously off \(Y\). Approximate \(G\) on \(K\)
+by a polynomial column \(p_0\) with error less than \(\eps\).
+All choices can be made symmetric for real data. Choose \(N_1,N_2\)
+as in \eqref{eq:fullneighborhoods}, so close to \(K\) that
+\(|p_0-G|<2\eps\) in a neighborhood of \(N_2\).
+By interpolation with a cutoff there, take \(H\) equal to \(p_0\)
+on \(N_2\cap Y\) with \(\norm{H-G}_Y\le2\eps\).
+For empty \(K\) use \(p_0=0,\ H=G\) and empty neighborhoods.
+
+On \(Z=Y\setminus\inter N_1\), \(\delta_B<\eps\) and \(d_2=0\).
+Use \Prop{prop:perturb} with \(t=1,\ \zeta=13\eps\) and a cutoff
+equal to one off \(\inter N_2\), supported in \(Z\).
+The new columns \(B'=B+\Delta\) preserve the prescribed restriction.
+As in \Thm{thm:extension}, \eqref{eq:relativejets} applied to
+\(H-p_0\) gives \(B'[H]\in\cM_\Sigma(B')\). By
+\eqref{eq:fibre-norm} and \eqref{eq:action},
+\[
+   \norm{B'[H]-B[G]}\le C\eps(1+\norm G_Y),\qquad
+                    \max_j\norm{\Delta_j}\le 13nM\eps ,
+\]
+where \(C\) may depend on \(B,A,m\), all fixed before \(\eps\).
+For sufficiently small \(\eps\) this yields the required approximation
+in the given open subset. The Baire argument of \Thm{thm:extension}
+finishes the proof.
+\end{proof}
+
+Two examples explain why both the compact sets and the field occur
+in the criterion.
+
+\begin{example}\label{ex:circle}
+Take a complex scalar drift on the disjoint union of two circles
+mapping identically to the unit circle. Here \(d=2\). Take \(U\)
+equal to \((1,0)\) on the first copy and \((0,1)\) on the second.
+Then \(\delta_U(z)=\min_{|a|=1}\max(|a_1|,|a_2|)=1/\sqrt{2}\).
+Thus \(K(U,1/\sqrt{2})\) is the circle, so \(m=2\) fails by
+\Lem{lem:compacttests} and \Prop{prop:necessary}. Now identify the two points over \(1\) and
+add one isolated point mapping to \(1\). Still \(d=2\) everywhere.
+As \(z\to1,\ z\ne1\), the normalized difference of the two evaluations
+has bounded Lipschitz norm tending to zero, by the distance between
+the two points in the new compact metric space. For each \(\eta>0\),
+\(K_\eta\) omits a punctured arc about \(1\) and has connected
+complement. Two columns now suffice. The two drifts have the same
+saturated set.
+\end{example}
+
+\begin{example}\label{ex:realrank}
+On \([0,1]^2\), with coordinates \((x,y)\), let \(R(\theta)\)
+be the real orthogonal rotation in coordinates one and three of
+\(\R^4\), fixing the others. Let
+\(J(z)=\left(\begin{smallmatrix}\Re z&-\Im z\\\Im z&\Re z\end{smallmatrix}\right)\)
+represent complex multiplication. Put \(A(0,0)=0\) and elsewhere
+\[
+ A=R(\theta)\operatorname{diag}\big(J(x+\ii y),J(2x+\ii y)\big)R(\theta)^\trans,
+ \qquad \theta=(\log\sqrt{x^2+y^2})^2 .
+\]
+This is a continuous normal field. At nonreal values \(d\le2\),
+and \(d\le4\) everywhere with equality at zero and for small positive
+real values. For \(m=4\), \(K_\eta\subset\R\) for every \(\eta>0\).
+Thus \(\cP(K_\eta)=C(K_\eta)\), so complex columns attain \(m=4\)
+by \Thm{thm:critical}.
+
+For a real four-column matrix \(B\) satisfying the joint rank
+condition, \(B(0,0)\) must be invertible. At a small real value
+\(t>0\) take the left rows of the first block at \((t,0)\)
+and those of the second block at \((t/2,0)\) in that order.
+They are the corresponding rows of the two transposed rotations.
+The determinant after applying these rows to \(B\) is
+\[
+ \det B(0,0)\cos\!\big((\log t)^2-(\log(t/2))^2\big)+o(1).
+\]
+Indeed one can replace both \(B\)'s by \(B(0,0)\) with error
+\(o(1)\), and the two unrotated rows are fixed. The cosine takes
+both signs with absolute value one arbitrarily near zero. The
+continuous determinant must vanish, so \(m_*(A)=5\) over \(\R\)
+by \Thm{thm:finite}.
+\end{example}
+
+\subsection{An extension to nonsemisimple eigenvalues}
+
+At a saturated \(z\) with \(d_2(z)<m\), joint rank permits a jet
+\(v\) with nonzero constant term and \(N_z B_z[v]=0\), as we will
+see in \eqref{eq:secondrelation}. Then \(B_z[u^j v]=0\) for every
+\(j\ge1\). We use these relations for chains of arbitrary length
+without assuming a continuous Jordan basis.
+
+\begin{theorem}\label{thm:criticalplus}
+Suppose the projections of \(A\) are bounded and \(D\le m\).
+Over \(\C\) assume \(d_2(z)<m\) for all \(z\in Y\). Over \(\R\)
+assume \(d_2(z)<m\) for all \(z\in Y\setminus\R\).
+Then \(m_*(A)\le m\) if and only if
+\[
+             \cP(K_\eta)=C(K_\eta)\qquad\text{for every }\eta>0
+\]
+and, when \(\F=\R\), the following two conditions also hold.
+\begin{enumerate}
+ \item The real-spectrum rank condition holds.
+ \item \(\{t\in Y\cap\R:d_2(t)=m\}\) contains no nondegenerate
+ interval.
+\end{enumerate}
+For \(\F=\C\), if \(\cP(K_\eta)=C(K_\eta)\) for every \(\eta>0\),
+the generating tuples form a dense \(G_\delta\) in
+\(C(X,\C^{n\times m})\).
+
+For \(\F=\R\), assume \(\cP(K_\eta)=C(K_\eta)\) for every
+\(\eta>0\) and conditions \textup{(1)} and \textup{(2)}.
+For every real \(B^0\) generating on \(\Sigma(Y\cap\R)\), the
+generating extensions of \(B^0\) form a dense \(G_\delta\) in
+\[
+ \{B\in C(X,\R^{n\times m}):B|_{\Sigma(Y\cap\R)}=B^0\}.
+\]
+\end{theorem}
+
+The nonreal levels matter even with a generating real restriction.
+Let \(X\) be the disjoint union of an isolated point \(x_0\) and a
+closed disk \(Q\) of positive radius in the open upper half-plane.
+Take \(n=2,\ m=1\) over \(\R\), with \(A(x_0)=\operatorname{diag}(-1,-2)\)
+and \(A(z)=J(z)\) on \(Q\) as in Example~\ref{ex:realrank}.
+The projections are orthogonal, \(D=1\) and \(d_2=0\). The column
+\((1,1)^\trans\) at \(x_0\) generates on the real spectrum by
+interpolation at \(-1,-2\). For \(z\in Q\), each unit
+\(\ell\in\cL_z\) is a single evaluation by a unit row, so a
+constant complex state of norm one gives \(|\ell(e)|=1\).
+Hence \(Q\subset K_1\), and \Prop{prop:necessary} excludes every
+generating extension.
+
+For the proof of \Thm{thm:criticalplus} we first establish a
+compactness fact used on both real and complex spectra. Put
+\(s(z)=\delta_B(z)\) and \(r(z)=\# X_z\). The fact applies on
+any compact \(Z\subset Y\) where the joint rank condition holds
+for \(B\). In particular we can take \(Z=Y\cap\R\) with \(B\)
+specified only on that restriction. All the rows involved then
+act on classes in \(E[\Sigma(Z)]\).
+
+\begin{lemma}\label{lem:strata}
+Suppose \(B\) satisfies the joint rank condition on a compact
+\(Z\subset Y\). On every \(Z\cap\{s\ge c\}\), \(c>0\), the
+function \(r\) is lower semicontinuous. Where \(r\) is fixed
+in this set, the points of \(X_z\) can be numbered continuously
+locally and \(s\) is relatively continuous. The set \(S\cap Z\)
+has a countable cover by compact sets with continuous numbering
+of the points
+\(x_i(z)\) on which all the ranks of
+\((A(x_i(z))-zI)^j,\ 1\le j\le n\), are constant.
+\end{lemma}
+
+\begin{proof}
+Choose a continuous lift of \(B\) if necessary. Take a convergent
+sequence in \(Z\cap\{s\ge c\}\) and at each term take
+orthonormal bases of the left eigenspaces, separately at each
+parameter point. Pass to a subsequence on which the number of
+groups and their sizes are fixed and the \(m\) rows and associated
+points all converge. Write \(F_i(z)\) for the orthonormal rows
+at the \(i\)-th point applied to \(B\) there. By \eqref{eq:delta},
+\[
+       s(z)=\min_{|a|=1}\max_i |F_i(z)a|.
+\]
+Thus the matrix obtained by stacking the \(F_i\) has least
+singular value at least \(c\), since its output norm dominates
+the maximum of the group norms.
+Hence the limiting rows at any one limit point are independent.
+They exhaust all the left eigenspaces of the limiting fibre by
+\(D\le m\). Thus every point of that fibre occurs in the limit,
+and the number of points can only decrease. If \(r\) is unchanged
+no groups have merged, so the limiting bases are orthonormal in
+each group. Uniform convergence of the group norms on the unit
+sphere then gives convergence of their minimized maximum, \(s\).
+Separating the limit points by small disjoint neighborhoods gives
+the asserted local numbering by the same subsequence argument.
+
+Now \(S\cap Z=\bigcup_{j\ge1}(Z\cap\{s\ge 1/j\})\). In each such
+compact set
+the level sets of \(r\) are relatively locally closed. Number the
+points on a countable cover by relatively open subsets of those
+levels. On each, the finitely many rank level conditions are
+again locally closed, by the minor test. Such pieces in a compact
+metric space are countable unions of compact sets. This proves the
+claim.
+\end{proof}
+
+On each compact piece of \Lem{lem:strata}, the spaces \(E_z\) and
+the matrices \(N_z\) have local continuous coordinates. Indeed,
+\(Q_z(x_i)\) is the quotient by \(\ran(A(x_i)-zI)^n\).
+A constant rank matrix has locally continuous frames for its image
+and its kernel, by an invertible minor. Orthogonal complements give
+coordinates on quotients. The same applies to all images \(N_z^j E_z\).
+In particular, on any real open interval in \(S\cap Z\), there is a
+smaller interval with these properties, by the Baire category theorem.
+
+On pieces where \(d_2<m\), after further localization there is
+a continuous \(v(z)\in\bR^m\) with
+\begin{equation}\label{eq:secondrelation}
+                 |v_0(z)|=1,\qquad N_z B_z[v(z)]=0 .
+\end{equation}
+Indeed, \(a\mapsto N_z B_z a\bmod N_z^2 E_z\) is surjective by
+\Lem{lem:module}. Choose a continuous unit vector \(a\) in its
+kernel locally. Solve
+\(N_z^2 B_z[b]=-N_z B_z a\) by a continuous right inverse on
+\(N_z^2 E_z\) and set \(v=a+u b\). The rank assumptions ensure
+all these choices are continuous on the chosen piece. At real
+values with real data the choices can be made real.
+
+\subsection{Generation on the real spectrum}
+
+We prove the precise real condition needed to prescribe a restriction
+in \Thm{thm:criticalplus}. Let \(Y_0=Y\cap\R\) and work on
+\(E[\Sigma(Y_0)]\), with real columns. We use the same notation
+\(B_z,N_z\) for the retained fibres. The result on this restriction
+requires only bounded projections and \(D\le m\), with no
+polynomial approximation hypothesis on the \(K_\eta\).
+
+\begin{proposition}\label{prop:realaxis}
+There exist \(m\) generating real columns on the real spectrum
+if and only if conditions \textup{(1)} and \textup{(2)} of
+\Thm{thm:criticalplus} hold. When they hold, generating columns are
+dense among columns satisfying the joint rank condition there.
+\end{proposition}
+
+\begin{proof}
+The empty real spectrum is immediate. We prove necessity on
+the quotient and then establish sufficiency in three steps.
+
+\Case{Necessity}
+Condition (1) follows from the joint rank condition and lifting
+the restriction. Condition (2) follows by the proof of
+\Prop{prop:arc} on this quotient. For every \(z\in Y_0\) the
+functionals annihilating \((A-zI)^2E\) vanish on
+\(H_{\Sigma(Y_0)}\), since their rows vanish on the other generalized
+eigenspaces. They therefore test approximations in the quotient
+with the same norms.
+
+\Case{Sufficiency}
+Let \(\mathcal B\) be the nonempty space of real
+column tuples satisfying the joint ranks on \(Y_0\). It is a
+\(G_\delta\) in a Banach space by the open conditions in the proof
+of \Prop{prop:genericrank}, hence a Baire space. We find dense open
+subsets of \(\mathcal B\) that exclude every possible annihilator.
+
+\Case{Step 1. A bounded variation row}
+If \(B\in\mathcal B\) fails to generate, let \(\ell\ne0\) be a real
+continuous functional annihilating its polynomial span.
+The functional
+\[
+                       \mu(H)=\ell(B[H])
+\]
+on continuous real jets is nonzero by \Lem{lem:module}. Write
+\(\mu_j\) for its row measure in degree \(j\).
+Since \(\mu(\pjet p)=0\), the identity
+\eqref{eq:real-distribution} holds on the entire real line.
+Indeed, polynomials approximate any smooth test on an interval
+containing \(Y_0\) through order \(L-1\) by approximating the last
+derivative and integrating. Thus the highest nonzero index \(j\)
+is positive and \(\mu_j=b(t)\dd t\) locally with \(b\) of bounded
+variation, by the primitive argument following
+\eqref{eq:real-distribution}. On a nondegenerate closed interval
+\(J\subset Y_0\) with rational endpoints, after scaling \(\ell\)
+and taking an integer \(M_0\ge1\) we have
+\begin{equation}\label{eq:bvbad}
+ \norm\ell\le M_0,\qquad 1\le |b|\le M_0\ \text{a.e. on }J,
+                 \qquad \operatorname{Var}_J b\le M_0 .
+\end{equation}
+It suffices for each \(j,J,M_0\) to find a dense open subset of
+\(\mathcal B\) excluding these conditions for such \(\ell,\mu\)
+with \(\mu_k=0\) for \(k>j\).
+
+\Case{Step 2. Local tests with small state norm}
+Fix \(B\in\mathcal B\) and its prescribed neighborhood.
+We use continuous changes of columns \(B[R]\) for invertible
+matrices \(R\) over \(C(Y_0,\bR)\) with real coefficients, acting
+as in \eqref{eq:action} on each column of \(R\).
+These preserve the joint ranks because the degree-zero matrices
+are invertible. We will produce a nearby \(B'\) with small
+\(B'[u^j v]\) on short intervals, for directions \(v\) whose
+leading vectors rule out \eqref{eq:bvbad}.
+
+Fix \(0<\tau<1/2\) to bound the change of the leading vectors.
+Given any \(m\) real unit vectors \(a_i\), we can choose real unit
+vectors \(c_i\) with \(|c_i-a_i|<\tau\) and
+\begin{equation}\label{eq:uniform-frame}
+                    \max_i|b c_i|\ge\kappa |b|
+               \quad\text{for all rows }b ,
+\end{equation}
+where \(\kappa>0\) depends only on \(m,\tau\). Perturb to an independent
+tuple and then use compactness of the set of initial tuples to take
+a uniform lower bound. Put \(T_i=I_m+(a_i-c_i)c_i^\trans\).
+Then \(T_i c_i=a_i\), and \(T_i\) can be interpolated to the identity
+through invertible matrices by a scalar cutoff. By the bounded action
+\eqref{eq:action}, right multiplication by a field of such matrices
+costs \(O(\tau)\) on a fixed bounded neighborhood of \(B\).
+Choose \(\tau\) so this uses less than half the available perturbation.
+
+If \(S\) contains an open subinterval of \(J^\circ\), use
+\Lem{lem:strata} to obtain a smaller open interval \(J'\) with
+continuous coordinates and constant ranks. Since \(d_2\) is then
+constant, condition (2) gives \(d_2<m\) there. After shrinking
+\(J'\) we have a continuous real solution of \eqref{eq:secondrelation}.
+Otherwise set \(J'=J^\circ\), where points with \(d<m\) are dense.
+
+In \(J'\) choose \(N_0>4M_0/\kappa\) disjoint open subintervals,
+each containing a group of \(m\) disjoint smaller intervals.
+In each group choose a center \(z_i\) and a jet function \(v_i\)
+on the \(i\)-th small interval. Denote its leading unit vector at
+the center by \(a_i\).
+
+On a saturated interval \(J'\subset S\) use the solution of
+\eqref{eq:secondrelation} there and leave \(B\) unchanged at this
+stage. When \(J'\setminus S\) is dense, choose \(z_i\notin S\)
+and take \(v_i\) constant with \(B_{z_i}[v_i]=0\), as allowed by
+\eqref{eq:higher} with no correction. Dividing by
+\(a_i^\trans v_i\), normalize \(a_i^\trans v_i=1\) in the ring.
+In this latter construction change \(B\) near each \(z_i\) by the
+jet matrix
+\[
+            I_m-(1-\epsilon)\chi_i v_i a_i^\trans ,
+                        \qquad 0<\epsilon<1 ,
+\]
+where \(0\le\chi_i\le1\) equals one on a neighborhood of the center.
+This is invertible since \(v_i a_i^\trans\) is idempotent.
+The supports can be taken so small that the changes of the actual
+columns stay within half the perturbation budget, uniformly in
+\(\epsilon\), by upper semicontinuity of \(\norm{B_z[v_i]}\)
+and \eqref{eq:fibre-norm}. On the smaller neighborhood the new
+column map takes \(v_i\) to \(\epsilon B_z[v_i]\).
+
+Use \eqref{eq:uniform-frame} for each group and apply the ordinary
+matrices \(T_i\) on still smaller intervals, interpolating to
+identity away from them. Denote the resulting columns by \(B'\)
+and set \(w_i=T_i^{-1}v_i\) locally. On a sufficiently small
+interval the leading term \((w_i)_0\) differs from \(c_i\) by
+less than \(\kappa/(8M_0)\). Choose a nonnegative continuous test
+\(f_i\) supported inside that interval with integral one. For
+each \(i\) we can achieve
+\begin{equation}\label{eq:tinytest}
+                     \norm{B'[u^j f_i w_i]}<\kappa/(8M_0).
+\end{equation}
+The product is extended by zero. On a saturated interval its
+image is zero by \eqref{eq:secondrelation}, since \(j\ge1\).
+For centers outside \(S\) the image is
+\(\epsilon B[u^j f_i v_i]\), so choose \(\epsilon\) after all
+these finitely many tests have been fixed.
+The strict bounds persist in a relative neighborhood of \(B'\)
+in \(\mathcal B\).
+
+\Case{Step 3. Exclusion of the row}
+If any columns in that neighborhood admit a functional from
+Step~1, apply it to the fixed tests of \eqref{eq:tinytest}.
+Only degree \(j\) contributes. Thus for every group and every
+member of it,
+\[
+       \left|\int f_i b(w_i)_0\dd t\right|<\kappa/8,\qquad
+       \left|\int f_i b c_i\dd t\right|<\kappa/4 .
+\]
+In at least one group the variation of \(b\) on the entire group
+interval is less than \(\kappa/4\), by the choice of \(N_0\).
+There take a Lebesgue point with row \(b_*\) of norm at least one.
+By \eqref{eq:uniform-frame} some \(i\) has
+\(|b_* c_i|\ge\kappa\), so
+\(\left|\int f_i b c_i\dd t\right|\ge3\kappa/4\), a contradiction.
+The union of the neighborhoods thus obtained is open dense for
+each \(j,J,M_0\). The Baire intersection proves the proposition.
+\end{proof}
