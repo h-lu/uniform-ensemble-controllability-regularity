@@ -32,4 +32,4 @@ The paper contains analytical proofs; the supplied finite symbolic checks are co
 
 The frozen internal three-stage review had no mandatory revisions. The disclosure has been standardized for this release, with all scientific statements unchanged; the paper has not undergone external peer review. The four principal theorems A–D now have exact Lean proofs passing local independent comparison and kernel checks. Hosted verification is tracked separately.
 
-See [license and scope](LICENSE.md).
+See [license and scope](PAPER-LICENSE.md).
