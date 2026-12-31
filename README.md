@@ -2,7 +2,7 @@
 
 **Haibo Lu · Shanghai Institute of Technology**
 
-[Read the 56-page paper](paper.pdf) · [Standalone LaTeX](paper.tex) · [Reproducibility package](artifacts/reproduction.zip) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25826097)
+[Read the 56-page paper](paper.pdf) · [Standalone LaTeX](paper.tex) · [Reproducibility package](artifacts/reproduction.zip) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25826097) · [Hexagon](https://hexagonmath.org/2612.13095v1)
 
 ## Research problem
 
