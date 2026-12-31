@@ -30,6 +30,6 @@ The paper contains analytical proofs; the supplied finite symbolic checks are co
     python3 -B checks/algebra.py
     python3 -B checks/affected.py
 
-The frozen internal three-stage review had no mandatory revisions. The disclosure has been standardized for this release, with all scientific statements unchanged; the paper has not undergone external peer review. The four principal theorems A–D now have exact Lean proofs passing local independent comparison and kernel checks. Hosted verification is tracked separately.
+The frozen internal three-stage review had no mandatory revisions. The disclosure has been standardized for this release, with all scientific statements unchanged; the paper has not undergone external peer review. The four principal theorems A–D now have exact Lean proofs passing local independent comparison and kernel checks. All four principal theorems passed the [hosted independent verification](https://github.com/h-lu/uniform-ensemble-controllability-regularity/actions/runs/52990435526) at commit `227ec8c` (Con-Ron: 67,116 declarations; NanoDa: accepted; no errors or warnings).
 
 See [license and scope](PAPER-LICENSE.md).
