@@ -4,6 +4,10 @@
 
 [Read the 56-page paper](paper.pdf) · [Standalone LaTeX](paper.tex) · [Reproducibility package](artifacts/reproduction.zip) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25826097) · [Hexagon](https://hexagonmath.org/2612.13095v1)
 
+[![Lean independent verification](https://github.com/h-lu/uniform-ensemble-controllability-regularity/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/uniform-ensemble-controllability-regularity/actions/workflows/lean.yml)
+
+[Lean source and instructions](formalization/README.md) · [Exact target configuration](formalization/comparator.json)
+
 ## Research problem
 
 Can one common open-loop control steer a continuum of linear systems, indexed by a compact parameter space, arbitrarily close to any continuous target profile? For a prescribed continuous drift, how many input columns can suffice? How do parameter dimension and coefficient regularity constrain what is possible? The paper addresses these questions in the framework of [Dirr and Schönlein (2021)](https://arxiv.org/abs/1810.09117v2) and the multi-parameter questions discussed by Danhane, Lohéac and Jungers (2024).
@@ -26,6 +30,6 @@ The paper contains analytical proofs; the supplied finite symbolic checks are co
     python3 -B checks/algebra.py
     python3 -B checks/affected.py
 
-The frozen internal three-stage review had no mandatory revisions. The disclosure has been standardized for this release, with all scientific statements unchanged; the paper has not undergone external peer review. Lean formalization is not included yet.
+The frozen internal three-stage review had no mandatory revisions. The disclosure has been standardized for this release, with all scientific statements unchanged; the paper has not undergone external peer review. The four principal theorems A–D now have exact Lean proofs passing local independent comparison and kernel checks. Hosted verification is tracked separately.
 
 See [license and scope](LICENSE.md).

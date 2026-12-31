@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "repository": "openai/math",
+      "commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+      "source": "lean/OAI/Analysis/Crouzeix/PolynomialApproximation.lean",
+      "sha256": "d03f67c4847cb46b15f78c0d93db6ed70809cabdb582c51c0abb07273b805be4",
+      "license": "Apache-2.0",
+      "upstream_lean": "leanprover/lean4:v4.34.1",
+      "git_blob": "6467694f8cb97ed142e2b756aebca10e6d87ed6d",
+      "modified": true,
+      "local": "OpenAIPoles/Closure.lean",
+      "lines": [
+        [
+          7,
+          18
+        ],
+        [
+          70,
+          155
+        ],
+        [
+          408,
+          412
+        ]
+      ],
+      "local_sha256": "485510868465273f593cb372622282b76b2ee5de775db8e603fda5501dbdfa22"
+    },
+    {
+      "license": "Apache-2.0",
+      "repository": "openai/math",
+      "source": "LICENSE",
+      "commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "modified": false,
+      "local": "OpenAIPoles/LICENSE"
+    }
+  ]
+}

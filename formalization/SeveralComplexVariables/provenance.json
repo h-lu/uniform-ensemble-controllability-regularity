@@ -1,0 +1,37 @@
+{
+  "palomar": "PALOMAR-2026-09-18-000008-v1",
+  "files": [
+    {
+      "repository": "bjbraams/lean-SCV",
+      "commit": "336759b3964011aa0d6e1111e32276b1476fb7f0",
+      "source": "SeveralComplexVariables/CauchyPompeiu.lean",
+      "sha256": "d49c485607f631698895d1f1a12eb8b0dfad7bc57a208e30d726aedfb8f4efe8",
+      "license": "Apache-2.0",
+      "upstream_lean": "leanprover/lean4:v4.34.0",
+      "git_blob": "6e5301aaafad219377dd9a64306e47bff113d2db",
+      "modified": false,
+      "local": "SeveralComplexVariables/CauchyPompeiu.lean"
+    },
+    {
+      "repository": "bjbraams/lean-SCV",
+      "commit": "336759b3964011aa0d6e1111e32276b1476fb7f0",
+      "source": "SeveralComplexVariables/CauchyTransform.lean",
+      "sha256": "a8815e8aee25c628a053efc1d24e44885a9f3d370de8cdea0fa3eaca5d1b18c9",
+      "license": "Apache-2.0",
+      "upstream_lean": "leanprover/lean4:v4.34.0",
+      "git_blob": "2dd0e2acdab2ce41cbdf40ac9242e5ca500a1d91",
+      "modified": false,
+      "local": "SeveralComplexVariables/CauchyTransform.lean"
+    },
+    {
+      "repository": "bjbraams/lean-SCV",
+      "commit": "336759b3964011aa0d6e1111e32276b1476fb7f0",
+      "source": "LICENSE",
+      "license": "Apache-2.0",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "modified": false,
+      "local": "SeveralComplexVariables/LICENSE"
+    }
+  ]
+}

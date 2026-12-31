@@ -1,0 +1,44 @@
+version: v0.4
+project:
+  name: Finite inputs and sharp regularity thresholds for uniform ensemble controllability
+  description: Complete Lean proofs of the four principal theorems A–D in the referenced paper.
+  authors: [Haibo Lu]
+  responsible_maintainers: [Haibo Lu]
+  license: Apache-2.0
+classification:
+  arxiv: [math.OC, math.CV, math.FA]
+  msc2020: ['93B05', '41A10']
+sources:
+  - title: Finite inputs and sharp regularity thresholds for uniform ensemble controllability
+    authors: [Haibo Lu]
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    location: https://github.com/h-lu/uniform-ensemble-controllability-regularity/blob/c4da6caa9d0d703b370bfaed2baf57daad557a74/paper.pdf
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted formalization and verification.
+review:
+  status: Local proof verification completed
+  notes: Four independently audited statement translations, matching local comparison, standard axioms and independent checker replays. Hosted CI is tracked separately.
+alignment:
+  statements:
+    - source: Theorem A
+      lean: Ensemble.theoremA
+      module: Solution
+      status: proved
+    - source: Theorem B
+      lean: Ensemble.theoremB
+      module: Solution
+      status: proved
+    - source: Theorem C
+      lean: Ensemble.theoremC
+      module: Solution
+      status: proved
+    - source: Theorem D
+      lean: Ensemble.theoremD
+      module: Solution
+      status: proved

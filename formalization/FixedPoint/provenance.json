@@ -1,0 +1,60 @@
+{
+  "palomar": "PALOMAR-2026-11-10-000001-v1",
+  "files": [
+    {
+      "repository": "vltanh/lean4-fixed-point",
+      "commit": "5f650f00b1db63837a452696331a98ca886b94a8",
+      "source": "FixedPoint/Brouwer/DetPolynomial.lean",
+      "sha256": "56288db4702915ab51d8af8fa92f2dde4e9c08473bf07d73ec080501daa9d248",
+      "license": "Apache-2.0",
+      "upstream_lean": "leanprover/lean4:v4.36.0-rc2",
+      "local": "FixedPoint/Brouwer/DetPolynomial.lean",
+      "git_blob": "750bff6ed7696e103e534cf8280f0ae8f10158b3",
+      "modified": false
+    },
+    {
+      "repository": "vltanh/lean4-fixed-point",
+      "commit": "5f650f00b1db63837a452696331a98ca886b94a8",
+      "source": "FixedPoint/Brouwer/SmoothRetraction.lean",
+      "sha256": "4cb6b1cbab4c0b6a9f3d14c839e9e121d7f4141f88c21f4f87858cbd89ddfdc7",
+      "license": "Apache-2.0",
+      "upstream_lean": "leanprover/lean4:v4.36.0-rc2",
+      "local": "FixedPoint/Brouwer/SmoothRetraction.lean",
+      "git_blob": "f7daba64c0281b3cf3916592bb959dfb14d8b670",
+      "modified": false
+    },
+    {
+      "repository": "vltanh/lean4-fixed-point",
+      "commit": "5f650f00b1db63837a452696331a98ca886b94a8",
+      "source": "FixedPoint/Brouwer/SmoothFixedPoint.lean",
+      "sha256": "71d5c03d2a0bce6609a73799df7958cce623cd713cdbb0e32b76c5adfea8c321",
+      "license": "Apache-2.0",
+      "upstream_lean": "leanprover/lean4:v4.36.0-rc2",
+      "local": "FixedPoint/Brouwer/SmoothFixedPoint.lean",
+      "git_blob": "c068e580e297b4431ce490a8f4f0f89cdf51ac9f",
+      "modified": false
+    },
+    {
+      "repository": "vltanh/lean4-fixed-point",
+      "commit": "5f650f00b1db63837a452696331a98ca886b94a8",
+      "source": "FixedPoint/Brouwer/Ball.lean",
+      "sha256": "60b61221899fb914024a08c20fbe84859d8add10913271b87549fb20fe8727e5",
+      "license": "Apache-2.0",
+      "upstream_lean": "leanprover/lean4:v4.36.0-rc2",
+      "local": "FixedPoint/Brouwer/Ball.lean",
+      "git_blob": "de190dc2acd34b4bfb5449649479e8c751c00327",
+      "modified": false
+    },
+    {
+      "repository": "vltanh/lean4-fixed-point",
+      "commit": "5f650f00b1db63837a452696331a98ca886b94a8",
+      "source": "LICENSE",
+      "license": "Apache-2.0",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "local": "FixedPoint/LICENSE",
+      "git_blob": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "modified": false
+    }
+  ],
+  "notice_in_source_tree": false
+}

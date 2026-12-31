@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "repository": "mario-ullrich/Lean-FunctionSpaces",
+      "commit": "5eadda557e3db231987b9def755695b4a83a89d2",
+      "source": "FunctionSpaces/Analysis/Fourier/SchwartzCutoff.lean",
+      "sha256": "a7ad110c7e07992698ac4188b666ea0f9e624b1057fce053b2810c6b8af60666",
+      "license": "Apache-2.0",
+      "upstream_lean": "leanprover/lean4:v4.36.0",
+      "local": "TestCalculus/Commutation.lean",
+      "git_blob": "a0614c564abb4969182e1b7f8ca829b6b2e45747",
+      "modified": true,
+      "local_sha256": "dc5a9596c53466c3e11c87f201708f95567a20ca7cb61e9cdb31439c80cacb21",
+      "lines": [
+        [
+          1,
+          7
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          37,
+          76
+        ],
+        [
+          83,
+          123
+        ],
+        [
+          172,
+          194
+        ]
+      ],
+      "inserted_header": "/- Modified for the ensemble formalization. This excerpt retains only the test-function commutation argument from SchwartzCutoff.lean and its direct Mathlib imports. See provenance.json. -/\n"
+    },
+    {
+      "source": "LICENSE",
+      "local": "TestCalculus/LICENSE",
+      "modified": false,
+      "repository": "mario-ullrich/Lean-FunctionSpaces",
+      "commit": "5eadda557e3db231987b9def755695b4a83a89d2",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "git_blob": "8dada3edaf50dbc082c9a125058f25def75e625a"
+    }
+  ]
+}
