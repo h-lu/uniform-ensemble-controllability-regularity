@@ -1,10 +1,13 @@
 # Finite inputs and sharp regularity thresholds for uniform ensemble controllability
 
+[![Lean independent verification](https://github.com/h-lu/uniform-ensemble-controllability-regularity/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/uniform-ensemble-controllability-regularity/actions/runs/52990435526)
+
+**Formalization scope:** All four principal theorems A–D passed the hosted independent verification; see the [exact target configuration](formalization/comparator.json).
+
 **Haibo Lu · Shanghai Institute of Technology**
 
 [Read the 56-page paper](paper.pdf) · [Standalone LaTeX](paper.tex) · [Reproducibility package](artifacts/reproduction.zip) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25826097) · [Hexagon](https://hexagonmath.org/2612.13095v1)
 
-[![Lean independent verification](https://github.com/h-lu/uniform-ensemble-controllability-regularity/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/uniform-ensemble-controllability-regularity/actions/workflows/lean.yml)
 
 [Lean source and instructions](formalization/README.md) · [Exact target configuration](formalization/comparator.json)
 
